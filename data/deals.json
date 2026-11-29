@@ -1113,7 +1113,7 @@
       "v": "100M tokens",
       "n": "Expires tonight"
     },
-    "expired": false
+    "expired": true
   },
   {
     "id": "fireworks-glimmer",

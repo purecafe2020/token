@@ -237,7 +237,7 @@ const blackFriday = shell(
 <h2>按北京时间排的截止表</h2>
 <table>
 <tr><th>截止（北京时间）</th><th>平台</th><th>力度</th><th>门槛</th></tr>
-<tr><td>11-29 23:59</td><td>智谱 AutoClaw 周福利</td><td>登录领 1 亿 Tokens（1 万积分）</td><td>客户端内领取，当日失效</td></tr>
+<tr><td>11-29 23:59</td><td>智谱 AutoClaw 周福利（<b>已结束</b>）</td><td>登录领 1 亿 Tokens（1 万积分）</td><td>客户端内领取，当日失效</td></tr>
 <tr><td>11-30</td><td>Fireworks AI · Muse Glimmer 30B</td><td>SFT 微调免费</td><td>注册，无需信用卡</td></tr>
 <tr><td>12-01 07:59</td><td>OpenModel（UTC 11-30 23:59）</td><td>充值返赠 10%~20%</td><td>单笔订单，无需优惠码</td></tr>
 <tr><td>12-01 15:59</td><td>HiAPI（PT 11-30 23:59）</td><td>充 $500 得 $650，另送 DeepSeek 免费额度</td><td>外币卡，至少充值一次</td></tr>
