@@ -172,6 +172,26 @@ try {
     }
 
     if ($changes.Count -eq 0 -and $ahead -eq 0) {
+        # 内容可能由会话改完后直接提交并推送，此时工作区干净、本地无 ahead，
+        # 但镜像未必同步过——用「上次部署的 commit」判断，避免镜像停在旧版本
+        $stamp = Join-Path $LogDir 'last-deployed.txt'
+        $head = (Invoke-Git 'rev-parse', 'HEAD').Output.Trim()
+        $last = if (Test-Path $stamp) { (Get-Content $stamp -Raw).Trim() } else { '' }
+        if ($head -ne $last) {
+            Write-Log ("无新变更，但 HEAD " + $head.Substring(0, 7) + " 尚未部署到镜像，单独同步一次。")
+            $mirrorOnly = Join-Path $Root 'scripts\deploy-mirror.ps1'
+            if (Test-Path $mirrorOnly) {
+                & powershell -NoProfile -ExecutionPolicy Bypass -File $mirrorOnly
+                $mirrorCode = $LASTEXITCODE
+                if ($mirrorCode -eq 0) {
+                    $head | Set-Content -Path $stamp -Encoding ASCII
+                    Write-Log '镜像已补同步。'
+                } else {
+                    Write-Log '镜像补同步失败，详见 logs\mirror.log。'
+                }
+                exit $mirrorCode
+            }
+        }
         Write-Log '无变更，无需发布。'
         exit 0
     }
@@ -192,14 +212,21 @@ try {
     if ($ok) {
         Write-Log '发布成功：Cloudflare Pages 将在 30~60 秒内自动重建。'
 
+        $mirrorCode2 = 0
         $mirrorScript = Join-Path $Root 'scripts\deploy-mirror.ps1'
         if (Test-Path $mirrorScript) {
             & powershell -NoProfile -ExecutionPolicy Bypass -File $mirrorScript
-            if ($LASTEXITCODE -eq 0) {
+            $mirrorCode2 = $LASTEXITCODE
+            if ($mirrorCode2 -eq 0) {
                 Write-Log '国内镜像处理完成（未配置时会自动跳过）。'
             } else {
                 Write-Log '国内镜像同步失败，主站不受影响，详见 logs\mirror.log。'
             }
+        }
+        # 记录已部署的 commit：镜像失败时不写，下次计划任务会补同步
+        if ($mirrorCode2 -eq 0) {
+            (Invoke-Git 'rev-parse', 'HEAD').Output.Trim() |
+                Set-Content -Path (Join-Path $LogDir 'last-deployed.txt') -Encoding ASCII
         }
         exit 0
     }
