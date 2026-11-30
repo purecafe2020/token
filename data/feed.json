@@ -1,27 +1,27 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "note": "编辑精选：标题与点评为人工整理，不是自动抓取；每条都保留来源链接。",
   "items": [
     {
-      "title": "今天是网一：OpenModel 与 HiAPI 的最后一天（截止在北京时间明天）",
-      "source": "OpenModel / HiAPI",
+      "title": "OpenModel 最后一小时：北京时间今天 07:59 关闸",
+      "source": "OpenModel",
       "url": "https://www.openmodel.ai/campaigns/black-friday-2026",
-      "note": "两家官方页都还写着 11-30 结束，没有延期：OpenModel 按 UTC，北京时间 12-01 07:59 关闸；HiAPI 按 PT，北京时间 12-01 15:59。要充值或在窗口内跑批量任务的，今晚是最后的机会。",
-      "date": "2026-11-30"
+      "note": "官方按 UTC，11-30 23:59 折北京时间 12-01 07:59。它和七牛不同——七牛延期了，OpenModel 没有。想凑单笔档位的（$1000 送 20%），这是最后的窗口。",
+      "date": "2026-12-01"
     },
     {
-      "title": "AutoClaw 的 1 亿 Tokens 已在昨晚 23:59 结束，条目转为「已失效」",
-      "source": "智谱 AutoClaw",
-      "url": "https://autoclaw.zhipuai.cn/blog/news/M11W4/",
-      "note": "按官方公告，额度 11-29 23:59 失效且不结转。本站已把它移到列表末尾并灰化——保留可追溯，但不计入有效条数。周福利每期轮换，下一期以官方客户端公告为准。",
-      "date": "2026-11-30"
+      "title": "HiAPI 今天 15:59 截止，还剩约 8 小时",
+      "source": "HiAPI",
+      "url": "https://hiapi.ai/en/promotions/black-friday-2026",
+      "note": "按美西 PT，11-30 23:59 折北京时间 12-01 15:59，比 OpenModel 晚 8 小时。充 $500 得 $650 的返现 12-03 到账，免费 DeepSeek 需账号至少成功充值过一次。",
+      "date": "2026-12-01"
     },
     {
-      "title": "网一没有新的免费 API 额度，刷屏的都是订阅折扣",
+      "title": "黑五周期落幕：再过一天，「已失效」会多出 3 条",
       "source": "本站整理",
       "url": "https://token.879879.xyz/credits/",
-      "note": "今天搜到的网一榜单基本是软件订阅（Boundless 计划 5 折、各类终身版），不是 API Token。真正还在窗口内的 API 类优惠只剩 LinkModel（12-02）、Swarms Cloud（12-02）、七牛（已延期到 12-31）。",
-      "date": "2026-11-30"
+      "note": "OpenModel、HiAPI、ZenMux 都在本轮收尾，Fireworks 的免费微调也已到期。之后清单的有效条数会从 38 降到 35 左右，重心回到长期免费额度（智谱 Flash、Groq、Cloudflare、OpenRouter）。",
+      "date": "2026-12-01"
     }
   ]
 }

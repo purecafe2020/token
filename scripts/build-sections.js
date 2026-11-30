@@ -150,7 +150,15 @@ for (const [slug, sec] of Object.entries(data.sections)) {
 // credits：从 DEALS 生成（已失效条目保留并标注，排在最后）
 const um = html.match(/const UPDATED = "(\d{4}-\d{2}-\d{2})/);
 const today = um ? um[1] : new Date().toISOString().slice(0, 10);
-const isExp = (d) => d.type !== "trap" && !!d.deadline && d.deadline < today;
+const isExp = (d) => {
+  if (d.type === "trap") return false;
+  const end = d.expiresAt
+    ? new Date(d.expiresAt)
+    : d.deadline
+      ? new Date(d.deadline + "T23:59:59")
+      : null;
+  return !!end && end < new Date(today + "T00:00:00");
+};
 const creditRow = (d) => {
   const exp = isExp(d);
   return `  <div class="item${exp ? " expired" : ""}">

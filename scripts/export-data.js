@@ -10,10 +10,14 @@ if (!m) {
 const DEALS = eval(m[1]);
 const um = html.match(/const UPDATED = "(\d{4}-\d{2}-\d{2})/);
 const today = um ? um[1] : new Date().toISOString().slice(0, 10);
-const withExpired = DEALS.map((d) => ({
-  ...d,
-  expired: d.type !== "trap" && !!d.deadline && d.deadline < today
-}));
+const withExpired = DEALS.map((d) => {
+  const end = d.expiresAt
+    ? new Date(d.expiresAt)
+    : d.deadline
+      ? new Date(d.deadline + "T23:59:59")
+      : null;
+  return { ...d, expired: d.type !== "trap" && !!end && end < new Date() };
+});
 const json = JSON.stringify(withExpired, null, 2);
 const path = "data/deals.json";
 

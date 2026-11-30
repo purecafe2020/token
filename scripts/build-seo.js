@@ -24,7 +24,15 @@ const esc = (s) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-const isExpired = (d) => d.type !== "trap" && !!d.deadline && d.deadline < updated;
+const isExpired = (d) => {
+  if (d.type === "trap") return false;
+  const end = d.expiresAt
+    ? new Date(d.expiresAt)
+    : d.deadline
+      ? new Date(d.deadline + "T23:59:59")
+      : null;
+  return !!end && end < new Date(updated + "T00:00:00");
+};
 // 有效条目在前、已失效在后，与页面渲染顺序保持一致
 const orderedDeals = [...DEALS.filter((d) => !isExpired(d)), ...DEALS.filter(isExpired)];
 

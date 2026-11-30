@@ -90,7 +90,15 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const EN = "https://token.879879.xyz/en";
 const enUm = h.match(/const UPDATED = "(\d{4}-\d{2}-\d{2})/);
 const UPDATED_DATE = enUm ? enUm[1] : new Date().toISOString().slice(0, 10);
-const isExp = (d) => d.type !== "trap" && !!d.deadline && d.deadline < UPDATED_DATE;
+const isExp = (d) => {
+  if (d.type === "trap") return false;
+  const end = d.expiresAt
+    ? new Date(d.expiresAt)
+    : d.deadline
+      ? new Date(d.deadline + "T23:59:59")
+      : null;
+  return !!end && end < new Date(UPDATED_DATE + "T00:00:00");
+};
 const orderedD = [...D.filter((d) => !isExp(d)), ...D.filter(isExp)];
 const ld = {
   "@context": "https://schema.org",
