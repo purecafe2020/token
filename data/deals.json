@@ -992,7 +992,7 @@
       "v": "Up to 30% back",
       "n": "Starts today; cashback Dec 3"
     },
-    "expired": false
+    "expired": true
   },
   {
     "id": "linkmodel-bf",
@@ -1002,7 +1002,7 @@
     "hot": 4,
     "platform": "LinkModel",
     "title": "黑五新用户 <span class='hl'>$1 免费额度</span>，8 个模型最高 55% 折扣",
-    "desc": "11-23 至 12-02：注册即得 $1 免费 Credits，不需要绑卡或充值；Discord 前 30 名可另领 $2，另有 $50 抽奖。同期 8 个模型按量折扣，官方称比 fal 便宜最多 55%。",
+    "desc": "11-23 至 12-02：注册即得 $1 免费 Credits，不需要绑卡或充值；Discord 前 30 名可另领 $2，另有 $50 抽奖。同期 8 个模型按量折扣，最高比 fal 便宜 55%。另：充值得 50% 加赠额度，单账户最高额外 $100。",
     "value": "$1 免费 + 最高 55% 折扣",
     "valueNote": "新人自动到账，一次性",
     "deadline": "2026-12-02",
@@ -1066,7 +1066,7 @@
     "hot": 3,
     "platform": "Swarms Cloud",
     "title": "黑五：新户 <span class='hl'>$15 起始额度</span>，充值加赠 20%",
-    "desc": "11-27 至 12-02（PT）：新用户 $15 起始 credits，可用于 GPT-5.6、Claude Opus 5、Gemini 3.1 Pro 等 5 个端点；充值 $100 到账 $120，自动续费同样加赠。订阅用户在黑五与网一两天 token 费用 0 元。",
+    "desc": "11-27 至 12-02（PT）：新用户用码 <b>SWARMSFLASH</b> 领 $15 credits（每账号一次），可用于 GPT-5.6、Claude Opus 5、Gemini 3.1 Pro 等 5 个端点；充值 $100 到账 $120，自动续费同样加赠。Pro/Premium 前三个月半价。",
     "value": "$15 起始 + 充值加赠 20%",
     "valueNote": "$0 token 仅 11-27 与 11-30 两天",
     "deadline": "2026-12-02",
