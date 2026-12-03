@@ -1,5 +1,15 @@
 # 看板更新记录
 
+## 每日更新固定检查项（2026-12-03 起）
+
+每次「更新今日看板」按顺序过一遍：
+
+1. **AutoClaw 周福利**：查官方博客首页前三条（`autoclaw.zhipuai.cn/blog/news/`），看是否出 M11W5 / M12W1；顺带看小红书分享活动（1000 万 Token）是否仍在。
+   - 计划任务每次发布也会跑 `scripts/check-autoclaw.ps1`，结果写入 `logs/autoclaw-check.log`；无外网时只记 FAIL，不影响发布。
+2. **灰区复核**：取 1~2 条「已失效」回查官方页，确认有没有被悄悄续期（七牛 11-28 就续到了 12-31）。
+3. **长期额度**：智谱 GLM-4.7-Flash、Groq、Cloudflare Workers AI、OpenRouter，确认免费层没被收紧。
+4. **临期活动**：`deadline` 在 7 天内的条目，核对是否延期。
+
 ## 2026-11-23 已完成
 
 - [x] 四个栏目页去 `noindex`，正式参与收录（sitemap 17 → 27 → 28 条）

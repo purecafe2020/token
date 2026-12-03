@@ -123,6 +123,12 @@ try {
         }
     }
 
+    # AutoClaw 周福利监控：只记录，不阻断
+    $acScript = Join-Path $Root 'scripts\check-autoclaw.ps1'
+    if ((Test-Path $acScript) -and (Get-Command powershell -ErrorAction SilentlyContinue)) {
+        try { & powershell -NoProfile -ExecutionPolicy Bypass -File $acScript | Out-Null } catch { }
+    }
+
     # 内链自检：只告警，不阻断
     $linkScript = Join-Path $Root 'scripts\check-links.js'
     if ((Test-Path $linkScript) -and (Get-Command node -ErrorAction SilentlyContinue)) {
