@@ -10,8 +10,18 @@ $url = 'https://autoclaw.zhipuai.cn/blog/news/'
 $stamp = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
 
 try {
-    $resp = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 20
-    $text = [regex]::Replace($resp.Content, '<[^>]+>', ' ')
+    # 强制按 UTF-8 解码原始字节：Invoke-WebRequest 在无 charset 时会按 GBK 误解码中文
+    $req = [System.Net.HttpWebRequest]::Create($url)
+    $req.Timeout = 20000
+    $req.UserAgent = 'Mozilla/5.0 TokenDailyBot'
+    $resp = $req.GetResponse()
+    $ms = New-Object System.IO.MemoryStream
+    $resp.GetResponseStream().CopyTo($ms)
+    $bytes = $ms.ToArray()
+    $resp.Close()
+    $html = [System.Text.Encoding]::UTF8.GetString($bytes)
+
+    $text = [regex]::Replace($html, '<[^>]+>', ' ')
     $text = [regex]::Replace($text, '\s+', ' ')
     $hits = @([regex]::Matches($text, '每周福利[^。]{0,60}') | ForEach-Object { $_.Value.Trim() })
 
@@ -22,7 +32,8 @@ try {
         foreach ($h in $hits) { $i++; $lines += "  [$i] $h" }
     }
     else {
-        $lines += '  (未找到「每周福利」相关字样)'
+        $lines += "  (未匹配到「每周福利」；html 长度 $($html.Length)；含 AutoClaw=$($text.Contains('AutoClaw')))"
+        $lines += ('  样本：' + $text.Substring(0, [Math]::Min(160, $text.Length)))
     }
     $lines | Add-Content -Path $Log -Encoding UTF8
 
