@@ -1095,31 +1095,62 @@
     "use": "general",
     "type": "limit",
     "region": "cn",
-    "hot": 4,
+    "hot": 3,
     "platform": "智谱 AutoClaw",
-    "title": "本周福利：登录领 <span class='hl'>1 亿 Tokens</span>，今日 23:59 失效",
-    "desc": "11-23 00:00 至 11-29 23:59（北京时间），登录 AutoClaw 客户端即可领取 1 亿 Tokens（约 10,000 积分），每账号限一次，额度同日 23:59 失效、不结转。",
+    "title": "周福利曾登录领 <span class='hl'>1 亿 Tokens</span>，<span class='hl'>已于 11-29 结束</span>",
+    "desc": "11-23 00:00 至 11-29 23:59（北京时间），登录 AutoClaw 客户端可领 1 亿 Tokens（约 10,000 积分），每账号限一次，额度同日 23:59 失效、不结转。",
     "value": "1 亿 Tokens（1 万积分）",
-    "valueNote": "今日 23:59 失效",
+    "valueNote": "已结束，留档",
     "deadline": "2026-11-29",
-    "deadlineNote": "今日 23:59（北京时间）",
+    "deadlineNote": "已于 11-29 23:59 截止",
     "link": "https://autoclaw.zhipuai.cn/blog/news/M11W4/",
     "linkText": "官方周福利公告",
     "verify": "official",
     "tags": [
       "需登录",
       "仅客户端内",
-      "今日到期"
+      "已结束"
     ],
-    "tip": "这是<b>客户端积分</b>，只能用于内置 GLM-5.3 / GLM-5V 系列，<b>导不出 API Key</b>；额度领到手当天就失效，晚领等于白领。网传「4000 万 / 8000 万」是国际站旧口径，别套到国内站。",
+    "tip": "这是<b>客户端积分</b>，只能用于内置 GLM-5.3 / GLM-5V 系列，<b>导不出 API Key</b>。官方博客 12-01 起<b>首次断档</b>，未见下一期（M11W5）公告；新一期以官方博客和客户端弹窗为准。",
     "en": {
       "p": "Zhipu AutoClaw",
-      "t": "Weekly perk: <span class='hl'>100M tokens</span> on login, expires tonight 23:59",
-      "d": "Nov 23-29 (Beijing time): log in to the AutoClaw client to claim 100M tokens (about 10,000 credits), once per account. The credits expire at 23:59 on Nov 29 and do not roll over.",
+      "t": "Weekly perk (ended): <span class='hl'>100M tokens</span> on login",
+      "d": "Nov 23-29 (Beijing time): logging in to the AutoClaw client granted 100M tokens (about 10,000 credits), once per account; the credits expired at 23:59 on Nov 29. The official blog has not posted the next round.",
       "v": "100M tokens",
-      "n": "Expires tonight"
+      "n": "Ended Nov 29"
     },
     "expired": true
+  },
+  {
+    "id": "autoclaw-xhs",
+    "use": "general",
+    "type": "limit",
+    "region": "cn",
+    "hot": 3,
+    "platform": "智谱 AutoClaw",
+    "title": "发一篇小红书笔记，换 <span class='hl'>1000 万 Token</span>（1,000 积分）",
+    "desc": "官方活动：关注 AutoClaw 小红书号（63656842693），发布一篇真实使用体验笔记并带 #AutoClaw，提交手机号与截图；审核通过后发放 10M Tokens（1,000 积分），每人限一次，到账 7 天内有效。",
+    "value": "1000 万 Token",
+    "valueNote": "需发笔记 + 人工审核",
+    "deadline": null,
+    "deadlineNote": "官方未写截止日",
+    "link": "https://autoclaw.zhipuai.cn/blog/news/Follow-Autoclaw-Season1/",
+    "linkText": "官方活动说明",
+    "verify": "official",
+    "tags": [
+      "需发笔记",
+      "仅客户端内",
+      "7 天有效"
+    ],
+    "tip": "四个坑：必须用<b>登录 AutoClaw 的手机号</b>提交；笔记要<b>公开保留到额度到账</b>；需真实体验，AI 水文/无关内容/P 过的截图都不批；同一账号仅一次。额度同样导不出 API Key。",
+    "en": {
+      "p": "Zhipu AutoClaw",
+      "t": "Post on Xiaohongshu, earn <span class='hl'>10M tokens</span> (1,000 credits)",
+      "d": "Official campaign: follow AutoClaw on Xiaohongshu, publish an honest usage note with #AutoClaw, and submit your phone number and screenshots. Approved entries get 10M tokens (1,000 credits), once per person, valid 7 days after arrival.",
+      "v": "10M tokens",
+      "n": "Requires a post + review"
+    },
+    "expired": false
   },
   {
     "id": "fireworks-glimmer",
