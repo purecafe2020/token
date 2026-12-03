@@ -1024,7 +1024,7 @@
       "v": "$1 free + up to 55% off",
       "n": "One-time new-user credit"
     },
-    "expired": false
+    "expired": true
   },
   {
     "id": "zenmux-bf",
@@ -1088,7 +1088,7 @@
       "v": "$15 start + 20% bonus",
       "n": "$0 tokens only Nov 27 and Nov 30"
     },
-    "expired": false
+    "expired": true
   },
   {
     "id": "autoclaw-weekly",
