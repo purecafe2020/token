@@ -1,6 +1,10 @@
 ﻿# 国内镜像部署：把 index.html 同步到腾讯云 CloudBase 静态托管
 # 由 publish.ps1 在推送成功后调用；未配置时静默跳过，失败不影响主站
 $ErrorActionPreference = 'Stop'
+# 用法：powershell -File deploy-mirror.ps1           正常增量部署
+#       powershell -File deploy-mirror.ps1 -DryRun   只打印将上传的文件，不上传
+$DryRun = $false
+if ($args -contains '-DryRun') { $DryRun = $true }
 
 $Root    = Split-Path -Parent $PSScriptRoot
 $LogDir  = Join-Path $Root 'logs'
@@ -39,7 +43,7 @@ try {
         exit 1
     }
 
-    $targets = @(
+    $allTargets = @(
         'index.html', 'en/index.html', 'og-image.png', 'og-image-en.png', 'sitemap.xml', 'robots.txt', 'ads.txt',
         'about/index.html', 'privacy/index.html', 'contact/index.html',
         'en/about/index.html', 'en/privacy/index.html', 'en/contact/index.html',
@@ -49,6 +53,42 @@ try {
         'feed/index.html', 'credits/index.html', 'compute/index.html', 'data/index.html', 'use-cases/index.html',
         'favicon.svg', 'favicon-32.png', 'favicon-192.png', 'apple-touch-icon.png'
     ) | Where-Object { Test-Path (Join-Path $Root $_) }
+
+    # 增量：只上传「上次成功部署的 commit」以来变过的站点文件，避免每次都全量传 27 个
+    $stampPath = Join-Path $LogDir 'last-deployed.txt'
+    $lastCommit = ''
+    if (Test-Path $stampPath) { $lastCommit = (Get-Content -Path $stampPath -Raw).Trim() }
+    $haveBase = $false
+    if ($lastCommit) {
+        $prevE = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+        & git cat-file -e "$lastCommit^{commit}" 2>$null
+        if ($LASTEXITCODE -eq 0) { $haveBase = $true }
+        $ErrorActionPreference = $prevE
+    }
+
+    if ($haveBase) {
+        $prevE = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+        $changed = @(& git diff --name-only $lastCommit HEAD 2>$null)
+        $dirty = @(& git diff --name-only HEAD 2>$null)
+        $ErrorActionPreference = $prevE
+        $changed = @(@($changed) + @($dirty) | Where-Object { $_ })
+        $targets = @($allTargets | Where-Object { $changed -contains $_ })
+        if ($targets.Count -eq 0) {
+            Write-Log ("自 " + $lastCommit.Substring(0, [Math]::Min(7, $lastCommit.Length)) + " 以来站点文件无变化，跳过镜像上传。")
+            exit 0
+        }
+        Write-Log ("增量部署：" + $targets.Count + " 个文件（基线 " + $lastCommit.Substring(0, [Math]::Min(7, $lastCommit.Length)) + "）。")
+    }
+    else {
+        $targets = $allTargets
+        Write-Log ('全量部署：' + @($targets).Count + ' 个文件（无部署基线）。')
+    }
+
+    Write-Log ('待上传：' + ($targets -join '、'))
+    if ($DryRun) {
+        Write-Log '[-DryRun] 仅预览，不上传。'
+        exit 0
+    }
 
     $failed = @()
     foreach ($file in $targets) {
@@ -71,7 +111,7 @@ try {
         exit 1
     }
 
-    Write-Log ('镜像部署成功（' + ($targets -join '、') + '）。')
+    Write-Log ('镜像部署成功（' + @($targets).Count + ' 个文件）。')
     exit 0
 }
 catch {
