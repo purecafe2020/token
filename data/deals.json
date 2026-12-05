@@ -1112,13 +1112,76 @@
       "仅客户端内",
       "每日重置"
     ],
-    "tip": "两个坑：<b>Auto 模式不保证免费</b>（按实际路由到的模型计费），要手动选带「新用户限免 / 0x」标识的 MiniMax 模型；充值只影响排队优先，<b>不增加</b>每日限免次数。",
+    "tip": "两个坑：<b>Auto 模式不保证免费</b>（按实际路由到的模型计费），要手动选带「新用户限免 / 0x」标识的 MiniMax 模型；充值只影响排队优先，<b>不增加</b>每日限免次数。另：TRAE 每日签到可领 100 积分（会员 200），31 天有效，与本活动独立。",
     "en": {
       "p": "TRAE (China)",
       "t": "New users: free <span class='hl'>MiniMax-M4</span> until Dec 6, 23:59",
       "d": "Official campaign: users who first register between Dec 3 21:00 and Dec 6 23:59 Beijing time can use MiniMax-M4 free within a daily quota inside the client. The quota resets at 00:00 daily and is not extended after Dec 6.",
       "v": "Free daily quota",
       "n": "In-IDE only, no API key"
+    },
+    "expired": false
+  },
+  {
+    "id": "huawei-codearts",
+    "use": "coding",
+    "type": "free",
+    "region": "cn",
+    "hot": 3,
+    "platform": "华为云码道 CodeArts",
+    "title": "积分制免费版：<span class='hl'>每日签到 50 积分</span>，新户注册送 300",
+    "desc": "官方计费说明：体验版 ¥0/月，每日签到领 50 积分（当日有效），活动至 12-31 23:59；新用户注册送 300 积分（30 天有效），学生认证送 4000 积分（90 天有效）。积分用于客户端内调用 Kimi-K3.1-Pro、GLM-5.3-Flash、DeepSeek-V4.1-Flash 等模型。",
+    "value": "50 积分 / 天 + 新户 300",
+    "valueNote": "当日有效，12-31 截止",
+    "deadline": "2026-12-31",
+    "expiresAt": "2026-12-31T23:59:59+08:00",
+    "deadlineNote": "12-31 23:59（北京时间）",
+    "link": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html",
+    "linkText": "官方计费说明",
+    "verify": "official",
+    "tags": [
+      "需注册",
+      "积分非 Token",
+      "每日重置"
+    ],
+    "tip": "<b>积分 ≠ Token</b>：不同模型消耗系数不同（GLM-5.3-Flash 0.08、OpenPangu-2.1-Pro 0.07），别按 1:1 换算；体验版积分用完<b>不能买积分包</b>，只能等次日重置。",
+    "en": {
+      "p": "Huawei Cloud CodeArts",
+      "t": "Free tier: <span class='hl'>50 credits/day</span> on check-in, 300 for new users",
+      "d": "Per the official billing doc, the ¥0 Experience tier grants 50 credits per daily check-in (valid same day) through Dec 31; new users get 300 credits (30 days) and student verification adds 4,000 (90 days). Credits run Kimi-K3.1-Pro, GLM-5.3-Flash, DeepSeek-V4.1-Flash and more inside the client.",
+      "v": "50 credits / day + 300",
+      "n": "Credits, not tokens; expires Dec 31"
+    },
+    "expired": false
+  },
+  {
+    "id": "monkeycode-free",
+    "use": "coding",
+    "type": "free",
+    "region": "cn",
+    "hot": 3,
+    "platform": "长亭 MonkeyCode",
+    "title": "基础版永久免费：<span class='hl'>注册送 5000 积分</span>，另有共享免费模型池",
+    "desc": "长亭官方：基础会员 ¥0 永久免费；11-11 起新用户注册送 5000 积分、每日签到领 100 积分（长期有效）；每天 10 点平台放出 500 亿 token 共享免费池，选带「免费」标记的模型（DeepSeek V4 Flash、Kimi K2.5、Qwen3.5-Plus 等）即可用，当日耗尽后按积分扣。",
+    "value": "5000 积分 + 100 / 天",
+    "valueNote": "基础用户已取消每日 Token 赠送",
+    "deadline": null,
+    "deadlineNote": "长期免费层，以官网为准",
+    "link": "https://monkeycode.ai/",
+    "linkText": "MonkeyCode 官网",
+    "verify": "official",
+    "tags": [
+      "需注册",
+      "积分非 Token",
+      "长期免费"
+    ],
+    "tip": "旧宣传的「每天 3000 万 Token」已在 8-19 下调为<b>基础模型共享池</b>口径；积分与每日额度是<b>两套计量</b>。旧实测数字别再引用，以官网定价页为准。",
+    "en": {
+      "p": "MonkeyCode (Chaitin)",
+      "t": "Free tier forever: <span class='hl'>5,000 credits on signup</span> + shared free model pool",
+      "d": "Chaitin's MonkeyCode keeps a ¥0 Basic tier; since Nov 11 new users get 5,000 credits and daily check-in gives 100. A shared free pool of 500B tokens drops at 10:00 daily for models tagged Free; beyond it, calls cost credits.",
+      "v": "5,000 credits + 100/day",
+      "n": "Credits, not tokens"
     },
     "expired": false
   },
