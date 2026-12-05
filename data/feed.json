@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "note": "编辑精选：标题与点评为人工整理，不是自动抓取；每条都保留来源链接。",
   "items": [
     {
-      "title": "AutoClaw 连续第二天断档：官方博客前三条仍是旧周福利",
+      "title": "AutoClaw 周福利断档第四天，12-04 只发了个产品更新",
       "source": "智谱 AutoClaw",
       "url": "https://autoclaw.zhipuai.cn/blog/news/",
-      "note": "自动监控连跑两天（12-03 08:18 与 17:00），抓到的「每周福利」前三条始终是 M11W4（11-23~29）、M11W3、M11W1，没有 M11W5。想领的话先走小红书那条（1000 万 Token），别干等新一期。",
-      "date": "2026-12-04"
+      "note": "官方博客 12-04 新增的是「GLM-5.4 能看图了」（照截图做页面、报表转表格），属产品能力更新，不是周福利。自动监控抓到的「每周福利」前三条仍是 M11W4 / M11W3 / M11W1。想拿额度，还是走小红书那条 1000 万。",
+      "date": "2026-12-05"
     },
     {
-      "title": "LinkModel 与 Swarms 已如期结束，黑五轮次彻底清零",
-      "source": "LinkModel / Swarms Cloud",
-      "url": "https://www.linkmodel.ai/blog/black-friday-bonus",
-      "note": "两家按 PST 12-02 23:59（北京 12-03 15:59）关闭，12-03 17:00 的任务已自动把它们转「已失效」。现在限时活动只剩七牛一条（延期到 12-31），其余全是长期额度。",
-      "date": "2026-12-04"
+      "title": "黑五后第一周：清单 41 条中有效 33 条，限时只剩七牛",
+      "source": "本站整理",
+      "url": "https://token.879879.xyz/credits/",
+      "note": "8 条已失效（Qwen4-Max、OpenModel、HiAPI、LinkModel、ZenMux、Swarms、AutoClaw 周福利、Fireworks）都在列表末尾灰化保留。真正还在限时窗口内的只剩七牛 Conatus（延期到 12-31），其余都是长期免费额度。",
+      "date": "2026-12-05"
     },
     {
-      "title": "长期额度抽查：GLM-4.7-Flash 仍是输入/输出/缓存全免费",
-      "source": "智谱 BigModel",
-      "url": "https://open.bigmodel.cn/pricing",
-      "note": "今天核对官方定价页，GLM-4.7-Flash（200K 上下文）与视觉模型 GLM-4.6V-Flash 的输入、输出、缓存费率均为 0，且不需要绑卡。黑五结束后，这条才是真正能长期用的基本盘。",
-      "date": "2026-12-04"
+      "title": "下一个节点是 12-16：packet.ai Token Factory 到期",
+      "source": "packet.ai",
+      "url": "https://token.879879.xyz/#packetai-token-factory",
+      "note": "DeepSeek V4.1 Flash、MiniMax M3.1 Flash 等免费调用持续到 12-16，手机号验证即可，不需要信用卡。在这之前没有别的限时活动到期，可以安心用长期额度。",
+      "date": "2026-12-05"
     }
   ]
 }
