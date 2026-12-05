@@ -3,24 +3,24 @@
   "note": "编辑精选：标题与点评为人工整理，不是自动抓取；每条都保留来源链接。",
   "items": [
     {
-      "title": "AutoClaw 周福利断档第四天，12-04 只发了个产品更新",
+      "title": "TRAE 中国版：新注册免费用 MiniMax-M4，明天 23:59 截止",
+      "source": "TRAE 中国版",
+      "url": "https://docs.trae.cn/ide_minimax-model-new-user-free-trial",
+      "note": "官方文档写明：12-03 21:00 至 12-06 23:59（北京时间）首次注册的用户，可在客户端内按每日限额免费调用 MiniMax-M4（原生多模态、1M 上下文）。额度每日 0 点重置，12-06 用尽后不再补发；Auto 模式不保证免费，要手动选「新用户限免 0x」的模型。",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "今天起同步「资源雷达」：只当线索源，不当数据源",
+      "source": "ZiChuanLan/freebie-radar",
+      "url": "https://radar.zichuanlan.top/",
+      "note": "按约定，每次补充内容前先扫一遍它的在线流（AI credits 频道）。TRAE 这条就是从它那儿发现的线索，但我们没有照抄——回查官方文档确认了活动时间、资格与每日限额才收录。找不到官方出处的，只留线索不入清单。",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "AutoClaw 周福利断档第五天，12-04 只发了产品更新",
       "source": "智谱 AutoClaw",
       "url": "https://autoclaw.zhipuai.cn/blog/news/",
-      "note": "官方博客 12-04 新增的是「GLM-5.4 能看图了」（照截图做页面、报表转表格），属产品能力更新，不是周福利。自动监控抓到的「每周福利」前三条仍是 M11W4 / M11W3 / M11W1。想拿额度，还是走小红书那条 1000 万。",
-      "date": "2026-12-05"
-    },
-    {
-      "title": "黑五后第一周：清单 41 条中有效 33 条，限时只剩七牛",
-      "source": "本站整理",
-      "url": "https://token.879879.xyz/credits/",
-      "note": "8 条已失效（Qwen4-Max、OpenModel、HiAPI、LinkModel、ZenMux、Swarms、AutoClaw 周福利、Fireworks）都在列表末尾灰化保留。真正还在限时窗口内的只剩七牛 Conatus（延期到 12-31），其余都是长期免费额度。",
-      "date": "2026-12-05"
-    },
-    {
-      "title": "下一个节点是 12-16：packet.ai Token Factory 到期",
-      "source": "packet.ai",
-      "url": "https://token.879879.xyz/#packetai-token-factory",
-      "note": "DeepSeek V4.1 Flash、MiniMax M3.1 Flash 等免费调用持续到 12-16，手机号验证即可，不需要信用卡。在这之前没有别的限时活动到期，可以安心用长期额度。",
+      "note": "官方博客 12-04 新增的是「GLM-5.4 能看图了」，属产品能力更新，不是周福利。自动监控抓到的「每周福利」前三条仍是 M11W4 / M11W3 / M11W1。想拿额度，先走小红书那条 1000 万。",
       "date": "2026-12-05"
     }
   ]

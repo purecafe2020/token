@@ -1091,6 +1091,38 @@
     "expired": true
   },
   {
+    "id": "trae-minimax4",
+    "use": "coding",
+    "type": "limit",
+    "region": "cn",
+    "hot": 4,
+    "platform": "TRAE 中国版",
+    "title": "新用户限免 <span class='hl'>MiniMax-M4</span>，12-06 23:59 截止",
+    "desc": "官方活动：12-03 21:00 至 12-06 23:59（北京时间）首次注册的中国版用户，可在客户端内按每日限额免费调用 MiniMax-M4（原生多模态、1M 上下文）；额度每日 0 点重置，12-06 用尽后不再补发。",
+    "value": "每日限额免费",
+    "valueNote": "仅 IDE 内，导不出 API Key",
+    "deadline": "2026-12-06",
+    "expiresAt": "2026-12-06T23:59:59+08:00",
+    "deadlineNote": "12-06 23:59（北京时间）",
+    "link": "https://docs.trae.cn/ide_minimax-model-new-user-free-trial",
+    "linkText": "官方活动说明",
+    "verify": "official",
+    "tags": [
+      "需新注册",
+      "仅客户端内",
+      "每日重置"
+    ],
+    "tip": "两个坑：<b>Auto 模式不保证免费</b>（按实际路由到的模型计费），要手动选带「新用户限免 / 0x」标识的 MiniMax 模型；充值只影响排队优先，<b>不增加</b>每日限免次数。",
+    "en": {
+      "p": "TRAE (China)",
+      "t": "New users: free <span class='hl'>MiniMax-M4</span> until Dec 6, 23:59",
+      "d": "Official campaign: users who first register between Dec 3 21:00 and Dec 6 23:59 Beijing time can use MiniMax-M4 free within a daily quota inside the client. The quota resets at 00:00 daily and is not extended after Dec 6.",
+      "v": "Free daily quota",
+      "n": "In-IDE only, no API key"
+    },
+    "expired": false
+  },
+  {
     "id": "autoclaw-weekly",
     "use": "general",
     "type": "limit",
