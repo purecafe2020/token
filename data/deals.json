@@ -1120,7 +1120,7 @@
       "v": "Free daily quota",
       "n": "In-IDE only, no API key"
     },
-    "expired": false
+    "expired": true
   },
   {
     "id": "huawei-codearts",
@@ -1186,6 +1186,37 @@
     "expired": false
   },
   {
+    "id": "autoclaw-newuser",
+    "use": "general",
+    "type": "limit",
+    "region": "cn",
+    "hot": 4,
+    "platform": "智谱 AutoClaw",
+    "title": "福利改版：新用户注册领 <span class='hl'>2 亿 Tokens</span>（价值 120 元）",
+    "desc": "官网首页卡片：新用户注册并登录 AutoClaw 客户端即可领 2 亿 Tokens（约 20,000 积分，官方标价 120 元），每账号限领一次，未公布截止日。周更登录福利自 11-30 起停发，最后一期是 11-23 至 11-29。",
+    "value": "2 亿 Tokens（2 万积分）",
+    "valueNote": "仅新用户，客户端内使用",
+    "deadline": null,
+    "deadlineNote": "未公布截止日",
+    "link": "https://autoclaw.zhipuai.cn/",
+    "linkText": "AutoClaw 官网首页",
+    "verify": "partial",
+    "tags": [
+      "需新注册",
+      "仅客户端内",
+      "周福利已停发"
+    ],
+    "tip": "还是<b>客户端积分</b>，导不出 API Key；官网未写有效期，领完先看权益页。老用户领不到这笔，也别再按每周节奏蹲登录——周福利已停发，现在只剩注册礼这一条口子。",
+    "en": {
+      "p": "Zhipu AutoClaw",
+      "t": "Revamped perk: <span class='hl'>200M tokens</span> for new users (worth ¥120)",
+      "d": "The homepage card now offers 200M tokens (about 20,000 credits, listed at ¥120) to new users who register and log in to the client, once per account, with no published end date. The weekly login perk stopped after Nov 29.",
+      "v": "200M tokens",
+      "n": "New users only, in-client"
+    },
+    "expired": false
+  },
+  {
     "id": "autoclaw-weekly",
     "use": "general",
     "type": "limit",
@@ -1206,7 +1237,7 @@
       "仅客户端内",
       "已结束"
     ],
-    "tip": "这是<b>客户端积分</b>，只能用于内置 GLM-5.3 / GLM-5V 系列，<b>导不出 API Key</b>。官方博客 12-01 起<b>首次断档</b>，未见下一期（M11W5）公告；新一期以官方博客和客户端弹窗为准。",
+    "tip": "这是<b>客户端积分</b>，只能用于内置 GLM-5.3 / GLM-5V 系列，<b>导不出 API Key</b>。官方已确认<b>周福利停发</b>（12 月资讯页只剩产品与教程稿），福利口子改为新用户注册礼，见上一条。",
     "en": {
       "p": "Zhipu AutoClaw",
       "t": "Weekly perk (ended): <span class='hl'>100M tokens</span> on login",

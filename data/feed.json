@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "note": "编辑精选：标题与点评为人工整理，不是自动抓取；每条都保留来源链接。",
   "items": [
     {
-      "title": "新增两条「积分制免费」：华为云码道与长亭 MonkeyCode",
-      "source": "华为云 / 长亭科技",
-      "url": "https://support.huaweicloud.com/price-codeartsagent/codeartsagent_billing_0029.html",
-      "note": "都是官方计费文档可查的长期免费层：码道体验版 ¥0/月、每日签到 50 积分（至 12-31）、新户注册送 300；MonkeyCode 基础版 ¥0 永久免费、注册送 5000 积分、每日签到 100。共同点：积分 ≠ Token，不同模型消耗系数不同，别按 1:1 换算。",
-      "date": "2026-12-06"
+      "title": "AutoClaw 断档原因确认：周福利停发，改为新用户注册礼 2 亿 Tokens",
+      "source": "智谱 AutoClaw",
+      "url": "https://autoclaw.zhipuai.cn/",
+      "note": "官网首页换成「新用户注册领取 2 亿 tokens（价值 120 元）」卡片，12-06 有两站独立核对。周更福利最后一期是 11-23 至 11-29，12 月资讯页只剩产品稿——不是晚发，是停发。老用户没有替代口子，客户端积分照旧导不出 API Key。",
+      "date": "2026-12-07"
     },
     {
-      "title": "TRAE 的 MiniMax-M4 限免今晚 23:59 截止",
+      "title": "TRAE 的 MiniMax-M4 昨晚 23:59 到期，今天已自动转「已失效」",
       "source": "TRAE 中国版",
       "url": "https://docs.trae.cn/ide_minimax-model-new-user-free-trial",
-      "note": "12-03 21:00 至今晚 23:59（北京时间）首次注册的用户才能参加，额度每日 0 点重置、今晚用尽不再补发。要手动选「新用户限免 0x」的模型，Auto 模式不保证免费。",
-      "date": "2026-12-06"
+      "note": "按官方文档的截止时间（12-06 23:59 北京时间），今天构建后这条已灰化并移到列表末尾。新注册的窗口关闭了，官方未宣布延期。",
+      "date": "2026-12-07"
     },
     {
-      "title": "AutoClaw 周福利断档进入第四天，官方 12-04 只发了产品更新",
-      "source": "智谱 AutoClaw",
-      "url": "https://autoclaw.zhipuai.cn/blog/news/",
-      "note": "12-04 官方博客新增的是「GLM-5.4 能看图了」产品文，周福利仍无 M11W5。自动监控 12-05 20:00 抓到的前三条依旧是 M11W4 / M11W3 / M11W1。断档期想拿额度，走小红书那条 1000 万。",
-      "date": "2026-12-06"
+      "title": "清单进入长期额度节奏：有效 36 条，限时只剩七牛与 CodeArts",
+      "source": "本站整理",
+      "url": "https://token.879879.xyz/credits/",
+      "note": "TRAE 转灰后，有明确截止日的只剩两条：七牛 Conatus（12-31）与华为云码道签到活动（12-31）。其余 34 条都是长期免费层或长期积分制，可以放心把日常用量迁移过去。",
+      "date": "2026-12-07"
     }
   ]
 }
