@@ -1217,6 +1217,68 @@
     "expired": false
   },
   {
+    "id": "xai-grok-share",
+    "use": "general",
+    "type": "credit",
+    "region": "global",
+    "hot": 4,
+    "platform": "xAI Grok",
+    "title": "数据共享计划：<span class='hl'>每月 $150 API 额度</span>（需充 $5 激活）",
+    "desc": "官方数据共享文档：选择加入的团队每月获得 $150 免费 API 积分。前提：绑定支付方式并充值至少 $5；积分当月有效、不累积；仅限符合条件的国家/地区，中国大陆不在列表内。你的 API 请求数据会被 xAI 收集用于训练。",
+    "value": "$150 / 月",
+    "valueNote": "需绑卡 + 充 $5，当月有效",
+    "deadline": null,
+    "deadlineNote": "长期政策，随官方调整",
+    "link": "https://docs.x.ai/docs/models",
+    "linkText": "xAI 官方文档",
+    "verify": "partial",
+    "tags": [
+      "需外币卡",
+      "数据共享",
+      "隐私权衡"
+    ],
+    "tip": "参与即同意 <b>xAI 收集你的 API 请求数据</b>用于训练，敏感业务别用；积分<b>当月清零</b>囤不了；$5 是资格门槛不是消费。Grok API 是 OpenAI 兼容格式，接入成本低。",
+    "en": {
+      "p": "xAI Grok",
+      "t": "Data-sharing plan: <span class='hl'>$150/month</span> in API credits ($5 activation)",
+      "d": "xAI's data-sharing docs grant teams $150 in monthly API credits. Requirements: a payment method, a $5 top-up, and opting in to share your API request data. Credits expire monthly; only eligible regions qualify, and mainland China is not on the list.",
+      "v": "$150 / month",
+      "n": "Privacy trade-off; monthly expiry"
+    },
+    "expired": false
+  },
+  {
+    "id": "openai-plus-year-trap",
+    "use": "general",
+    "type": "trap",
+    "region": "global",
+    "hot": 3,
+    "platform": "OpenAI",
+    "title": "「免费领 12 个月 ChatGPT Plus」是<span class='hl'>假的</span>——盗号陷阱",
+    "desc": "X 上流传「OpenAI 开放申请 12 个月免费 Plus」。核实：OpenAI 帮助中心确认没有公开的 Plus 试用；安全媒体已报道同类假活动专盗 Google / Microsoft 账号（连双重验证都能绕过）。真实存在的只有面向学术研究者的 ChatGPT for Researchers（5 万名额，11-23 开放申请）与已截止的学生返校季优惠。",
+    "value": "无此活动",
+    "valueNote": "盗号诈骗风险",
+    "deadline": null,
+    "deadlineNote": "谣言，反复出现",
+    "link": "https://www.kocpc.com.tw/archives/702692",
+    "linkText": "假活动事件报道",
+    "verify": "partial",
+    "tags": [
+      "避坑",
+      "盗号诈骗",
+      "高热度谣言"
+    ],
+    "tip": "凡是要求你<b>登录 Google / Microsoft 账号</b>领 Plus 的页面，都别碰；OpenAI 真活动只会出现在 help.openai.com 与 chatgpt.com 域名内，且从不需要你交出第三方账号凭据。",
+    "en": {
+      "p": "OpenAI",
+      "t": "'Free 12 months of ChatGPT Plus' is <span class='hl'>fake</span> — an account-theft trap",
+      "d": "Posts on X claim OpenAI opened applications for 12 free months of Plus. OpenAI's help center confirms no public Plus trial exists, and security outlets report fake campaigns stealing Google/Microsoft accounts. Real programs are limited to ChatGPT for Researchers (50k slots, applications opened Nov 23).",
+      "v": "No such offer",
+      "n": "Phishing risk"
+    },
+    "expired": false
+  },
+  {
     "id": "autoclaw-weekly",
     "use": "general",
     "type": "limit",

@@ -7,6 +7,8 @@
 0. **外部雷达同步（2026-12-05 起）**：先扫一遍 `ZiChuanLan/freebie-radar` 的在线流（`radar.zichuanlan.top` 的 AI credits 频道）与仓库 README/docs，找我们没覆盖的线索。
    - 它只是**线索源**：每条都要回查官方页（docs / 定价页 / 活动页）才收录；找不到官方出处的，当线索留存、不入清单。
    - 沙箱访问不了 GitHub，用搜索抓页面；需要完整原文时，把详情页存到本地 `sources/` 再读。
+0b. **社媒渠道（2026-12-08 加入）**：X（福利榜 `xbangdan.com/intel/`、官方账号如 @AutoClawAIer）、抖音、小红书、微博——社媒内容**一律当线索**：帖子/视频里说的数字不作数，必须落到官方页面；「亲测白嫖 Google Pro」、公开共享账号、代充代领这类直接跳过（ToS 风险或诈骗）。
+   - 已纳入日常参考的聚合：AI Gazz、赛博鸡蛋（jidan.si）、火花工坊、AI 优惠雷达（aipromonow）、xbangdan 福利榜。
 1. **AutoClaw 周福利**：查官方博客首页前三条（`autoclaw.zhipuai.cn/blog/news/`），看是否出 M11W5 / M12W1；顺带看小红书分享活动（1000 万 Token）是否仍在。
    - 计划任务每次发布也会跑 `scripts/check-autoclaw.ps1`，结果写入 `logs/autoclaw-check.log`；无外网时只记 FAIL，不影响发布。
 2. **灰区复核**：取 1~2 条「已失效」回查官方页，确认有没有被悄悄续期（七牛 11-28 就续到了 12-31）。
