@@ -1403,6 +1403,134 @@
     "expired": false
   },
   {
+    "id": "qoder-minimax4",
+    "use": "coding",
+    "type": "limit",
+    "region": "cn",
+    "hot": 4,
+    "platform": "Qoder（阿里）",
+    "title": "MiniMax-M4 限时免费：<span class='hl'>国内版与国际版都开了</span>，至 12-12 24:00",
+    "desc": "官方文档：12-08 01:00 至 12-12 24:00（北京时间），新注册用户与个人版付费老用户（Lite/Pro/Pro+/Ultra、含会员卡）每日自动获得 MiniMax M4 免费额度，额度内 0× 计费、余额为 0 也能用；超额按 0.16×（8 折）扣 Credits。试用期已过的免费账号与团队/企业版不参与。同账号多产品共享一份，每日 0 点重置。",
+    "value": "每日额度内 0× 计费",
+    "valueNote": "自动生效，无需领取",
+    "deadline": "2026-12-12",
+    "expiresAt": "2026-12-12T23:59:59+08:00",
+    "deadlineNote": "12-12 24:00（北京时间）",
+    "link": "https://docs.qoder.cn/en/events/minimax-m4-discount",
+    "linkText": "Qoder 官方活动文档",
+    "verify": "official",
+    "tags": [
+      "需新注册或付费",
+      "每日重置",
+      "超额 8 折"
+    ],
+    "tip": "每日免费额度官方<b>没有固定数值</b>，按账号浮动，以产品内提示为准；充值不影响免费额度。MiniMax-M4 是 2.74T 参数的原生多模态旗舰，写前端与 3D 互动内容是强项。",
+    "en": {
+      "p": "Qoder (Alibaba)",
+      "t": "MiniMax-M4 free daily quota in <span class='hl'>both CN and global Qoder</span>, ends Dec 12",
+      "d": "Per the official event doc, from Dec 8 01:00 to Dec 12 24:00 Beijing time, new sign-ups and paid individual users get a daily free quota for MiniMax M4 at 0x billing; overage runs at 0.16x. Expired free accounts and teams are excluded.",
+      "v": "0x within daily quota",
+      "n": "Auto-applied, no code"
+    },
+    "expired": false
+  },
+  {
+    "id": "siliconflow-xing41",
+    "use": "general",
+    "type": "limit",
+    "region": "cn",
+    "hot": 3,
+    "platform": "硅基流动 SiliconFlow",
+    "title": "双活动：Xing4.1-Preview <span class='hl'>输入输出全免费</span>至 12-15，实名再送 16 元券",
+    "desc": "官方定价页：Xing4.1-Preview 限时免费，输入、输出与缓存命中均为 0 元，12-15 23:59（北京时间）后恢复收费，需完成实名认证后经模型接口调用。同期活动：至 12-31，完成实名认证可领 1 张 16 元通用代金券（API/批量推理/Pro 模型可用）。",
+    "value": "模型免费 + 16 元券",
+    "valueNote": "两项都需实名认证",
+    "deadline": "2026-12-15",
+    "expiresAt": "2026-12-15T23:59:59+08:00",
+    "deadlineNote": "模型限免至 12-15 23:59",
+    "link": "https://siliconflow.cn/",
+    "linkText": "硅基流动官网",
+    "verify": "partial",
+    "tags": [
+      "需实名",
+      "输入输出全免费",
+      "券至 12-31"
+    ],
+    "tip": "Xing4.1-Preview 是<b>限时免费的新模型</b>，正好拿来跑评测；16 元券是<b>通用代金券</b>，抵 DeepSeek/Qwen/GLM 等付费模型调用。两个动作都在实名后完成，别只领券忘了试模型。",
+    "en": {
+      "p": "SiliconFlow",
+      "t": "Xing4.1-Preview <span class='hl'>fully free</span> until Dec 15, plus ¥16 voucher for KYC",
+      "d": "SiliconFlow lists Xing4.1-Preview as free for input, output and cache reads until Dec 15 23:59 Beijing time (KYC required). A separate campaign gives a ¥16 universal voucher for API, batch and Pro-model usage until Dec 31.",
+      "v": "Free model + ¥16 voucher",
+      "n": "KYC required for both"
+    },
+    "expired": false
+  },
+  {
+    "id": "docker-sandbox",
+    "use": "coding",
+    "type": "credit",
+    "region": "global",
+    "hot": 4,
+    "platform": "Docker",
+    "title": "新用户 <span class='hl'>$250 云沙箱额度</span>：给 Claude Code / Codex 装个云端家",
+    "desc": "官方活动页：新注册 Docker Agentic Platform 一次性领 $250 Cloud Sandboxes 计算额度（替代标准 $25）。沙箱是带独立内核的云端 microVM，关机后 Claude Code、Codex 等编程 Agent 可继续在云端运行。活动至 2027-01-31 23:59（太平洋时间），兑换后 6 个月过期。",
+    "value": "$250 计算额度",
+    "valueNote": "需绑卡，超额度才扣",
+    "deadline": "2027-01-31",
+    "expiresAt": "2027-01-31T23:59:59-08:00",
+    "deadlineNote": "2027-01-31 23:59（太平洋时间）",
+    "link": "https://www.docker.com/c/sbx-promo",
+    "linkText": "官方活动页",
+    "verify": "partial",
+    "tags": [
+      "需外币卡",
+      "6 个月过期",
+      "每账号一份"
+    ],
+    "tip": "按中档规格（4 vCPU / 8GB、$0.28/小时）估算，$250 约够 <b>4 个 Agent 每天跑 7 小时、跑一个月</b>。注意 $250 是<b>计算额度</b>不是 API 余额，不可转让；绑定信用卡后只有超额才扣卡。",
+    "en": {
+      "p": "Docker",
+      "t": "New users get <span class='hl'>$250 Cloud Sandboxes credit</span> (normally $25)",
+      "d": "Docker's official promo grants new Agentic Platform accounts a one-time $250 Cloud Sandboxes compute credit instead of the standard $25, valid until Jan 31, 2027 (PT) or 6 months after redemption. Sandboxes are microVMs with their own kernel that keep coding agents like Claude Code and Codex running in the cloud.",
+      "v": "$250 compute credit",
+      "n": "Card required; 6-month expiry"
+    },
+    "expired": false
+  },
+  {
+    "id": "xingchen-maas",
+    "use": "general",
+    "type": "limit",
+    "region": "cn",
+    "hot": 3,
+    "platform": "电信星辰 MaaS",
+    "title": "主账号限领一次：<span class='hl'>10 亿 Token 资源包</span>，领券窗口至 12-15",
+    "desc": "活动规则：每账号限领一次 10 亿 Token 资源包券（Xing4.1-Preview），领券窗口至 12-15 23:59（北京时间），领券后须在 10 日内在电脑端登录星辰 MaaS 到「开通管理」0 元购买核销。子账号不能领。",
+    "value": "10 亿 Token",
+    "valueNote": "领券至 12-15，10 日内核销",
+    "deadline": "2026-12-15",
+    "expiresAt": "2026-12-15T23:59:59+08:00",
+    "deadlineNote": "领券窗口 12-15 23:59",
+    "link": "https://xingchen.cn/",
+    "linkText": "电信星辰 MaaS",
+    "verify": "partial",
+    "tags": [
+      "需实名",
+      "主账号限领",
+      "10 日内核销"
+    ],
+    "tip": "10 亿是大额包，但有两个坎：<b>领券后 10 日内必须核销</b>、核销后按平台计费规则消耗。平台另有按量后付费，开通前先在控制台确认额度用完后的计费方式，避免误开。",
+    "en": {
+      "p": "Telecom Xingchen MaaS",
+      "t": "Claim a <span class='hl'>1B-token resource pack</span>, coupon window closes Dec 15",
+      "d": "One pack of 1B tokens per main account (Xing4.1-Preview); the coupon window runs until Dec 15 23:59 Beijing time and must be redeemed within 10 days in the desktop console. Sub-accounts cannot claim.",
+      "v": "1B tokens",
+      "n": "Redeem within 10 days of claiming"
+    },
+    "expired": false
+  },
+  {
     "id": "yunzhisheng-uplan",
     "use": "multimodal",
     "type": "free",
