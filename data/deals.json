@@ -1657,6 +1657,102 @@
     "expired": false
   },
   {
+    "id": "coze-trae-lite",
+    "use": "general",
+    "type": "limit",
+    "region": "cn",
+    "hot": 3,
+    "platform": "扣子（Coze）",
+    "title": "更名 TRAE 轻量版：<span class='hl'>每日登录积分翻倍至 120</span>，活动至 12-16",
+    "desc": "官方公告：12-11 起扣子（coze.cn）升级为 TRAE 轻量版（lite.trae.cn，过渡期至 2027-01-07），品牌升级期间个人免费版每日登录积分限时翻倍（60 → 120），可抵扣智能体或工作流里的豆包·2.1·turbo 用量。登录即领，每账号每天一次，领取后 1 天有效。",
+    "value": "120 积分 / 天",
+    "valueNote": "活动至 12-16 00:00（北京）",
+    "deadline": "2026-12-16",
+    "expiresAt": "2026-12-16T00:00:00+08:00",
+    "deadlineNote": "12-16 00:00（北京时间）",
+    "link": "https://docs.coze.cn/coze-brand-upgrade-for-personal",
+    "linkText": "官方升级公告",
+    "verify": "partial",
+    "tags": [
+      "需登录",
+      "积分限产品内",
+      "限期活动"
+    ],
+    "tip": "翻倍是<b>限时活动</b>（12-16 结束），之后按常态 60 积分/天；账号体系迁到 TRAE 轻量版后，绑定 TRAE 账号可让扣子与 TRAE 双端积分共享。",
+    "en": {
+      "p": "Coze (TRAE Lite)",
+      "t": "Rebranded to TRAE Lite: <span class='hl'>daily points doubled to 120</span> until Dec 16",
+      "d": "Coze (coze.cn) upgrades to TRAE Lite on Dec 11 (transition until Jan 7, 2027); during the brand upgrade, personal free accounts earn double daily login points (60 to 120) usable for Doubao 2.1 turbo in agents and workflows, once per day, valid 1 day after claim.",
+      "v": "120 points / day",
+      "n": "Campaign ends Dec 16"
+    },
+    "expired": false
+  },
+  {
+    "id": "scaledown-dec",
+    "use": "general",
+    "type": "limit",
+    "region": "global",
+    "hot": 3,
+    "platform": "ScaleDown",
+    "title": "12 月限免 <span class='hl'>五款专用小模型</span>，新户另送 5000 万 Token",
+    "desc": "官方文档：12 月自助注册创建 API 密钥即可免费使用五款专用模型——Classify（分类）、Extract（字段提取）、Toolcall（工具调用）、Summarize（长文摘要）、Compress（上下文压缩）；定价页另标注新账户赠送 5000 万 Token 起步额度，无需绑卡，具体限额以控制台为准。",
+    "value": "五款专用模型免费",
+    "valueNote": "新户 5000 万 Token 起步",
+    "deadline": "2026-12-31",
+    "expiresAt": "2026-12-31T23:59:59+08:00",
+    "deadlineNote": "12-31 23:59（北京时间）",
+    "link": "https://scaledown.ai/",
+    "linkText": "ScaleDown 官网",
+    "verify": "partial",
+    "tags": [
+      "无需绑卡",
+      "专用小模型",
+      "新户赠额"
+    ],
+    "tip": "专用小模型（分类/提取/摘要/压缩）<b>比通用大模型便宜且快</b>，适合做数据管道；5000 万起步额度用来验证管线绰绰有余。",
+    "en": {
+      "p": "ScaleDown",
+      "t": "December free tier: <span class='hl'>5 specialized models</span> + 50M starter tokens",
+      "d": "Per the official docs, self-serve API keys created in December get free access to five specialized models — Classify, Extract, Toolcall, Summarize and Compress — no card required; pricing lists a 50M-token starter grant for new accounts.",
+      "v": "5 specialized models free",
+      "n": "50M starter tokens"
+    },
+    "expired": false
+  },
+  {
+    "id": "scnet-maas",
+    "use": "general",
+    "type": "limit",
+    "region": "cn",
+    "hot": 3,
+    "platform": "国家超算互联网 SCNet",
+    "title": "MaaS 新客尝鲜：<span class='hl'>1000 万 Token</span>，活动至 12-31",
+    "desc": "官方活动页（已直读核实）：活动期内首次注册免费领 1000 万 Token 量包，实时到账、30 天有效，每账号限领 1 次，总量有限先到先得；赠送 Token 优先使用，用尽后自动扣现金余额——不想扣费请在用尽前停用。",
+    "value": "1000 万 Token",
+    "valueNote": "30 天有效，用尽转扣费",
+    "deadline": "2026-12-31",
+    "expiresAt": "2026-12-31T23:59:59+08:00",
+    "deadlineNote": "活动期至 12-31 23:59",
+    "link": "https://www.scnet.cn/home/subject/maas/index.html",
+    "linkText": "官方 MaaS 活动页",
+    "verify": "partial",
+    "tags": [
+      "需注册",
+      "30 天有效",
+      "用尽转扣费"
+    ],
+    "tip": "注意「赠送 Token 用尽后自动扣现金余额」这条——<b>不想被扣费就提前停用</b>；同一自然人多账号不重复计新人。",
+    "en": {
+      "p": "SCNet (National Supercomputing)",
+      "t": "MaaS trial: <span class='hl'>10M tokens</span> for first-time users, campaign ends Dec 31",
+      "d": "Per the official campaign page, first-time registrations during the event get a 10M-token pack (credited instantly, valid 30 days), one per account while stock lasts. Gifted tokens are consumed first, then billing switches to cash balance — disable it before exhaustion if you don't want charges.",
+      "v": "10M tokens",
+      "n": "30-day validity; auto-switch to paid"
+    },
+    "expired": false
+  },
+  {
     "id": "yunzhisheng-uplan",
     "use": "multimodal",
     "type": "free",

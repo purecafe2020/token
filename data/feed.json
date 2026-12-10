@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "note": "编辑精选：标题与点评为人工整理，不是自动抓取；每条都保留来源链接。",
   "items": [
     {
-      "title": "四条新收录：微信小程序 10 亿 Token、Meta Muse 限免、SubQ 4M 上下文、B 站免费翻译接口",
-      "source": "腾讯云开发 / Meta / SubQ / 哔哩哔哩",
+      "title": "三条新收录：扣子更名翻倍、ScaleDown 五款专用模型、国家超算 1000 万",
+      "source": "扣子 / ScaleDown / 国家超算互联网",
       "url": "https://token.879879.xyz/credits/",
-      "note": "今天补进清单的四个：① 微信小程序云开发送混元 10 亿 Token + 10 万张生图（限小程序内，6 个月有效）；② Meta Muse Ember 1.1 多平台免费至北京 12-16 15:59；③ SubQ Savant 1.4 的 4M 超长上下文免费至 12-13；④ B 站 Index-Translate 免费公开图文翻译接口，无需注册。",
-      "date": "2026-12-10"
+      "note": "① 扣子 12-11 起更名 TRAE 轻量版，日领积分限时翻倍至 120（至 12-16）；② ScaleDown 12 月限免五款专用小模型 + 新户 5000 万 Token（至 12-31）；③ 国家超算互联网 MaaS 新客 1000 万 Token（官方页直读核实，至 12-31，30 天有效）。",
+      "date": "2026-12-11"
     },
     {
-      "title": "提醒：SubQ 免费期只有几天，Qoder MiniMax-M4 还剩 3 天",
-      "source": "SubQ / Qoder",
-      "url": "https://docs.qoder.cn/en/events/minimax-m4-discount",
-      "note": "本周内到期的两个：SubQ Savant 1.4（4M 上下文）12-13 截止；Qoder 双版 MiniMax-M4 每日限免 12-12 24:00 截止。别收藏了忘用——限免清单的价值就在「看到就去试」。",
-      "date": "2026-12-10"
+      "title": "灰区复核继续：已失效 9 条中未见任何官方重启",
+      "source": "本站核实",
+      "url": "https://token.879879.xyz/credits/",
+      "note": "复查了 OpenModel、HiAPI、Qwen4-Max、AutoClaw 周福利、TRAE MiniMax-M4 等失效条目的官方页，均无重启迹象。失效判定维持不变，清单继续按「有效 36 / 已失效 9」运行。",
+      "date": "2026-12-11"
     },
     {
-      "title": "AutoClaw 周福利停发已一周，注册礼 2 亿仍在",
+      "title": "AutoClaw 断档第七天：监控连续六次抓取无新一期",
       "source": "智谱 AutoClaw",
       "url": "https://autoclaw.zhipuai.cn/blog/news/",
-      "note": "自动监控连续多日抓到的最新周福利仍是 M11W4。官网首页的新用户注册礼（2 亿 Tokens）仍在，无截止日。老用户专属口子是小红书分享（1000 万），断档期别白蹲。",
-      "date": "2026-12-10"
+      "note": "自动监控 12-06 与 12-07 两次抓取，官方博客前三条仍是 M11W4 / M11W3 / M11W1。周福利改版为注册礼（2 亿 Tokens）后确实没有再按周发放。有新公告会第一时间收录。",
+      "date": "2026-12-11"
     }
   ]
 }
