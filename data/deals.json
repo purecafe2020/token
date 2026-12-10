@@ -1531,6 +1531,132 @@
     "expired": false
   },
   {
+    "id": "wx-miniprogram-hunyuan",
+    "use": "general",
+    "type": "limit",
+    "region": "cn",
+    "hot": 4,
+    "platform": "微信小程序 · 腾讯云开发",
+    "title": "小程序云开发送 <span class='hl'>10 亿 Token + 10 万张生图</span>",
+    "desc": "腾讯云开发官方活动：在微信公众平台报名（小程序账号限一次），赠混元系列 10 亿 Token 与 10 万张文生图额度，限小程序基础库、云函数、云托管与云开发控制台内调用。额度包自申请成功起 6 个月有效，活动至 12-31 23:59。",
+    "value": "10 亿 Token + 10 万张生图",
+    "valueNote": "需实名 + 小程序账号，1 年有效",
+    "deadline": "2026-12-31",
+    "expiresAt": "2026-12-31T23:59:59+08:00",
+    "deadlineNote": "报名至 12-31 23:59",
+    "link": "https://developers.weixin.qq.com/miniprogram/dev/wxcloud/",
+    "linkText": "微信云开发文档",
+    "verify": "partial",
+    "tags": [
+      "需实名",
+      "限小程序内",
+      "6 个月有效"
+    ],
+    "tip": "两个前提：<b>要在微信公众平台报名</b>（小程序账号限一次），且额度<b>只在小程序云开发内使用</b>，不能导 API；混元 hy3 将于 12-30 下线转 hy4-flash，代码须一并改为 cloudbase 新调用方式。",
+    "en": {
+      "p": "WeChat Mini Program (Tencent CloudBase)",
+      "t": "Mini Program cloud dev grants <span class='hl'>1B tokens + 100k images</span>",
+      "d": "Register via the WeChat Official platform (one per Mini Program account) to receive 1B Hunyuan tokens and 100k text-to-image credits, usable inside Mini Program cloud functions, CloudBase console and SDK. The pack lasts 6 months from approval; the campaign closes Dec 31.",
+      "v": "1B tokens + 100k images",
+      "n": "KYC + Mini Program account required"
+    },
+    "expired": false
+  },
+  {
+    "id": "meta-muse-ember",
+    "use": "general",
+    "type": "limit",
+    "region": "global",
+    "hot": 4,
+    "platform": "Meta",
+    "title": "Muse Ember 1.1 <span class='hl'>多平台免费至 12-16</span>（PST 23:59）",
+    "desc": "Meta 12-07 发布 Muse Ember 1.1（原生文本/图/音/视频多模态），在 Meta Model API、Google Cloud（受容量限制）、OpenCode、OpenRouter、Vercel、Oracle 免费开放至 2026-12-15 23:59 PST（北京 12-16 15:59），之后按 $0.07 输入 / $0.35 输出每百万 token 计费。",
+    "value": "免费期至 12-16 15:59（北京）",
+    "valueNote": "OpenRouter / Vercel 等多渠道",
+    "deadline": "2026-12-15",
+    "expiresAt": "2026-12-15T23:59:59-08:00",
+    "deadlineNote": "12-15 23:59 PST",
+    "link": "https://openrouter.ai/models",
+    "linkText": "OpenRouter 模型页",
+    "verify": "partial",
+    "tags": [
+      "多平台",
+      "免费期短",
+      "多模态"
+    ],
+    "tip": "免费期在 <b>OpenRouter、Vercel AI Gateway、Meta Model API</b> 等多个渠道都开放，哪家顺手用哪家；到期后 $0.07/$0.35 每百万 token，别把限免价当成常态。",
+    "en": {
+      "p": "Meta",
+      "t": "Muse Ember 1.1 <span class='hl'>free across platforms until Dec 15</span> (PST 23:59)",
+      "d": "Meta released Muse Ember 1.1 (natively multimodal) on Dec 7; it is free until Dec 15 23:59 PST on Meta Model API, Vercel AI Gateway, OpenRouter, Oracle and OpenCode, then $0.07/$0.35 per million tokens.",
+      "v": "Free until Dec 16 15:59 Beijing",
+      "n": "Multiple platforms"
+    },
+    "expired": false
+  },
+  {
+    "id": "subq-savant",
+    "use": "general",
+    "type": "limit",
+    "region": "global",
+    "hot": 3,
+    "platform": "SubQ",
+    "title": "SubQ Savant 1.4：<span class='hl'>4M 上下文免费至 12-13</span>",
+    "desc": "官网首页与定价区标注：SubQ Savant 1.4 免费至 2026-12-13，400 万 token 超长上下文，OpenAI 兼容 API（https://api.subq.ai/v1）；免费期后输入 $0.10 / 输出 $0.50 每百万 token，缓存读 $0.01。",
+    "value": "免费至 12-13",
+    "valueNote": "注册创建 API Key 即可用",
+    "deadline": "2026-12-13",
+    "deadlineNote": "12-13 截止（时区未标）",
+    "link": "https://subq.ai/",
+    "linkText": "SubQ 官网",
+    "verify": "partial",
+    "tags": [
+      "需注册",
+      "4M 上下文",
+      "免费期短"
+    ],
+    "tip": "<b>400 万 token 上下文</b>是目前少见的超长窗口，适合整库代码分析这类任务；免费期只有几天，跑完评测就撤，别押注生产。",
+    "en": {
+      "p": "SubQ",
+      "t": "SubQ Savant 1.4: <span class='hl'>4M context free until Dec 13</span>",
+      "d": "The official homepage and pricing list SubQ Savant 1.4 as free through Dec 13, 2026 — a 4M-token context window with an OpenAI-compatible API; afterwards $0.10 input / $0.50 output per million tokens.",
+      "v": "Free until Dec 13",
+      "n": "Short free window"
+    },
+    "expired": false
+  },
+  {
+    "id": "bilibili-translate",
+    "use": "general",
+    "type": "free",
+    "region": "cn",
+    "hot": 3,
+    "platform": "哔哩哔哩",
+    "title": "Index-Translate <span class='hl'>免费公开图文翻译接口</span>，无需注册",
+    "desc": "B 站开放 Index-Translate-35B-A3B 公网推理接口（https://index-translate.bilibili.com/v1），文字与图片翻译免费调用、无需注册，兼容 OpenAI 接口格式。",
+    "value": "免费调用",
+    "valueNote": "无需注册，次数以官方为准",
+    "deadline": null,
+    "deadlineNote": "长期，以官方为准",
+    "link": "https://index-translate.bilibili.com/v1",
+    "linkText": "公开接口地址",
+    "verify": "partial",
+    "tags": [
+      "无需注册",
+      "OpenAI 兼容",
+      "翻译专用"
+    ],
+    "tip": "<b>无需注册、无 Key</b>，OpenAI 兼容格式直接调；35B-A3B 架构，适合图文翻译场景。公开接口可能有速率与稳定性波动，别压生产流量。",
+    "en": {
+      "p": "Bilibili",
+      "t": "Index-Translate: <span class='hl'>free public text/image translation API</span>",
+      "d": "Bilibili exposes an open inference endpoint for Index-Translate-35B-A3B text and image translation — free, no registration, OpenAI-compatible format.",
+      "v": "Free API",
+      "n": "No registration; rate limits may apply"
+    },
+    "expired": false
+  },
+  {
     "id": "yunzhisheng-uplan",
     "use": "multimodal",
     "type": "free",
