@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "note": "编辑精选：标题与点评为人工整理，不是自动抓取；每条都保留来源链接。",
   "items": [
     {
-      "title": "三条新收录：扣子更名翻倍、ScaleDown 五款专用模型、国家超算 1000 万",
-      "source": "扣子 / ScaleDown / 国家超算互联网",
+      "title": "三条新收录：京东云 2 元包、Fortytwo 免费 DeepSeek、TRAE Kuka-T 限免",
+      "source": "京东云 / Fortytwo / TRAE",
       "url": "https://token.879879.xyz/credits/",
-      "note": "① 扣子 12-11 起更名 TRAE 轻量版，日领积分限时翻倍至 120（至 12-16）；② ScaleDown 12 月限免五款专用小模型 + 新户 5000 万 Token（至 12-31）；③ 国家超算互联网 MaaS 新客 1000 万 Token（官方页直读核实，至 12-31，30 天有效）。",
-      "date": "2026-12-11"
+      "note": "① 京东云 JoyMaaS 新客 2 元体验包约 1250 万 Token，七大模型一个 Key（媒体报道）；② Fortytwo 零余额免费用 DeepSeek V4.1 Flash，每天 300 万输入 + 100 万输出；③ TRAE 国内版 Kuka-T 个人版限免至 12-17 中午。",
+      "date": "2026-12-12"
     },
     {
-      "title": "灰区复核继续：已失效 9 条中未见任何官方重启",
-      "source": "本站核实",
-      "url": "https://token.879879.xyz/credits/",
-      "note": "复查了 OpenModel、HiAPI、Qwen4-Max、AutoClaw 周福利、TRAE MiniMax-M4 等失效条目的官方页，均无重启迹象。失效判定维持不变，清单继续按「有效 36 / 已失效 9」运行。",
-      "date": "2026-12-11"
+      "title": "Qoder MiniMax-M4 今晚 24:00 截止，没赶上就没有了",
+      "source": "Qoder（阿里）",
+      "url": "https://docs.qoder.cn/en/events/minimax-m4-discount",
+      "note": "国内版与国际版同步，新注册用户与付费老用户每日免费额度（0× 计费），最后一天是今天。试用已结束的免费账号不参与，只享 8 折。",
+      "date": "2026-12-12"
     },
     {
-      "title": "AutoClaw 断档第七天：监控连续六次抓取无新一期",
-      "source": "智谱 AutoClaw",
-      "url": "https://autoclaw.zhipuai.cn/blog/news/",
-      "note": "自动监控 12-06 与 12-07 两次抓取，官方博客前三条仍是 M11W4 / M11W3 / M11W1。周福利改版为注册礼（2 亿 Tokens）后确实没有再按周发放。有新公告会第一时间收录。",
-      "date": "2026-12-11"
+      "title": "超算互联网的隐藏玩法：1 毛秒杀 5000 万 DeepSeek 包",
+      "source": "国家超算互联网 SCNet",
+      "url": "https://www.scnet.cn/home/subject/maas/index.html",
+      "note": "在已有的 1000 万新客额度之外，活动页「新客首单特惠」里有 5000 万 Token 的 DeepSeek-V4.1-Flash-1017 / GLM-5.3-Flash 包，秒杀价 0.1 元（每天 10 点开抢、限购 1 次，商品卡标 12-15 截止）。已补进对应条目的坑点说明。",
+      "date": "2026-12-12"
     }
   ]
 }

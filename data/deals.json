@@ -1742,13 +1742,107 @@
       "30 天有效",
       "用尽转扣费"
     ],
-    "tip": "注意「赠送 Token 用尽后自动扣现金余额」这条——<b>不想被扣费就提前停用</b>；同一自然人多账号不重复计新人。",
+    "tip": "注意「赠送 Token 用尽后自动扣现金余额」这条——<b>不想被扣费就提前停用</b>；同一自然人多账号不重复计新人。另：活动页有「新客首单特惠」，5000 万 Token 的 DeepSeek-V4.1-Flash-1017 / GLM-5.3-Flash 包秒杀价 0.1 元（每天 10 点开抢，限购 1 次，商品卡标 12-15 截止）。",
     "en": {
       "p": "SCNet (National Supercomputing)",
       "t": "MaaS trial: <span class='hl'>10M tokens</span> for first-time users, campaign ends Dec 31",
       "d": "Per the official campaign page, first-time registrations during the event get a 10M-token pack (credited instantly, valid 30 days), one per account while stock lasts. Gifted tokens are consumed first, then billing switches to cash balance — disable it before exhaustion if you don't want charges.",
       "v": "10M tokens",
       "n": "30-day validity; auto-switch to paid"
+    },
+    "expired": false
+  },
+  {
+    "id": "jdcloud-joymaas",
+    "use": "general",
+    "type": "credit",
+    "region": "cn",
+    "hot": 4,
+    "platform": "京东云 JoyMaaS",
+    "title": "新客体验包 <span class='hl'>2 元 / 约 1250 万 Token</span>，七大模型一个 Key",
+    "desc": "京东云 12-11 推出 JoyMaaS 积分包与「全民AI计划」：新客体验包 2 元含约 1250 万 Tokens，覆盖 DeepSeek、GLM、Kimi、MiniMax 等七大主流模型（最高 1M 上下文），兼容 Claude Code、Cursor 等编程工具；另有夜间包（22:00-次日 8:00）19.9 元起、全时包月 9.9 元起。",
+    "value": "2 元 / 约 1250 万 Token",
+    "valueNote": "媒体报道，官网以实际为准",
+    "deadline": null,
+    "deadlineNote": "长期，以官网为准",
+    "link": "https://www.jdcloud.com/",
+    "linkText": "京东云官网",
+    "verify": "partial",
+    "tags": [
+      "需注册",
+      "多模型聚合",
+      "兼容编程工具"
+    ],
+    "tip": "2 元包是新客价，<b>核心卖点是一个平台账号切换七家模型</b>，不用多平台开户充值；夜间包（22 点后）便宜但只适合能凌晨跑任务的人。",
+    "en": {
+      "p": "JD Cloud JoyMaaS",
+      "t": "Starter pack <span class='hl'>¥2 / ~12.5M tokens</span> across 7 model families",
+      "d": "JD Cloud launched JoyMaaS credit packs with an 'AI for Everyone' campaign on Dec 11: the ¥2 starter pack covers about 12.5M tokens across DeepSeek, GLM, Kimi, MiniMax and more (up to 1M context), compatible with Claude Code and Cursor. Night packs from ¥19.9.",
+      "v": "¥2 / ~12.5M tokens",
+      "n": "Per media report; verify on site"
+    },
+    "expired": false
+  },
+  {
+    "id": "fortytwo-deepseek",
+    "use": "general",
+    "type": "free",
+    "region": "global",
+    "hot": 3,
+    "platform": "Fortytwo",
+    "title": "零余额免费用 <span class='hl'>DeepSeek V4.1 Flash 1017</span>：每天 300 万输入 + 100 万输出",
+    "desc": "邮箱开通 Fortytwo 账号、创建 API 密钥后选 deepseek/deepseek-v4.1-flash-1017:free：每账号每天 300 万未缓存输入 + 100 万输出 Token（限速每分钟 10 次、每小时 250 次），零余额可用，免费版下架时间未公布。输入输出会用于改进服务。",
+    "value": "每日 300 万输入 + 100 万输出",
+    "valueNote": "输入输出用于改进服务",
+    "deadline": null,
+    "deadlineNote": "免费版下架时间未公布",
+    "link": "https://aishuo.cc/free-tokens",
+    "linkText": "收录来源（爱说，含核实日期）",
+    "verify": "partial",
+    "tags": [
+      "需注册",
+      "数据共享",
+      "每日重置"
+    ],
+    "tip": "<b>输入输出会用于改进服务</b>，机密内容别发；限速 10 RPM / 250 RPH 对个人够用；免费版随时可能下架，重要工作流留备选。",
+    "en": {
+      "p": "Fortytwo",
+      "t": "Free DeepSeek V4.1 Flash: <span class='hl'>3M input + 1M output tokens/day</span>, zero balance OK",
+      "d": "Open a Fortytwo account with an email, create an API key and pick deepseek/deepseek-v4.1-flash-1017:free — 3M uncached input and 1M output tokens per day (10 RPM, 250 RPH), usable with zero balance, unpublished end date. Requests are used to improve the service.",
+      "v": "3M in + 1M out / day",
+      "n": "Data used for training"
+    },
+    "expired": false
+  },
+  {
+    "id": "trae-kuka-t",
+    "use": "coding",
+    "type": "limit",
+    "region": "cn",
+    "hot": 3,
+    "platform": "TRAE 中国版",
+    "title": "个人版限时免费用 <span class='hl'>Kuka-T</span>，每日限额（至 12-17 中午）",
+    "desc": "TRAE 国内版个人版用户在每日限额内使用 Kuka-T 扣 0 积分，次数按账号跨设备共享，每天 0 点重置、未用完不累计；活动至 12-17 12:00（北京时间）。付费只影响排队顺序，免费次数相同。",
+    "value": "每日限额内 0 积分",
+    "valueNote": "12-17 12:00 截止",
+    "deadline": "2026-12-17",
+    "expiresAt": "2026-12-17T12:00:00+08:00",
+    "deadlineNote": "12-17 12:00（北京时间）",
+    "link": "https://docs.trae.cn/",
+    "linkText": "TRAE 官方文档",
+    "verify": "partial",
+    "tags": [
+      "个人版",
+      "每日限额",
+      "限期活动"
+    ],
+    "tip": "扣 0 积分 ≠ 无限用：<b>每日限额用完当天就没了</b>，跨设备共享同一份额度；活动 12-17 中午结束，之后恢复正常计费。",
+    "en": {
+      "p": "TRAE (China)",
+      "t": "Kuka-T free for individual users within <span class='hl'>daily quota</span>, until Dec 17 noon",
+      "d": "TRAE China individual-plan users can use Kuka-T at 0 credits within a daily quota shared across devices, resetting at 00:00; the promotion ends Dec 17, 12:00 Beijing time. Payment only affects queue priority.",
+      "v": "0 credits in daily quota",
+      "n": "Ends Dec 17 noon"
     },
     "expired": false
   },
