@@ -1432,7 +1432,7 @@
       "v": "0x within daily quota",
       "n": "Auto-applied, no code"
     },
-    "expired": false
+    "expired": true
   },
   {
     "id": "siliconflow-xing41",
@@ -1843,6 +1843,100 @@
       "d": "TRAE China individual-plan users can use Kuka-T at 0 credits within a daily quota shared across devices, resetting at 00:00; the promotion ends Dec 17, 12:00 Beijing time. Payment only affects queue priority.",
       "v": "0 credits in daily quota",
       "n": "Ends Dec 17 noon"
+    },
+    "expired": false
+  },
+  {
+    "id": "krafton-raon",
+    "use": "general",
+    "type": "free",
+    "region": "global",
+    "hot": 4,
+    "platform": "KRAFTON Raon-1 mini",
+    "title": "韩国大厂 <span class='hl'>Raon-1 mini API 限时免费</span>，OpenAI/Anthropic 双格式",
+    "desc": "KRAFTON（绝地求生开发商）官方：Raon-1 mini（30B-A4B MoE，主打韩语+英语 Agent 任务）API 限时免费，无 Token 硬额度、有速率限制。Base URL https://raon-api.krafton.ai/v1，模型 ID raon-1-mini，兼容 OpenAI Chat Completions / Codex / Claude Code 三种格式，262K 上下文；权重已在 Hugging Face 以 Apache 2.0 开源。",
+    "value": "API 免费期（无硬额度）",
+    "valueNote": "有 RPM/TPM 限制，未公布截止",
+    "deadline": null,
+    "deadlineNote": "限时免费，随时可能收",
+    "link": "https://raon-mini.krafton.ai/en",
+    "linkText": "Raon 官网与文档",
+    "verify": "partial",
+    "tags": [
+      "需注册",
+      "OpenAI 兼容",
+      "主打韩英"
+    ],
+    "tip": "没公布硬截止 = <b>说收就收</b>，别当生产依赖；推理默认开启，思考 token 算进输出并与答案共用 max_tokens 预算，想快把 reasoning effort 设为 none；主打韩英，中文任务先自测。",
+    "en": {
+      "p": "KRAFTON Raon-1 mini",
+      "t": "KRAFTON's <span class='hl'>Raon-1 mini API is free for a limited time</span>",
+      "d": "KRAFTON offers its Raon-1 mini (30B-A4B MoE, Korean+English agent tasks) API free for a limited time — no hard token quota, rate limits apply. Base URL https://raon-api.krafton.ai/v1, model raon-1-mini, compatible with OpenAI / Codex / Claude Code formats, 262K context; weights are Apache 2.0 on Hugging Face.",
+      "v": "Free during limited period",
+      "n": "Rate-limited; no end date"
+    },
+    "expired": false
+  },
+  {
+    "id": "inception-mercury",
+    "use": "general",
+    "type": "credit",
+    "region": "global",
+    "hot": 3,
+    "platform": "Inception Labs",
+    "title": "新账号送 <span class='hl'>1 亿 Mercury Token</span>，可用至 12-28",
+    "desc": "每个新 Inception API Key 赠送 1 亿 tokens（无需绑卡），Mercury 系列扩散语言模型；赠额本身无有效期，但 Mercury API 官方可用至 2026-12-28 08:00（北京时间）。限速 1000 RPM、100 万输入 / 10 万输出 token 每分钟。需海外账号。",
+    "value": "1 亿 Token（一次性）",
+    "valueNote": "API 服务 12-28 截止",
+    "deadline": "2026-12-28",
+    "expiresAt": "2026-12-28T08:00:00+08:00",
+    "deadlineNote": "API 可用至 12-28 08:00",
+    "link": "https://www.inceptionlabs.ai/blog/mercury-2-10x-free-tokens",
+    "linkText": "Inception 官方博客",
+    "verify": "partial",
+    "tags": [
+      "需海外账号",
+      "无需绑卡",
+      "一次性赠额"
+    ],
+    "tip": "<b>赠额没用完也会随 API 服务在 12-28 停止</b>而作废，别囤着；扩散式架构出 token 快，适合跑吞吐任务。",
+    "en": {
+      "p": "Inception Labs",
+      "t": "1 亿 free Mercury tokens per new key — <span class='hl'>API closes Dec 28</span>",
+      "d": "Every new Inception API key comes with 100M tokens (no card needed) for the Mercury diffusion language models; the gift has no expiry of its own, but the Mercury API is available only until Dec 28, 08:00 Beijing time. Limits: 1000 RPM, 1M input and 100k output tokens per minute. Overseas accounts only.",
+      "v": "100M tokens",
+      "n": "API closes Dec 28"
+    },
+    "expired": false
+  },
+  {
+    "id": "cerebras-inkling",
+    "use": "general",
+    "type": "limit",
+    "region": "global",
+    "hot": 3,
+    "platform": "Cerebras",
+    "title": "Inkling 2 Small <span class='hl'>限时预览免费</span>，官方称最高 2000 token/秒",
+    "desc": "Cerebras 12-11 官方博客：Thinking Machines Lab 的 Inkling 2 Small（594B 总参 / 17B 激活多模态推理模型）上线 Cerebras Cloud 限时预览，OpenAI 兼容、模型 ID inkling-2-small，官方称最高 2,000 token/秒；预览期至 2027-01-13，预览定价 $0.19 输入 / $1.50 输出每百万 token。",
+    "value": "限时预览免费",
+    "valueNote": "至 2027-01-13（时区未标）",
+    "deadline": "2027-01-13",
+    "deadlineNote": "2027-01-13（时区未标）",
+    "link": "https://www.cerebras.ai/blog/inkling-2",
+    "linkText": "Cerebras 官方博客",
+    "verify": "partial",
+    "tags": [
+      "需海外账号",
+      "限时预览",
+      "OpenAI 兼容"
+    ],
+    "tip": "免费试用的<b>具体额度与限流官方未写</b>，以 Cerebras Cloud 控制台为准（第三方称新账号 $5 试用额度需绑卡，未在官方博客核到）；需海外账号。",
+    "en": {
+      "p": "Cerebras",
+      "t": "Inkling 2 Small <span class='hl'>free preview until Jan 13</span> at up to 2000 tokens/s",
+      "d": "Cerebras' Dec 11 blog: Thinking Machines Lab's Inkling 2 Small (594B MoE / 17B active multimodal reasoning) is on Cerebras Cloud as a limited preview until Jan 13, 2027 — OpenAI-compatible, model ID inkling-2-small, up to 2000 tokens/s claimed. Preview pricing $0.19 input / $1.50 output per million tokens.",
+      "v": "Free preview until Jan 13",
+      "n": "Quota details unpublished"
     },
     "expired": false
   },
