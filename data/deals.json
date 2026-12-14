@@ -1623,7 +1623,7 @@
       "v": "Free until Dec 13",
       "n": "Short free window"
     },
-    "expired": false
+    "expired": true
   },
   {
     "id": "bilibili-translate",
@@ -1999,6 +1999,68 @@
       "d": "All Token Factory calls are free through Dec 16, covering DeepSeek V4.1 Flash, MiniMax M3.1 Flash and Qwen2.5 1.5B; verify a phone number to create a key, no card needed.",
       "v": "Free calls",
       "n": "Until Dec 16"
+    },
+    "expired": false
+  },
+  {
+    "id": "vikasit-daily",
+    "use": "general",
+    "type": "free",
+    "region": "global",
+    "hot": 3,
+    "platform": "Vikasit AI",
+    "title": "开发者登录送 <span class='hl'>200 万 Token / 天</span>，免绑卡",
+    "desc": "TokenMost 12-13 核验：开发者账号登录即得每日 200 万 Token，无需绑卡；额度仅限 Nova 推理 API，其他模型按量计费；官方注明免费日额度可能调整。",
+    "value": "200 万 Token / 天",
+    "valueNote": "仅 Nova API，免绑卡",
+    "deadline": null,
+    "deadlineNote": "长期每日额度，官方可能调整",
+    "link": "https://tokenmost.com/free-ai-api.html",
+    "linkText": "TokenMost 核验页（12-13）",
+    "verify": "partial",
+    "tags": [
+      "免绑卡",
+      "每日重置",
+      "仅 Nova API"
+    ],
+    "tip": "免费日额<b>只覆盖 Nova</b> 一个模型，调用其他模型直接按量扣费；日额度官方声明可调整，重负载任务别把它当稳定基座。",
+    "en": {
+      "p": "Vikasit AI",
+      "t": "Developer login grants <span class='hl'>2M tokens / day</span>, no card needed",
+      "d": "Verified by TokenMost on Dec 13: developer accounts get 2M tokens per day at login with no card required; the quota covers only the Nova inference API while other models are billed per use, and the official docs note the daily free quota may change.",
+      "v": "2M tokens / day",
+      "n": "Nova API only, no card"
+    },
+    "expired": false
+  },
+  {
+    "id": "experiential-daily",
+    "use": "general",
+    "type": "free",
+    "region": "global",
+    "hot": 3,
+    "platform": "Experiential Labs",
+    "title": "绑卡验资（$1 可退）送 <span class='hl'>100 万 Token / 天</span>",
+    "desc": "TokenMost 12-14 核验：绑定一张可退还的 $1 验卡后，每天 100 万 Token 额度（UTC 0 点重置），可选 GPT-6 Luna、DeepSeek V4.1 Flash、Clef；限速每分钟 10 次请求或 25 万 Token。",
+    "value": "100 万 Token / 天",
+    "valueNote": "需 $1 可退验卡",
+    "deadline": null,
+    "deadlineNote": "长期每日额度",
+    "link": "https://tokenmost.com/free-ai-api.html",
+    "linkText": "TokenMost 核验页（12-14）",
+    "verify": "partial",
+    "tags": [
+      "需绑卡",
+      "$1 可退",
+      "每日重置"
+    ],
+    "tip": "「可退还」的 $1 也是<b>真实绑卡动作</b>，介意或没有海外卡的直接跳过；额度按 <b>UTC 0 点</b>重置（北京 8 点），限速 10 次请求或 25 万 Token / 分钟。",
+    "en": {
+      "p": "Experiential Labs",
+      "t": "1M tokens / day with a <span class='hl'>refundable $1 card check</span>",
+      "d": "Verified by TokenMost on Dec 14: after adding a refundable $1 card, accounts get 1M tokens per day (resets 00:00 UTC) for GPT-6 Luna, DeepSeek V4.1 Flash and Clef, rate-limited to 10 requests or 250K tokens per minute.",
+      "v": "1M tokens / day",
+      "n": "Refundable $1 card required"
     },
     "expired": false
   }
