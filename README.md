@@ -10,8 +10,6 @@
 | `data/deals.json` | 同一份结构化数据（24 条），方便二次加工、接通知或做增量对比 |
 | `DEPLOY.md` | Cloudflare Pages 部署、每日自动发布、排错 |
 | `ACCESS.md` | 用 Cloudflare Access 给页面加邮箱验证码登录 |
-| `MIRROR.md` | 国内镜像方案（腾讯云 CloudBase，免备案默认域名） |
-| `mirror.config.json` | 国内镜像开关与环境 ID（默认关闭） |
 
 看板能力：按类型（白嫖 / 限时 / 试用金 / 避坑）、地区（国内 / 海外）筛选，关键词搜索，按截止时间 / 力度 / 平台名排序，剩余天数实时计算（7 天内标红）。
 
@@ -21,9 +19,6 @@
 |---|---|---|
 | **主站** | <https://token.879879.xyz> | Cloudflare Worker 自定义域名，推荐入口 |
 | 备用 | <https://token.weidongpei.workers.dev> | 原始 workers.dev 地址，域名异常时可用 |
-| 国内镜像 | <https://dizzy-roadrunner-d4ecxir07e8ea5d-1251001596.tcloudbaseapp.com/> | 腾讯云 CloudBase，免备案、国内直连 |
-
-国内朋友优先用镜像；主站打不开时页脚也有入口。
 
 ## 每日关注源
 
