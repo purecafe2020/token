@@ -2063,5 +2063,67 @@
       "n": "Refundable $1 card required"
     },
     "expired": false
+  },
+  {
+    "id": "amd-token-factory",
+    "use": "general",
+    "type": "free",
+    "region": "cn",
+    "hot": 4,
+    "platform": "AMD Token Factory",
+    "title": "AMD 官方每日免费额度，<span class='hl'>约 $10 / 天</span>，无需自备 GPU",
+    "desc": "AMD 开发者站（developer.amd.com.cn）登录即用：在 AMD GPU 上调用开源模型 API，每日免费额度、零点重置，无需自配 GPU。第三方实测约 $10 / 天；模型覆盖 MiMo-V2.6-Flash、DeepSeek V4.1 Flash、GLM-5.3 Flash 等。",
+    "value": "约 $10 额度 / 天",
+    "valueNote": "第三方口径，官方未标数值",
+    "deadline": null,
+    "deadlineNote": "长期每日额度",
+    "link": "https://developer.amd.com.cn/",
+    "linkText": "AMD 开发者站（中国）",
+    "verify": "partial",
+    "tags": [
+      "免绑卡",
+      "每日重置",
+      "国内直连"
+    ],
+    "tip": "额度口径来自第三方实测（itsfree.ai 称 5 个共享 API + 每天 $10），<b>官方未公布具体数值</b>，以登录后的控制台为准；模型清单会轮换，DeepSeek / GLM 未必长期在列。",
+    "en": {
+      "p": "AMD Token Factory",
+      "t": "AMD's daily free quota on open-model APIs, <span class='hl'>about $10 / day</span>",
+      "d": "Log in at AMD's developer site (developer.amd.com.cn) to call open-model APIs on AMD GPUs with a daily free quota that resets at midnight - no GPU setup needed. Third-party measurements put it around $10 per day, covering MiMo-V2.6-Flash, DeepSeek V4.1 Flash, GLM-5.3 Flash and more.",
+      "v": "About $10 / day",
+      "n": "Third-party estimate; official number unpublished"
+    },
+    "expired": false
+  },
+  {
+    "id": "kiro-free",
+    "use": "coding",
+    "type": "free",
+    "region": "global",
+    "hot": 3,
+    "platform": "Kiro（AWS）",
+    "title": "Kiro Free 档 <span class='hl'>每月 50 credits</span>，学生每月 1000",
+    "desc": "官方定价页：Kiro Free 档 $0/月含 50 credits，可用开放权重模型及 Claude Sonnet 4.5；合格大学生免费一年且每月 1000 credits，无需信用卡。首次升级 Pro 当月剩余时间免费，另赠 500 试用 credits。",
+    "value": "50 credits / 月",
+    "valueNote": "学生认证 1000 / 月",
+    "deadline": null,
+    "deadlineNote": "长期免费档",
+    "link": "https://kiro.dev/pricing/",
+    "linkText": "官方定价页",
+    "verify": "official",
+    "tags": [
+      "需注册",
+      "学生加倍",
+      "IDE 内使用"
+    ],
+    "tip": "50 credits/月<b>只够轻度试用</b>（Agent 任务消耗很快），重度使用得靠学生认证或 $20/月 Pro；credits 按模型与请求类型扣，跑长任务前先看消耗速率。",
+    "en": {
+      "p": "Kiro (AWS)",
+      "t": "Kiro Free tier: <span class='hl'>50 credits per month</span>, 1,000 for students",
+      "d": "Per the official pricing page, the free tier includes 50 credits per month with open-weight models and Claude Sonnet 4.5; eligible university students get 1,000 credits monthly free for a year, no credit card required. First Pro upgrade grants the rest of the month free plus 500 trial credits.",
+      "v": "50 credits / month",
+      "n": "Students: 1,000 / month"
+    },
+    "expired": false
   }
 ]
