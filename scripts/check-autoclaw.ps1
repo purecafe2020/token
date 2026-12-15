@@ -6,10 +6,17 @@ $LogDir = Join-Path $Root 'logs'
 $Log = Join-Path $LogDir 'autoclaw-check.log'
 New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
 
-$url = 'https://autoclaw.zhipuai.cn/blog/news/'
+# 主站连不上时自动切国际站（结构相同，文案为英文 Weekly Perks）
+$sites = @(
+    @{ Url = 'https://autoclaw.zhipuai.cn/blog/news/'; Pattern = '每周福利[^。]{0,60}' },
+    @{ Url = 'https://autoclaw.z.ai/blog/news/';       Pattern = 'Weekly Perks[^.]{0,60}' }
+)
 $stamp = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
 
-try {
+$done = $false
+foreach ($site in $sites) {
+  $url = $site.Url
+  try {
     # 强制按 UTF-8 解码原始字节：Invoke-WebRequest 在无 charset 时会按 GBK 误解码中文
     $req = [System.Net.HttpWebRequest]::Create($url)
     $req.Timeout = 20000
@@ -23,7 +30,7 @@ try {
 
     $text = [regex]::Replace($html, '<[^>]+>', ' ')
     $text = [regex]::Replace($text, '\s+', ' ')
-    $hits = @([regex]::Matches($text, '每周福利[^。]{0,60}') | ForEach-Object { $_.Value.Trim() })
+    $hits = @([regex]::Matches($text, $site.Pattern) | ForEach-Object { $_.Value.Trim() })
 
     $lines = @()
     $lines += "$stamp OK $url"
@@ -32,15 +39,20 @@ try {
         foreach ($h in $hits) { $i++; $lines += "  [$i] $h" }
     }
     else {
-        $lines += "  (未匹配到「每周福利」；html 长度 $($html.Length)；含 AutoClaw=$($text.Contains('AutoClaw')))"
+        $lines += "  (未匹配到福利条目；html 长度 $($html.Length)；含 AutoClaw=$($text.Contains('AutoClaw')))"
         $lines += ('  样本：' + $text.Substring(0, [Math]::Min(160, $text.Length)))
     }
     $lines | Add-Content -Path $Log -Encoding UTF8
 
     $latest = if ($hits.Count -gt 0) { $hits[0].Substring(0, [Math]::Min(40, $hits[0].Length)) } else { '无' }
     Write-Output "AutoClaw 检查完成：$latest"
+    $done = $true
+    break
+  }
+  catch {
+    "$stamp FAIL $url $($_.Exception.Message)" | Add-Content -Path $Log -Encoding UTF8
+  }
 }
-catch {
-    "$stamp FAIL $($_.Exception.Message)" | Add-Content -Path $Log -Encoding UTF8
+if (-not $done) {
     Write-Output 'AutoClaw 检查失败（不影响发布）'
 }

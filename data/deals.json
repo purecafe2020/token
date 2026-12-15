@@ -1464,7 +1464,7 @@
       "v": "Free model + ¥16 voucher",
       "n": "KYC required for both"
     },
-    "expired": false
+    "expired": true
   },
   {
     "id": "docker-sandbox",
@@ -1528,7 +1528,7 @@
       "v": "1B tokens",
       "n": "Redeem within 10 days of claiming"
     },
-    "expired": false
+    "expired": true
   },
   {
     "id": "wx-miniprogram-hunyuan",
@@ -1686,7 +1686,7 @@
       "v": "120 points / day",
       "n": "Campaign ends Dec 16"
     },
-    "expired": false
+    "expired": true
   },
   {
     "id": "scaledown-dec",
@@ -2123,6 +2123,37 @@
       "d": "Per the official pricing page, the free tier includes 50 credits per month with open-weight models and Claude Sonnet 4.5; eligible university students get 1,000 credits monthly free for a year, no credit card required. First Pro upgrade grants the rest of the month free plus 500 trial credits.",
       "v": "50 credits / month",
       "n": "Students: 1,000 / month"
+    },
+    "expired": false
+  },
+  {
+    "id": "ai21-credits",
+    "use": "general",
+    "type": "free",
+    "region": "global",
+    "hot": 2,
+    "platform": "AI21 Labs",
+    "title": "Jamba 系列注册送 <span class='hl'>$10 赠金</span>，3 个月有效",
+    "desc": "AI21（Jamba 大模型厂商）注册即送 $10 API 赠金，有效期 3 个月；Jamba Mini/Large 擅长长上下文处理，限速 10 RPS / 200 RPM。约折合 500 万 tokens（按 Jamba Mini 价）。",
+    "value": "$10 赠金",
+    "valueNote": "3 个月有效，注册即得",
+    "deadline": null,
+    "deadlineNote": "长期新人礼，额度以官网为准",
+    "link": "https://studio.ai21.com/",
+    "linkText": "AI21 Studio",
+    "verify": "partial",
+    "tags": [
+      "需注册",
+      "3 个月有效",
+      "长上下文"
+    ],
+    "tip": "$10 是<b>一次性赠金</b>不是每日额度，Jamba Large 单价更高会烧得更快；长上下文场景（读长文档）才划算，普通短问答用量很低。",
+    "en": {
+      "p": "AI21 Labs",
+      "t": "$10 API credits on signup for <span class='hl'>Jamba models</span>, valid 3 months",
+      "d": "AI21 grants $10 in API credits at signup, valid for 3 months; Jamba Mini/Large handle long contexts well, rate-limited to 10 RPS / 200 RPM - roughly 5M tokens at Jamba Mini pricing.",
+      "v": "$10 credits",
+      "n": "One-time, 3-month validity"
     },
     "expired": false
   }
