@@ -57,6 +57,7 @@
 
 ## 备注
 
+- **index.html 是混合行尾（CRLF/LF 并存），别用编辑工具硬改**：Edit 类工具对 CRLF 区域的精确替换会匹配失败。改 DEALS 用 node 补丁脚本：逐个 hunk 先试 `\r\n` 再试 `\n` 匹配、要求全文唯一命中、applied/failed 计数后写回（AutoClaw 工作区 `_scratch/patch_index_hooks.js` 是现成模板）。
 - **index.html / en/index.html 必须无 UTF-8 BOM（2026-12-20 起）**：AutoClaw 预览面板的首绘注入按「解码文本的字符索引」当「字节偏移」拼回字节流，BOM 存在时注入点错位 3 字节落进 DOCTYPE 中间，`<style>` 开标签被伪 doctype 吞掉，CSS 直接显示为正文文字（页面顶部一串 `html,body{...}` + `ml>` 残留）。去 BOM 后注入隐形。任何工具重写这两个文件时注意别把 BOM 带回来。
 - **栏目详情页数据结构**：`data/sections.json` 条目字段 = title/value/note（栏目页显示）+ slug/detail/body（详情页：一句话判断 + 长正文）。新增栏目条目时三个都要给，否则不生成详情页。
 - 检索受第三方搜索额度限制时，宁可不更新也不编造条目；`UPDATED` 只在真正核对过之后才改。
