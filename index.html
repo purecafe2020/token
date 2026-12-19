@@ -1446,7 +1446,8 @@ const UI = {
     remain:(n)=>`剩 ${n} 天`, ended:"已结束",
     expmark:"已失效",
     expsep:"以上条目已结束，保留在本页供追溯，不再计入有效额度。若官方重启活动或重新发放，会移回上方。",
-    stats:["今日收录","长期白嫖","限时活动","官方来源核实","45 天内到期","已失效"]
+    stats:["今日收录","长期白嫖","限时活动","官方来源核实","45 天内到期","已失效"],
+    empty:"没有匹配的条目 —— 换个关键词，或点「全部」看完整清单。"
   },
   en: {
     typeLabel:{free:"Free", limit:"Limited", credit:"Trial", trap:"Avoid"},
@@ -1458,7 +1459,8 @@ const UI = {
     remain:(n)=>`${n} days left`, ended:"Ended",
     expmark:"Expired",
     expsep:"The items below have ended. They stay on this page for reference only and no longer count as active quota. If a provider restarts the offer, the item moves back up.",
-    stats:["Listed","Free","Limited","Official","Ending soon","Expired"]
+    stats:["Listed","Free","Limited","Official","Ending soon","Expired"],
+    empty:"No matches — try another keyword, or tap All for the full list."
   }
 };
 const T = UI[LANG];
@@ -1476,6 +1478,17 @@ function Note(d){
 }
 function P(d){
   return (LANG === "en" && d.en && d.en.p) ? d.en.p : d.platform;
+}
+/* 英文站标签/链接文字翻译：词典由 build-en.js 注入（TAG_EN / LINK_EN），中文站零开销 */
+function Src(t){
+  if (LANG !== "en") return t;
+  if (typeof LINK_EN !== "undefined" && LINK_EN[t]) return LINK_EN[t];
+  return /[\u4e00-\u9fa5]/.test(t) ? "Official link" : t;
+}
+function Tag(t){
+  if (LANG !== "en") return t;
+  if (typeof TAG_EN !== "undefined" && TAG_EN[t]) return TAG_EN[t];
+  return t;
 }
 
 const TODAY = new Date(); TODAY.setHours(0,0,0,0);
@@ -1542,7 +1555,7 @@ function renderPicks(){
         </div>
         <div class="pick-links">
           <a href="#${d.id}">${T.detail}</a>
-          <a href="${d.link}" target="_blank" rel="noopener">${d.linkText} ↗</a>
+          <a href="${d.link}" target="_blank" rel="noopener">${Src(d.linkText)} ↗</a>
         </div>
       </div>`;
   }).join("");
@@ -1581,11 +1594,11 @@ function deadlineHtml(d){
 function dealCard(d){
   const exp = isExpired(d);
   const regionTag = d.region==="cn"
-    ? `<span class="mini cn">国内</span>`
-    : `<span class="mini gl">海外</span>`;
+    ? `<span class="mini cn">${LANG==="en"?"China":"国内"}</span>`
+    : `<span class="mini gl">${LANG==="en"?"Overseas":"海外"}</span>`;
   const tags = d.tags.slice(0,3).map(t=>{
     const warn = /避坑|已下线|过期|限额缩水|政策变更|模型下架|高热度谣言/.test(t);
-    return `<span class="mini${warn?" warn":""}">${t}</span>`;
+    return `<span class="mini${warn?" warn":""}">${Tag(t)}</span>`;
   }).join("");
 
   const useTag = `<span class="mini use">${USE_LABEL[d.use] || "通用文本"}</span>`;
@@ -1608,7 +1621,7 @@ function dealCard(d){
         ${deadlineHtml(d)}
       </div>
       <div class="srcrow">
-        <a class="src" href="${d.link}" target="_blank" rel="noopener">${d.linkText} ↗</a>
+        <a class="src" href="${d.link}" target="_blank" rel="noopener">${Src(d.linkText)} ↗</a>
         <span class="verify ${d.verify}">${VERIFY_TXT[d.verify]}</span>
       </div>
       <button class="share" data-id="${d.id}" type="button">${T.share}</button>
@@ -1623,8 +1636,10 @@ function renderList(){
     if(state.region!=="all" && d.region!==state.region) return false;
     if(state.use!=="all" && d.use!==state.use) return false;
     if(!q) return true;
-    return (d.platform+" "+d.title+" "+d.desc+" "+d.tags.join(" ")+" "+d.value)
-      .toLowerCase().includes(q);
+    const hay = (LANG==="en" && d.en)
+      ? [d.en.p, d.en.t, d.en.d, d.en.v, d.tags.map(Tag).join(" ")].join(" ")
+      : (d.platform+" "+d.title+" "+d.desc+" "+d.tags.join(" ")+" "+d.value);
+    return hay.toLowerCase().includes(q);
   });
 
   const list = document.getElementById("list");
@@ -1636,7 +1651,7 @@ function renderList(){
         + (exp.length
             ? `<div class="expsep">${T.expsep}</div>` + exp.map(dealCard).join("")
             : ""))
-    : `<div class="empty">没有匹配的条目 —— 换个关键词，或点「全部」看完整清单。</div>`;
+    : `<div class="empty">${T.empty}</div>`;
 }
 
 /* ---- 交互 ---- */

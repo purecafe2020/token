@@ -132,6 +132,100 @@ ${li}
 h = h.replace(/<!--SEO:START-->[\s\S]*?<!--SEO:END-->/, () => `<!--SEO:START-->${block}<!--SEO:END-->`);
 
 fs.mkdirSync("en", { recursive: true });
+
+// 英文站专用词典：注入到 en/index.html 的渲染层（TAG_EN / LINK_EN），
+// dealCard 里 Src()/Tag() 按 LANG 取用；中文站不携带这份词典、零开销。
+// 每日新增条目尽量复用下方既有标签词；出现新中文标签时在这里补一行，未收录的标签会保留原文。
+const TAG_EN = {
+  "需实名":"KYC required", "需注册":"Sign-up required", "每日重置":"Resets daily",
+  "OpenAI 兼容":"OpenAI-compatible", "无需绑卡":"No card required", "免绑卡":"No card required",
+  "避坑":"Trap", "国内直连":"China direct", "需外币卡":"Foreign card required", "需外卡":"Foreign card required",
+  "仅客户端内":"In-app only", "仅客户端":"Desktop app only", "无门槛":"No threshold",
+  "按模型计算":"Per-model quota", "限时":"Limited time", "按月重置":"Resets monthly",
+  "开源模型":"Open-weight models", "1M 上下文":"1M context", "100 万上下文":"1M context",
+  "高热度谣言":"Viral hoax", "多模态":"Multimodal", "已结束":"Ended",
+  "需充值":"Top-up required", "需新注册":"New sign-ups only", "积分非 Token":"Credits, not tokens",
+  "数据共享":"Data sharing", "需登录":"Login required", "免费期短":"Short free window",
+  "限期活动":"Limited window", "需海外账号":"Overseas account required", "需手机号":"Phone number required",
+  "IDE 内使用":"In-IDE only", "Agentic Coding":"Agentic Coding", "充值返赠":"Top-up bonus",
+  "可叠加档位":"Stackable tiers", "美国站":"US site", "涨价预警":"Price-hike alert",
+  "免费档仍在":"Free tier remains", "仅北京地域":"Beijing region only", "不支持 Batch":"No Batch API",
+  "1 年有效":"Valid 1 year", "新平台":"New platform", "分品类领取":"Per-category claim",
+  "自动发放":"Auto-granted", "可后付费":"Pay-as-you-go", "邀请制":"Invite only",
+  "小模型免费":"Small models free", "超低延迟":"Ultra-low latency", "含语音转写":"Speech-to-text included",
+  "需 Cloudflare 账号":"Cloudflare account required", "边缘部署":"Edge deployment",
+  "含图像/语音":"Image & speech included", "需开发者账号":"Developer account required", "欧洲合规":"EU compliant",
+  "含代码模型":"Code models included", "11-16 后不含 Gemini":"No Gemini after Nov 16",
+  "可关自动扣费":"Auto-billing switch", "需手机验证":"Phone verification required", "含 GPT 系列":"GPT models included",
+  "缓存命中超便宜":"Cheap cache hits", "无免费额度":"No free tier", "过期教程":"Outdated tutorial",
+  "已下线":"Discontinued", "替代方案见上":"See alternatives above", "模型下架":"Model delisted",
+  "需实时查":"Check live", "政策变更":"Policy change", "别当免费源":"Not a free source",
+  "限额缩水":"Quota cut", "需实测":"Needs testing", "线索来源":"Lead source",
+  "需拆分核实":"Needs verification", "新手向":"Beginner hub", "限领一次":"One per account",
+  "无需充值":"No top-up needed", "含语音/音乐":"Speech & music included", "Agent 平台":"Agent platform",
+  "含 MaaS 模型":"MaaS models included", "图像输入":"Image input", "返现上限 $100":"Up to $100 back",
+  "$1 一次性":"$1 one-time", "折扣不等于免费":"Discount ≠ free", "加赠上限 $1,000":"Bonus cap $1,000",
+  "折扣可叠加":"Stackable discounts", "$15 起始额度":"$15 starting credit", "免费仅两天":"Free 2 days only",
+  "长期免费":"Free long-term", "周福利已停发":"Weekly perk ended", "隐私权衡":"Privacy trade-off",
+  "盗号诈骗":"Account-theft scam", "需发笔记":"Post required", "7 天有效":"Valid 7 days",
+  "仅微调":"Fine-tuning only", "无卡":"No card", "需订阅":"Subscription required",
+  "不叠加用量":"No usage stacking", "需同一邮箱":"Same email required", "需新注册或付费":"New or paid users",
+  "超额 8 折":"Over-quota 20% off", "输入输出全免费":"Input & output free", "券至 12-31":"Voucher until Dec 31",
+  "6 个月过期":"Expires in 6 months", "每账号一份":"One per account", "主账号限领":"Main account only",
+  "10 日内核销":"Redeem within 10 days", "限小程序内":"In-Mini-Program only", "6 个月有效":"Valid 6 months",
+  "多平台":"Multi-platform", "4M 上下文":"4M context", "无需注册":"No sign-up",
+  "翻译专用":"Translation-only", "积分限产品内":"Credits in-product", "专用小模型":"Specialized small models",
+  "新户赠额":"New-user credit", "30 天有效":"Valid 30 days", "用尽转扣费":"Pay after quota",
+  "多模型聚合":"Multi-model gateway", "兼容编程工具":"Coding-tool compatible", "个人版":"Personal plan",
+  "每日限额":"Daily cap", "主打韩英":"Korean & English", "一次性赠额":"One-time credit",
+  "限时预览":"Limited preview", "含语音/OCR":"Speech & OCR included", "按周给量":"Weekly grant",
+  "仅 Nova API":"Nova API only", "需绑卡":"Card required", "$1 可退":"$1 refundable hold",
+  "学生加倍":"Students 2x", "3 个月有效":"Valid 3 months", "长上下文":"Long context",
+  "限产品内":"In-product only", "数据策略不一":"Mixed data policies", "大杯 MoE":"Large MoE",
+  "与 Conatus 并行":"Alongside Conatus", "实时音视频":"Realtime audio/video", "限免":"Free for now",
+  "每日领取":"Daily claim", "gpt-oss":"gpt-oss", "262K 上下文":"262K context",
+  "编程向":"Coding-focused", "OCR":"OCR", "256K 上下文":"256K context",
+  "窗口短":"Short window", "限一次":"One per account"
+};
+const LINK_EN = {
+  "官方活动页":"Official campaign page", "官方活动说明":"Official campaign notes",
+  "官方定价页":"Official pricing page", "官方控制台":"Official console",
+  "官方限速文档":"Official rate-limit docs", "官方限速文档（原文）":"Official rate-limit docs (source)",
+  "官方限速页":"Official rate-limit page", "官方模型文档":"Official model docs",
+  "官方新人额度说明":"Official new-user quota notes", "官方新人额度页":"Official new-user quota page",
+  "官方计费文档":"Official billing docs", "官方计费说明":"Official billing notes",
+  "官方领取文档":"Official claim docs", "官方领取页":"Official claim page",
+  "官方免费额度说明":"Official free-tier notes", "官方站点":"Official site",
+  "官方免费模型合集":"Official free model collection", "官方模型广场":"Official model plaza",
+  "官方免费计划文档":"Official free-plan docs", "官方免费账号页":"Official free-account page",
+  "官方价格页":"Official price page", "官方文档":"Official docs",
+  "官方实时免费筛选":"Official live :free filter", "官方定价文档":"Official pricing docs",
+  "来源页（线索）":"Source page (lead)", "官方产品页":"Official product page",
+  "官方额度说明":"Official quota notes", "ZenMux 官网":"ZenMux official site",
+  "MonkeyCode 官网":"MonkeyCode official site", "AutoClaw 官网首页":"AutoClaw homepage",
+  "xAI 官方文档":"xAI official docs", "假活动事件报道":"Scam coverage report",
+  "官方周福利公告":"Official weekly-perk notice", "Fireworks 官网":"Fireworks official site",
+  "官方帮助页":"Official help page", "Qoder 官方活动文档":"Qoder campaign docs",
+  "硅基流动官网":"SiliconFlow official site", "电信星辰 MaaS":"Telecom Xingchen MaaS",
+  "微信云开发文档":"WeChat CloudBase docs", "OpenRouter 模型页":"OpenRouter model page",
+  "SubQ 官网":"SubQ official site", "公开接口地址":"Public API endpoint",
+  "官方升级公告":"Official upgrade notice", "ScaleDown 官网":"ScaleDown official site",
+  "官方 MaaS 活动页":"Official MaaS campaign page", "京东云官网":"JD Cloud official site",
+  "收录来源（爱说，含核实日期）":"Source (AiShuo, dated)", "TRAE 官方文档":"TRAE official docs",
+  "Raon 官网与文档":"Raon site & docs", "Inception 官方博客":"Inception blog",
+  "Cerebras 官方博客":"Cerebras blog", "云知声官网":"Unisound official site",
+  "TokenMost 核验页（12-13）":"TokenMost check (Dec 13)", "TokenMost 核验页（12-14）":"TokenMost check (Dec 14)",
+  "TokenMost 核验页（12-17）":"TokenMost check (Dec 17)", "AMD 开发者站（中国）":"AMD developer site (CN)",
+  "Zen 官方文档":"Zen official docs", "七牛云控制台":"Qiniu console",
+  "爱说核验页（12-18）":"AiShuo check (Dec 18)", "Qoder CN 官方文档":"Qoder CN official docs",
+  "CodeRouter 官网":"CodeRouter official site", "面壁开放平台":"ModelBest open platform",
+  "LongCat 开放平台":"LongCat open platform", "ZCode 官方 X":"ZCode on X"
+};
+h = h.split('const DEALS = [').join(
+  'const TAG_EN = ' + JSON.stringify(TAG_EN) + ';\n' +
+  'const LINK_EN = ' + JSON.stringify(LINK_EN) + ';\n' +
+  'const DEALS = ['
+);
 fs.writeFileSync("en/index.html", h, "utf8");
 
 if (miss.length) console.warn("未匹配的替换项:\n" + miss.join("\n"));
