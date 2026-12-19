@@ -1552,7 +1552,7 @@
       "限小程序内",
       "6 个月有效"
     ],
-    "tip": "两个前提：<b>要在微信公众平台报名</b>（小程序账号限一次），且额度<b>只在小程序云开发内使用</b>，不能导 API；混元 hy3 将于 12-30 下线转 hy4-flash，代码须一并改为 cloudbase 新调用方式。",
+    "tip": "两个前提：<b>要在微信公众平台报名</b>（小程序账号限一次），且额度<b>只在小程序云开发内使用</b>，不能导 API；混元 hy3 将于 12-30 下线转 hy4-flash，代码须一并改为 cloudbase 新调用方式。<b>12-21 起抵扣口径收紧</b>：仅小程序基础库、小程序调用的云函数/云托管、云开发控制台可抵扣赠额，其他来源改扣套餐额度。",
     "en": {
       "p": "WeChat Mini Program (Tencent CloudBase)",
       "t": "Mini Program cloud dev grants <span class='hl'>1B tokens + 100k images</span>",
@@ -1727,8 +1727,8 @@
     "region": "cn",
     "hot": 3,
     "platform": "国家超算互联网 SCNet",
-    "title": "MaaS 新客尝鲜：<span class='hl'>1000 万 Token</span>，活动至 12-31",
-    "desc": "官方活动页（已直读核实）：活动期内首次注册免费领 1000 万 Token 量包，实时到账、30 天有效，每账号限领 1 次，总量有限先到先得；赠送 Token 优先使用，用尽后自动扣现金余额——不想扣费请在用尽前停用。",
+    "title": "MaaS 新客 <span class='hl'>1000 万 Token</span>，客户端新人入口再领 1 亿（至 12-31）",
+    "desc": "官方活动页（已直读核实）：活动期内首次注册免费领 1000 万 Token 量包，实时到账、30 天有效，每账号限领 1 次，总量有限先到先得；赠送 Token 优先使用，用尽后自动扣现金余额——不想扣费请在用尽前停用。另：下载登录超算互联网客户端，新人专享入口可再领 1 亿 Token（爱说/AI Gazz 12-18 双源核实，每人一次、每日库存有限、30 天有效、首期 GLM-5.3-Flash）。",
     "value": "1000 万 Token",
     "valueNote": "30 天有效，用尽转扣费",
     "deadline": "2026-12-31",
@@ -2230,8 +2230,9 @@
     "desc": "爱说 12-18 核实：MOSS 开放平台创建接口密钥后，MOSS-Live-1.1 语音（WebRTC/WebSocket）与视频对话、会话内搜索限免期均扣 0 积分、不冻结额度（原价语音 ¥0.25/分、视频 ¥0.40/分）；两种接入合计最多 3 路并发、每路最长 60 分钟。MOSS-VL-1.0 / Realtime 视觉理解每次最多 5 张图或 1 段视频，0 积分，限速 70 次/分钟、3 万次/天。",
     "value": "限免 0 积分",
     "valueNote": "3 路并发，每路 60 分钟",
-    "deadline": null,
-    "deadlineNote": "限免，未公布截止",
+    "deadline": "2026-12-21",
+    "expiresAt": "2026-12-21T15:00:00+08:00",
+    "deadlineNote": "限免至 12-21 15:00（北京）",
     "link": "https://aishuo.cc/free-tokens",
     "linkText": "爱说核验页（12-18）",
     "verify": "partial",
@@ -2371,6 +2372,68 @@
       "d": "Verified on Dec 16: after creating a key on the ModelBest platform, MiniCPM-OCR-1.0 (image/PDF parsing) and MiniCPM-OCR-Jev (scoring) run free, as do the two MiniCPM-V 4.7 vision models (image Q&A, chart and video understanding) with 256K context; end date and limits are per the platform.",
       "v": "Free calls",
       "n": "OCR + vision, 256K context"
+    },
+    "expired": false
+  },
+  {
+    "id": "meituan-longcat",
+    "use": "general",
+    "type": "free",
+    "region": "cn",
+    "hot": 4,
+    "platform": "美团 LongCat",
+    "title": "LongCat 开放平台实名送 <span class='hl'>1000 万 Token</span>，新模型每日再送 500 万",
+    "desc": "免费雷达 / 新浪 12-19 消息：longcat.chat/platform 扫码登录（跳美团账号）完成实名后自动发放 1000 万 Token 资源包（30 天有效，老用户 500 万起），OpenAI 兼容，模型 LongCat-2.5-Preview（1M 上下文、原生多模态、主打 Agent 任务），缓存命中不计入消耗；美团 12-19 新发 LongCat-2.6-Flash-Preview，官方每天送 500 万 Token、0 点重置。",
+    "value": "1000 万 + 每日 500 万",
+    "valueNote": "需实名，资源包 30 天",
+    "deadline": null,
+    "deadlineNote": "注册礼 30 天；每日额度长期（待观察）",
+    "link": "https://longcat.chat/platform",
+    "linkText": "LongCat 开放平台",
+    "verify": "partial",
+    "tags": [
+      "需实名",
+      "OpenAI 兼容",
+      "每日重置"
+    ],
+    "tip": "模型名必须带 <b>-Preview</b> 后缀（如 LongCat-2.5-Preview），写错连不上；资源包 30 天有效别囤；每日 500 万挂在 2.6-Flash-Preview 上，细则以官方页为准。",
+    "en": {
+      "p": "Meituan LongCat",
+      "t": "Meituan LongCat: <span class='hl'>10M tokens on signup</span> + 5M/day on the new Flash model",
+      "d": "Per free-radar and a Dec 19 post: log in at longcat.chat/platform with a Meituan account and pass real-name verification to auto-receive a 10M-token pack (30 days, 5M+ for existing users), OpenAI-compatible, model LongCat-2.5-Preview (1M context, natively multimodal, agent-focused), cache hits are free. The newly released LongCat-2.6-Flash-Preview adds 5M free tokens daily, resetting at midnight.",
+      "v": "10M + 5M / day",
+      "n": "Real-name required, 30-day pack"
+    },
+    "expired": false
+  },
+  {
+    "id": "zcode-weekend",
+    "use": "coding",
+    "type": "limit",
+    "region": "cn",
+    "hot": 4,
+    "platform": "智谱 ZCode",
+    "title": "ZCode 周末再送 <span class='hl'>1 亿 GLM-5.4 Token</span>，今晚 22:00 第一批",
+    "desc": "赛博鸡蛋 12-18 转官方公告（X 原帖未直读）：12-19（周六）晚 22:00 开放第一批领取，ZCode 最新版应用内弹窗领取，每账号每设备限一次，领取后切 Start Plan 供应商使用；参考上轮（12-13 批次）额度可用至下周一上午 9 点，过期作废。",
+    "value": "1 亿 Token",
+    "valueNote": "限一次，窗口短",
+    "deadline": "2026-12-21",
+    "deadlineNote": "参考上轮：可用至周一 09:00，以应用内为准",
+    "link": "https://x.com/zcode_ai",
+    "linkText": "ZCode 官方 X",
+    "verify": "partial",
+    "tags": [
+      "窗口短",
+      "限一次",
+      "仅客户端"
+    ],
+    "tip": "<b>今晚 22:00 开领、过期作废</b>，别囤；领完记得把供应商切到 Start Plan 才生效；每账号每设备各限一次。",
+    "en": {
+      "p": "Zhipu ZCode",
+      "t": "ZCode weekend: <span class='hl'>100M GLM-5.4 tokens</span>, first batch tonight 22:00",
+      "d": "Per Cyber Egg relaying the official notice (X post not read directly): the first batch opens 22:00 on Dec 19 inside the latest ZCode app, one per account per device, use via the Start Plan provider; based on the previous round, tokens expire Monday 09:00.",
+      "v": "100M tokens",
+      "n": "One claim, short window"
     },
     "expired": false
   }
