@@ -191,6 +191,24 @@ ${detailUrls}
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>${ORIGIN}/guides/china-direct-free-llm-apis/</loc>
+    <lastmod>${updated}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>${ORIGIN}/guides/rate-limit-terms-rpm-rpd-tpm/</loc>
+    <lastmod>${updated}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>${ORIGIN}/guides/free-tier-vs-paid-when-to-upgrade/</loc>
+    <lastmod>${updated}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>${ORIGIN}/about/</loc>
     <lastmod>${updated}</lastmod>
     <changefreq>monthly</changefreq>

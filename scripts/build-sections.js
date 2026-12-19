@@ -95,7 +95,7 @@ function detailPage(secSlug, sec, it, siblings) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${it.title} - ${sec.name} - Token 日报</title>
-<meta name="description" content="${it.note.replace(/"/g, "&quot;")}">
+<meta name="description" content="${(it.detail || it.note).replace(/"/g, "&quot;")}">
 <link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="zh-CN" href="${url}">
 <link rel="alternate" hreflang="x-default" href="${url}">
@@ -119,7 +119,7 @@ function detailPage(secSlug, sec, it, siblings) {
 <h1>${it.title}</h1>
 <div class="desc">${it.value}</div>
 <div class="lead">一句话判断：<b>${it.detail}</b></div>
-<div class="body">${it.note}</div>
+<div class="body">${it.body || it.note}</div>
 <div class="src">官方来源：<a href="${it.url}" target="_blank" rel="noopener">${it.source} ↗</a></div>
 ${rel ? `<div class="rel">同类资源<ul>\n${rel}\n</ul></div>` : ""}
 </main>

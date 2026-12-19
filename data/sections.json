@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-23",
+  "updated": "2026-12-20",
   "sections": {
     "compute": {
       "name": "算力",
@@ -101,70 +101,100 @@
           "value": "10 万+ 公开数据集",
           "note": "按任务与语言筛选，先看 license；商用前务必确认许可，别默认都开放。",
           "source": "Hugging Face",
-          "url": "https://huggingface.co/datasets"
+          "url": "https://huggingface.co/datasets",
+          "slug": "huggingface-datasets",
+          "detail": "免费托管数十万公开数据集，datasets 库一行加载；国内直连不稳时走 hf-mirror 镜像，gated 数据集需先登录申请。",
+          "body": "Hugging Face Hub 是目前最大的公开数据集托管平台，绝大多数数据集可直接下载，配合 datasets 库用 load_dataset() 一行完成加载与缓存。三点实用注意：一是部分数据集设了 gate，需要登录账号并同意条款后才能拉取；二是国内直连经常超时，可以走 hf-mirror.com 镜像或提前下载到本地；三是大文件走 LFS，断点续传用 huggingface-cli download 比浏览器可靠。适合做训练语料与评测集的第一站。"
         },
         {
           "title": "ModelScope 数据集",
           "value": "中文语料与垂域数据集",
           "note": "中文数据比 HF 更集中，适合中文 RAG 与微调；下载前看文件大小与授权。",
           "source": "ModelScope",
-          "url": "https://www.modelscope.cn/datasets"
+          "url": "https://www.modelscope.cn/datasets",
+          "slug": "modelscope-datasets",
+          "detail": "魔搭社区是国内直连版的 Hugging Face：中文语料全、下载免费，账号每天另有 2000 次免费 API 推理额度。",
+          "body": "阿里魔搭（ModelScope）可以理解为国内直连版的 Hugging Face：数据集与模型托管、公开数据免费下载，中文语料（对话、OCR、语音）覆盖比 HF 更全。下载走 modelscope 库或 Git，国内带宽友好。社区账号每天还有 2000 次免费 API 推理额度（跨模型共享、每日 0 点重置），轻量验证任务可以直接白嫖。缺点是部分新模型上架比 HF 晚，海外数据集的收录密度也不如 HF。"
         },
         {
           "title": "阿里云天池数据集",
           "value": "行业数据集与竞赛数据",
           "note": "电商、金融、医疗等垂域数据较多；比赛数据常有使用限制，商用要单独确认。",
           "source": "天池",
-          "url": "https://tianchi.aliyun.com/dataset/"
+          "url": "https://tianchi.aliyun.com/dataset/",
+          "slug": "tianchi-datasets",
+          "detail": "比赛与真实业务数据为主，注册即可下载，适合找带业务背景的中文数据；质量参差，先看榜单再决定投入。",
+          "body": "天池的数据集板块以比赛数据和真实业务数据为主：零售、金融风控、出行轨迹、电商行为这类带场景的中文数据，在 HF 上很难找到对等品。注册账号即可下载，不需要实名认证。注意两点：比赛数据通常附带严格的用途授权（只用于学习与比赛，不能进生产）；数据集质量参差，先看排行榜和历史 Notebook 的清洗结论，再决定要不要投入时间。"
         },
         {
           "title": "Kaggle Datasets",
           "value": "数万公开数据集",
           "note": "很多带 Notebook 示例，省去清洗前戏；但质量参差，先看更新时间和讨论区。",
           "source": "Kaggle",
-          "url": "https://www.kaggle.com/datasets"
+          "url": "https://www.kaggle.com/datasets",
+          "slug": "kaggle-datasets",
+          "detail": "全球最大的比赛数据社区，公开数据免费、Notebook 可直接挂载；下载要账号，国内访问需要网络条件。",
+          "body": "Kaggle Datasets 的价值在于数据和社区讨论绑在一起：一个数据集页面下往往有成百上千个公开 Notebook，能直接看到别人的清洗思路与建模基线，比裸下数据效率高得多。公开数据集免费下载，配套 Notebook 环境每周还有约 30 小时免费 GPU（见算力栏目）。国内直连不稳定，建议配合网络条件使用；下载与提交都需要账号，完成手机验证后额度才完整。"
         },
         {
           "title": "CLUE 中文基准",
           "value": "中文 NLP 评测集",
           "note": "做中文模型对比时的常用基准；数据量不大，适合评估而非训练。",
           "source": "CLUE",
-          "url": "https://www.cluebenchmarks.com/"
+          "url": "https://www.cluebenchmarks.com/",
+          "slug": "clue-benchmark",
+          "detail": "中文语言理解基准集合，给自己的模型一个可对标的分数；数据免费，但它是评测基准，别混进训练集刷分。",
+          "body": "CLUE 是中文语言理解基准的集合（分类、匹配、阅读理解、命名实体识别等），配套 GitHub 仓库提供数据下载与基线代码。用途很明确：给自己的模型或微调结果一个可对标的分数。数据免费下载，但注意它是评测基准不是训练语料——把测试集混进训练数据得到的分数没有意义，发出去也会被质疑。需要更全面的能力评测时，可以配合 CMMLU、C-Eval 等中文基准一起使用。"
         },
         {
           "title": "Common Crawl",
           "value": "月度网页抓取存档",
           "note": "体量极大，别直接下载；先用索引筛域名再抽样，否则存储成本远超预期。",
           "source": "Common Crawl",
-          "url": "https://commoncrawl.org/"
+          "url": "https://commoncrawl.org/",
+          "slug": "common-crawl",
+          "detail": "PB 级全网网页语料免费开放，适合预训练语料与大范围抽取；别想整包下载，先查 CDX index 再按 WARC 分片取。",
+          "body": "Common Crawl 是定期爬取的全网网页快照，累计数十 PB，全部免费开放。它不是「一个文件」：正确用法是先用 CDX Index 按域名或 URL 定位到具体 WARC 分片，再按需下载片段，或者像 FineWeb、CCNet 那样走完整的清洗管线。个人带宽拉不动整月快照，真实成本在算力与存储；做小规模任务时，优先考虑别人已经清洗过的子集（如 FineWeb、CC-News），性价比远高于从头清洗。"
         },
         {
           "title": "Wikipedia Dumps",
           "value": "全量百科离线数据",
           "note": "干净、结构化、许可清晰，适合知识库冷启动；注意语言版本与更新周期。",
           "source": "Wikimedia",
-          "url": "https://dumps.wikimedia.org/"
+          "url": "https://dumps.wikimedia.org/",
+          "slug": "wikipedia-dumps",
+          "detail": "全量维基百科定期打包免费下载，许可证清晰、语料质量高；用 wikiextractor 抽正文，中文任务选 zhwiki 的 articles dump。",
+          "body": "Wikimedia 定期发布全部语言的全量 XML dump（dumps.wikimedia.org），免费下载、许可证明确（CC BY-SA），是大模型预训练语料的标准成分之一。原始 XML 是带标记的词条文本，一般用 wikiextractor、mwparserfromhell 这类工具抽正文、去模板与引用。中文维基条目量级远小于英文，做中文任务时建议配合其他语料叠加使用；下载选 zhwiki 的 articles dump 就够，别拉全量多语言文件。"
         },
         {
           "title": "国家统计局开放数据",
           "value": "官方统计数据",
           "note": "做行业分析与图表生成时比爬虫可靠；接口与格式不统一，需要一次清洗。",
           "source": "国家统计局",
-          "url": "https://data.stats.gov.cn/"
+          "url": "https://data.stats.gov.cn/",
+          "slug": "china-nbs-open-data",
+          "detail": "宏观与民生统计数据的权威免费来源，可在线查询导出；跨年比较先读口径脚注，引用标注数据版本。",
+          "body": "国家统计局官网的数据栏目提供月度、季度、年度的宏观与民生统计（GDP、CPI、人口、收支等），全部免费，另有分省与主要城市口径，可以在线查询、导出表格。使用注意：统计口径会调整（分类标准更新、样本范围变化），跨年比较先读脚注；初步数据与最终核实数有差异，正式引用时标注数据版本。做中文经济类内容与分析报告，这是比第三方聚合网站更稳的出处。"
         },
         {
           "title": "Data.gov",
           "value": "美国政府开放数据",
           "note": "英文语料与政策数据丰富，适合做英文场景 demo；注意各数据集独立许可。",
           "source": "Data.gov",
-          "url": "https://data.gov/"
+          "url": "https://data.gov/",
+          "slug": "data-gov",
+          "detail": "美国政府开放数据门户，几十万数据集免费；气候、地理、健康领域尤其丰富，检索与文档全英文。",
+          "body": "Data.gov 聚合了美国联邦政府的开放数据集，规模几十万个，气候、地理、公共卫生、交通领域尤其丰富，全部免费且多数带开放许可。数据本体多托管在原机构站点，格式从 CSV 到 API 不等，下载前先读每条附带的 data dictionary。它是英文资源：字段说明与口径文档都是英文，检索建议用英文关键词。做全球对比研究时，常与各国统计机构的公开数据交叉使用。"
         },
         {
           "title": "Google Dataset Search",
           "value": "跨站数据集检索",
           "note": "找数据的第一站：按主题搜，再回到原始站点确认许可，别直接抓搜索结果。",
           "source": "Google",
-          "url": "https://datasetsearch.research.google.com/"
+          "url": "https://datasetsearch.research.google.com/",
+          "slug": "google-dataset-search",
+          "detail": "数据集专用搜索引擎，只索引元数据不托管数据；适合选题阶段排查「有没有公开数据」，授权逐条确认。",
+          "body": "Google Dataset Search（datasetsearch.research.google.com）是面向数据集的垂直搜索，收录大学、政府、研究机构发布的开放数据。它本身不托管数据——搜索结果返回的是元数据，真正的下载发生在各源站，所以授权与格式要逐条确认。适合作为选题阶段的第一步：先确认目标领域有没有公开数据，再决定去 HF、Kaggle 还是政府门户细找。找不到时，学术数据的另一条路是 Zenodo 与期刊的补充材料。"
         }
       ]
     },
@@ -177,70 +207,100 @@
           "value": "Qwen3.8-Flash + 本地向量库",
           "note": "百炼 100 万 Token 够建几千条文档索引；先验证召回率，再扩库。",
           "source": "组合方案",
-          "url": "/guides/aliyun-bailian-free-tokens/"
+          "url": "/guides/aliyun-bailian-free-tokens/",
+          "slug": "rag-knowledge-base-qa",
+          "detail": "免费层跑 RAG 完全可行：本地向量库 + 免费嵌入 + 免费层 LLM；坑在文档切分与限速，不在额度。",
+          "body": "RAG 的成本大头是嵌入与生成两段：嵌入量随文档库线性增长，生成段每次只带相关片段，Token 消耗远低于把全文塞给模型。免费层跑通个人知识库的现实路径：本地向量库（FAISS、sqlite-vec）+ 免费档嵌入模型 + 免费层对话模型。三个坑：文档切分质量对效果的影响比换模型更大；免费层限速（如 20 RPM）会把批量导入拖得很长，导入任务放夜间跑；敏感文档别上传给数据条款不明、可能用于训练的服务（见指南《免费层 vs 付费层》）。"
         },
         {
           "title": "Agent 工具调用",
           "value": "GLM-4.7-Flash（免费、200K 上下文）",
           "note": "支持 Function Calling，适合多步任务；限并发 1，别做高并发服务。",
           "source": "组合方案",
-          "url": "/guides/"
+          "url": "/guides/",
+          "slug": "agent-tool-calling",
+          "detail": "Agent 的 Token 消耗常是普通对话的 5–20 倍，免费层只够验证流程；上量前先算清每步的上下文膨胀。",
+          "body": "工具调用类任务每一步都要把历史、工具定义、工具结果重新发给模型，上下文滚雪球——同一个任务，Agent 形态的 Token 消耗经常是单轮对话的 5 到 20 倍。免费层（每天 1 亿或每模型 100 万这个量级）够把流程验证清楚，但撑不起常态化运行。务实做法：验证期用免费额度把工具协议、重试逻辑、超时策略调好；上量时换按量付费的低价模型，或用低谷价时段跑异步任务。另一个省 Token 的关键：工具返回的 JSON 先裁剪再回填上下文，完整响应直接塞回去是最常见的浪费。"
         },
         {
           "title": "大批量摘要与抽取",
           "value": "七牛 Conatus 每天 1 亿 Token",
           "note": "适合每天几十份长文档；额度不结转，按天排任务量。",
           "source": "组合方案",
-          "url": "/guides/qiniu-conatus-free-tokens/"
+          "url": "/guides/qiniu-conatus-free-tokens/",
+          "slug": "batch-summarization-extraction",
+          "detail": "批量任务的瓶颈是日额度与限速，不是单次质量；先算总量再选平台，免费层配合夜间分批跑最划算。",
+          "body": "几百上千条文档的摘要、结构化抽取，核心是一道算术：单条平均输入+输出 Token × 总条数 ≤ 当日额度。免费层的每日重置额度（1 亿这个量级）对万条以内的小批量很够用，配合限速把任务拉长到夜间跑完即可。提高性价比的三个手段：输入先去重、只发正文（别把导航页脚一起发给模型）；输出用 JSON Schema 约束，减少无效 Token；分批保存断点，失败只重跑失败那批。遇到 429 按指数退避重试，限速参数的含义见指南《RPM、RPD、TPM 都是什么意思》。"
         },
         {
           "title": "多模态内容生成",
           "value": "MiniMax（语音/音乐）+ Cloudflare（图像）",
           "note": "两类免费档各管一种模态，能拼出脚本+配音+配图的完整链路。",
           "source": "组合方案",
-          "url": "/guides/"
+          "url": "/guides/",
+          "slug": "multimodal-content-generation",
+          "detail": "图像按张、语音按分钟给量，重置周期不一；免费额度适合出样稿定风格，量产前先算单价乘总量。",
+          "body": "多模态的免费形态和文本不同：图像生成按张数、语音按分钟或次数给量，活动型额度（如体验包里的生图配额）与每日重置型并存。免费额度适合出样稿、确认风格与提示词；一旦进入量产（批量封面、配音），单张单条的免费配额很快见底。务实建议：把「试稿」和「量产」分成两条流程——试稿用免费档快速迭代提示词，量产前按单价乘总量算清成本再选平台。限时 0 元的活动（如 OCR、视觉理解限免）适合集中处理一批存量任务，记得盯截止时间，见看板限时区。"
         },
         {
           "title": "代码助手与重构",
           "value": "OpenRouter 免费代码模型 + fallback",
           "note": "免费模型会下架，务必配 2~3 个 fallback；长上下文任务选 1M 模型。",
           "source": "组合方案",
-          "url": "/guides/openrouter-free-models/"
+          "url": "/guides/openrouter-free-models/",
+          "slug": "coding-assistant-refactoring",
+          "detail": "IDE 每日额度与编码模型免费层日常够用；大重构选长上下文免费档，公司代码先看数据条款。",
+          "body": "编码场景的免费额度主要有三种形态：IDE 内置的每日额度（积分制或请求数制）、开放平台的编码模型免费层、客户端活动赠送。日常补全、单文件重构，免费层基本够用。大改造要注意两点：一是上下文窗口——跨文件重构需要多个文件同时进上下文，1M 窗口的免费档比 128K 宽松得多；二是限速——Agent 形态的编码工具请求密集，每分钟 20 次的限制会明显拖慢节奏。公司代码走第三方免费层前，先确认数据条款，多数免费层默认把输入用于服务改进。"
         },
         {
           "title": "批量翻译与本地化",
           "value": "Qwen Flash + 术语表",
           "note": "长文档分段翻译，用术语表保证一致性；先用 1000 字样本调提示词再批量跑。",
           "source": "组合方案",
-          "url": "/guides/aliyun-bailian-free-tokens/"
+          "url": "/guides/aliyun-bailian-free-tokens/",
+          "slug": "batch-translation-localization",
+          "detail": "翻译是免费层性价比最高的场景之一：成本好算、质量可抽样验证；长文按段切分绕开 TPM 限制，术语表先行。",
+          "body": "批量翻译的 Token 成本好估算（译文通常是原文的 1–1.5 倍），质量可以抽样验证，是免费额度性价比最高的用法之一。实操要点：长文档按段落切分调用，避开 TPM（每分钟 Token 数）限制，也降低单次失败的重试成本；先建术语表（产品名、专有名词）放进系统提示，术语一致性比逐句润色更重要；HTML/Markdown 内容选支持结构化输出的接口，保留标签结构。免费档的 20 RPM 足够日更级别的小批量；百万字级的项目建议改用按量付费的低谷价时段。"
         },
         {
           "title": "会议纪要转写",
           "value": "Groq Whisper + 摘要模型",
           "note": "Whisper 每天 2000 次转写额度，配合摘要能出结构化纪要；注意单文件大小上限。",
           "source": "组合方案",
-          "url": "/#groq"
+          "url": "/#groq",
+          "slug": "meeting-notes-transcription",
+          "detail": "转写用专用模型（多有免费时长），纪要提炼用免费文本层绰绰有余；会议音频别传给数据条款不明的服务。",
+          "body": "会议场景拆两段：语音转文字用专用转写模型（部分平台有限免或每日免费时长），纪要提炼用普通文本模型——几百字纪要的消耗很小，免费层绰绰有余。真正要挑的是转写环节的数据条款：会议内容往往含敏感信息，优先选明示不留存、不用于训练的服务，或者本地跑开源转写模型。免费层限速对单场会议影响不大（一次性请求），但超长音频注意单次时长上限，先分段再转写更稳。"
         },
         {
           "title": "电商商品描述",
           "value": "Qwen Flash + 模板约束",
           "note": "先固定字段与语气，再批量生成；必须人工抽检，避免夸大宣传。",
           "source": "组合方案",
-          "url": "/guides/aliyun-bailian-free-tokens/"
+          "url": "/guides/aliyun-bailian-free-tokens/",
+          "slug": "ecommerce-product-copy",
+          "detail": "商品文案是短输入短输出的小 Token 高频任务，免费每日额度足够店铺日常；客评摘要先脱敏，平台特性词自己核。",
+          "body": "商品标题、卖点、详情页文案是典型的「短输入短输出」任务，单条消耗几百 Token，免费层的每日额度足够一家店铺的日常产出。提效做法：把品牌调性、禁用词、规格参数做成固定提示模板，一次配好反复用；批量上架按条保存结果，限速中断后只补跑剩余部分。注意合规与数据：竞品页面爬下来的内容不要直接喂给免费层服务，客评数据做摘要前先脱敏；成分、功效这类平台特性表述自己核对，别让模型自由发挥。"
         },
         {
           "title": "论文与长文档问答",
           "value": "Gemini / Qwen4-Max（1M 上下文）",
           "note": "一次塞完整篇论文，省去切分与检索；免费档限速严，先小批量试。",
           "source": "组合方案",
-          "url": "/#gemini-lock"
+          "url": "/#gemini-lock",
+          "slug": "paper-longdoc-qa",
+          "detail": "1M 级长上下文免费档能整篇吞论文与报告；要求精确引用的场景，配合本地章节定位防幻觉。",
+          "body": "论文与长报告问答的核心是长上下文：免费档已有多款 1M Token 窗口的模型，几百页 PDF 可以整篇送入，省掉自行切分检索的工程量。但长上下文不等于高可靠性——模型对长文中间部分的引用仍可能含糊，要求精确到页码或小节的场景，建议配合本地检索（先定位章节再提问），或在提示里要求先复述出处再作答。另外免费层的 TPM 限制对超长输入敏感（一次塞几十万 Token 可能顶到每分钟上限），多篇批量处理时分次调用更稳。"
         },
         {
           "title": "客服 FAQ 生成",
           "value": "历史工单 + 免费模型",
           "note": "从真实问答里聚类出高频问题，再写成 FAQ；比凭空生成更贴近用户。",
           "source": "组合方案",
-          "url": "/#tencent-hunyuan"
+          "url": "/#tencent-hunyuan",
+          "slug": "customer-service-faq",
+          "detail": "从工单与聊天记录提炼 FAQ 是免费额度的好用例；原始对话先脱敏、先聚类，生成后人工复核再上线。",
+          "body": "客服场景有两个免费额度友好的任务：一是从历史工单、聊天记录提炼 FAQ 与标准话术（批量小 Token 任务，每日重置额度足够）；二是给问答对做语义索引接入检索式客服（嵌入模型 + 本地向量库，成本几乎为零）。前置工作决定质量：先给对话脱敏（手机号、订单号、姓名），再做意图聚类，最后让模型按聚类逐组生成 FAQ——直接把几千条原始对话丢给模型，效果差且浪费 Token。上线前人工复核答案口径，客服答错承诺的代价远高于省下的那点额度。"
         }
       ]
     }

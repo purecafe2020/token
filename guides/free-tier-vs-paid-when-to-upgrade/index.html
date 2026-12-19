@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>免费层 vs 付费层：什么时候值得升级 - Token 日报</title>
+<meta name="description" content="四个问题判断该不该从免费层切到付费层：量、稳、私、合规。附省钱中间态：低谷价、批量接口、小模型路由。">
+<link rel="canonical" href="https://token.879879.xyz/guides/free-tier-vs-paid-when-to-upgrade/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f4f5f7;color:#1f2329;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.8;font-size:15px}
+  header{background:linear-gradient(120deg,#ff5a00,#ffb300);color:#fff;padding:16px 0}
+  .wrap{max-width:780px;margin:0 auto;padding:0 20px}
+  header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header a{color:#fff;text-decoration:none;font-weight:800;font-size:15px}
+  header nav a{font-weight:400;font-size:13px;margin-right:12px;opacity:.95}
+  main{background:#fff;margin:20px auto;max-width:780px;padding:30px 26px;border-radius:10px;border:1px solid #ebedf0}
+  h1{font-size:24px;line-height:1.45;margin-bottom:10px}
+  .meta{color:#8a8f99;font-size:12px;margin-bottom:18px}
+  h2{font-size:17px;margin:24px 0 8px;padding-left:10px;border-left:4px solid #ff5a00}
+  h3{font-size:15px;margin:16px 0 6px}
+  p{margin-bottom:12px;color:#3c4149}
+  ul,ol{padding-left:22px;margin-bottom:12px}
+  li{margin-bottom:6px;color:#3c4149}
+  .lead{background:#fff7f0;border-left:4px solid #ffb300;padding:12px 14px;border-radius:0 6px 6px 0;margin-bottom:16px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  th,td{border:1px solid #e6e8eb;padding:7px 9px;text-align:left}
+  th{background:#fafbfc}
+  code{background:#f2f3f5;padding:1px 5px;border-radius:3px;font-size:13px}
+  a{color:#2b6de5}
+  .related{margin-top:24px;padding-top:16px;border-top:1px solid #ebedf0;font-size:13.5px}
+  footer{text-align:center;color:#8a8f99;font-size:12px;padding:18px 0 40px}
+  footer a{color:#8a8f99;margin:0 6px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/">Token 日报</a><nav><a href="/guides/">指南</a><a href="/about/">关于</a><a href="/privacy/">隐私</a><a href="/contact/">联系</a></nav></div></header>
+<main><h1>免费层 vs 付费层：什么时候值得升级</h1>
+<div class="meta">2026-12-20 · 每周更新</div>
+<div class="lead">结论先说：免费层适合<strong>验证、学习、个人低频使用</strong>；只要触发「频繁 429、数据敏感、对外服务、要发票」中的任何一条，就该切付费层——多数平台的付费起步价，低于你折腾免费额度的隐性时间成本。</div>
+
+<h2>先想清楚免费层的真实成本</h2>
+<p>免费层不是零成本，它用三种方式收费：一是<strong>限速</strong>，任务跑得慢（见<a href="/guides/rate-limit-terms-rpm-rpd-tpm/">限速名词科普</a>）；二是<strong>不稳定</strong>，高峰排队、随时调整参数、活动说停就停；三是<strong>数据</strong>——不少平台的免费条款写明输入数据可能被用于服务改进（即模型训练）。前两条花的是时间，第三条可能花掉的是你的隐私或公司的合规底线。</p>
+
+<h2>四个问题自测该不该升级</h2>
+<table>
+<tr><th>问题</th><th>留在免费层的信号</th><th>该升级的信号</th></tr>
+<tr><td>量</td><td>每天几十次调用，额度用不到一半</td><td>频繁触发 429，或日额度稳定见底</td></tr>
+<tr><td>稳</td><td>自己用，慢一点、偶尔排队无所谓</td><td>要给别人用，出一次故障就是口碑事故</td></tr>
+<tr><td>私</td><td>测试数据、公开资料、脱敏样本</td><td>客户对话、公司代码、内部文档</td></tr>
+<tr><td>合规</td><td>个人项目，不需要结算凭证</td><td>公司报销要发票，或合同对数据处理有约定</td></tr>
+</table>
+
+<h2>免费层的适用清单（放心用的场景）</h2>
+<ul>
+<li>学习与试验：跑通 API、验证提示词、对比模型；</li>
+<li>个人工具：自己的翻译、摘要、笔记问答，频率低、数据不敏感；</li>
+<li>原型验证：用免费额度把流程调通，上量前再谈价格；</li>
+<li>限时活动的存量任务：截止前集中处理一批积压文档，见<a href="/credits/">看板限时区</a>。</li>
+</ul>
+
+<h2>介于免费与全价之间的三个省钱中间态</h2>
+<ol>
+<li><b>低谷价</b>：DeepSeek 等平台对非高峰时段挂出 5 折或低谷单价，把可延迟的批量任务挪到谷时段，账单直接减半；</li>
+<li><b>批量与缓存</b>：能用批量接口（Batch API，通常半价）就不用实时接口；提示词前缀加缓存（缓存命中的输入按 1/10 价格计）重复任务的成本骤降；</li>
+<li><b>小模型路由</b>：分类、抽取、格式转换这类轻任务交给免费或低价小模型，只有关键步骤走大模型——多数管线里 80% 的调用量其实不需要旗舰模型。</li>
+</ol>
+
+<h2>升级的正确姿势</h2>
+<ol>
+<li>先充最小金额测一周，看真实用量分布（输入/输出比例、高峰时段）；</li>
+<li>设预算告警，防止自动扣费失控——各家控制台都有用量告警入口；</li>
+<li>保留免费层作灾备：付费层偶尔也会限流，免费层是天然的备用通道；</li>
+<li>对成本敏感的长期任务，按月复盘一次模型选择，新模型与降价滚动出现，老配置常有多余支出。</li>
+</ol>
+
+<h2>FAQ</h2>
+<h3>免费层的输出质量比付费差吗？</h3>
+<p>同模型同参数下质量一致，差异在限速、优先级与数据条款。质量差异来自模型档位（免费档常见的是小模型或 Flash 级），不是「免费」本身。</p>
+<h3>为赠额充值返赠的活动值得参加吗？</h3>
+<p>只看「你本来就会花多少」。为凑返赠档位而多充的部分大概率亏——返赠额度只能消费、不可提现。</p>
+<h3>有没有「免费但数据不用于训练」的平台？</h3>
+<p>有，逐家读条款。凡是写着「数据可能用于改进服务」的默认当它会被用；企业无痕选项通常只在付费层开放。</p>
+
+<div class="related">相关：<a href="/guides/rate-limit-terms-rpm-rpd-tpm/">限速名词科普</a> · <a href="/guides/china-direct-free-llm-apis/">国内可直连免费 API 汇总</a> · <a href="/credits/">额度栏目</a></div></main>
+<footer><div>最后更新：2026-12-20 · <a href="/">返回首页</a> · <a href="/en/">English</a></div></footer>
+</body>
+</html>

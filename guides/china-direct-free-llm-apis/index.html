@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国内可直连的免费大模型 API 汇总（2026-12） - Token 日报</title>
+<meta name="description" content="不需要科学上网就能用的免费大模型额度：长期免费层、每日重置型与新人赠额三类盘点，含领取条件与坑点。">
+<link rel="canonical" href="https://token.879879.xyz/guides/china-direct-free-llm-apis/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f4f5f7;color:#1f2329;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.8;font-size:15px}
+  header{background:linear-gradient(120deg,#ff5a00,#ffb300);color:#fff;padding:16px 0}
+  .wrap{max-width:780px;margin:0 auto;padding:0 20px}
+  header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header a{color:#fff;text-decoration:none;font-weight:800;font-size:15px}
+  header nav a{font-weight:400;font-size:13px;margin-right:12px;opacity:.95}
+  main{background:#fff;margin:20px auto;max-width:780px;padding:30px 26px;border-radius:10px;border:1px solid #ebedf0}
+  h1{font-size:24px;line-height:1.45;margin-bottom:10px}
+  .meta{color:#8a8f99;font-size:12px;margin-bottom:18px}
+  h2{font-size:17px;margin:24px 0 8px;padding-left:10px;border-left:4px solid #ff5a00}
+  h3{font-size:15px;margin:16px 0 6px}
+  p{margin-bottom:12px;color:#3c4149}
+  ul,ol{padding-left:22px;margin-bottom:12px}
+  li{margin-bottom:6px;color:#3c4149}
+  .lead{background:#fff7f0;border-left:4px solid #ffb300;padding:12px 14px;border-radius:0 6px 6px 0;margin-bottom:16px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  th,td{border:1px solid #e6e8eb;padding:7px 9px;text-align:left}
+  th{background:#fafbfc}
+  code{background:#f2f3f5;padding:1px 5px;border-radius:3px;font-size:13px}
+  a{color:#2b6de5}
+  .related{margin-top:24px;padding-top:16px;border-top:1px solid #ebedf0;font-size:13.5px}
+  footer{text-align:center;color:#8a8f99;font-size:12px;padding:18px 0 40px}
+  footer a{color:#8a8f99;margin:0 6px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/">Token 日报</a><nav><a href="/guides/">指南</a><a href="/about/">关于</a><a href="/privacy/">隐私</a><a href="/contact/">联系</a></nav></div></header>
+<main><h1>国内可直连的免费大模型 API 汇总（2026-12）</h1>
+<div class="meta">2026-12-20 · 基于看板当日核实数据 · 额度以官方控制台为准</div>
+<div class="lead">结论先说：想要<strong>长期白嫖</strong>，智谱 GLM-4.7-Flash（免费不限量、限并发）与魔搭 ModelScope（每天 2000 次推理）是底座；想要<strong>大额度跑批量</strong>，盯住每日重置型（七牛 Conatus 每天 1 亿）；<strong>新人赠额</strong>适合一次性把各家都开一遍，凑出一个多模型备用池。</div>
+
+<h2>一、长期免费层（不限时，随时可用）</h2>
+<table>
+<tr><th>平台</th><th>免费内容</th><th>条件</th><th>注意</th></tr>
+<tr><td>智谱 BigModel</td><td>GLM-4.7-Flash 免费、不限量</td><td>注册即可</td><td>限并发 1，个人够用，并发任务会排队</td></tr>
+<tr><td>魔搭 ModelScope</td><td>每天 2000 次 API 推理</td><td>社区账号</td><td>6 万+ 开源模型可调，次数跨模型共享，每日 0 点重置</td></tr>
+<tr><td>MiniMax 开放平台</td><td>免费档 20 RPM / 100 万 TPM</td><td>无需充值</td><td>限速制而非次数制，适合低频调用</td></tr>
+<tr><td>腾讯云 EdgeOne Makers</td><td>每月 50 万 Token</td><td>开通即得</td><td>每月 1 日重置，内置多家中外模型</td></tr>
+<tr><td>长亭 MonkeyCode</td><td>基础版永久免费 + 注册送 5000 积分</td><td>注册即可</td><td>编码向；基础用户每日 Token 赠送已取消</td></tr>
+<tr><td>哔哩哔哩 Index-Translate</td><td>图文翻译接口免费公开</td><td>无需注册</td><td>专用接口，只做翻译这一件事</td></tr>
+</table>
+
+<h2>二、每日重置型（量大，适合跑批量）</h2>
+<table>
+<tr><th>平台</th><th>每日额度</th><th>条件</th><th>截至</th></tr>
+<tr><td>七牛云 Conatus</td><td>每天 1 亿 Token（充值 100 元后 10 亿）</td><td>实名</td><td>2026-12-31（已延期过一次）</td></tr>
+<tr><td>美团 LongCat</td><td>实名送 1000 万 + 新模型每天 500 万</td><td>实名</td><td>注册礼 30 天；每日额度长期</td></tr>
+<tr><td>华为云码道 CodeArts</td><td>签到 50 积分 / 天 + 新户 300</td><td>注册</td><td>2026-12-31</td></tr>
+<tr><td>AMD Token Factory</td><td>约 $10 额度 / 天</td><td>无需自备 GPU</td><td>第三方口径，官方未标数值</td></tr>
+</table>
+
+<h2>三、新人赠额（一次性，开满就是个备用池）</h2>
+<table>
+<tr><th>平台</th><th>赠额</th><th>有效期</th></tr>
+<tr><td>阿里云百炼</td><td>每个模型 100 万 Token（在售模型几乎人人有份）</td><td>开通后 90 天</td></tr>
+<tr><td>百度千帆</td><td>每款模型各 100 万 Token，自动到账</td><td>以控制台为准</td></tr>
+<tr><td>火山方舟（豆包）</td><td>每模型 50 万 Token，可多模型叠加</td><td>用完即止</td></tr>
+<tr><td>腾讯混元</td><td>首次开通 100 万 Token</td><td>1 年</td></tr>
+<tr><td>讯飞星火 Spark-X2.6</td><td>10 亿 Token 体验额度</td><td>领取后 31 天</td></tr>
+<tr><td>智谱 AutoClaw</td><td>新用户 2 亿 Tokens（客户端内）</td><td>以官方为准</td></tr>
+<tr><td>国家超算互联网 SCNet</td><td>MaaS 新客 1000 万 + 客户端入口再领 1 亿</td><td>30 天，至 12-31</td></tr>
+<tr><td>微信小程序 · 腾讯云开发</td><td>10 亿 Token + 10 万张生图</td><td>实名 + 小程序账号，至 12-31</td></tr>
+</table>
+
+<h2>怎么组合使用</h2>
+<ol>
+<li><b>底座</b>：日常验证、小脚本用 GLM-4.7-Flash 这类不限量免费层，不用心疼额度；</li>
+<li><b>批量</b>：万条级的摘要、翻译、抽取放到每日重置型上，夜间跑；</li>
+<li><b>备用池</b>：新人赠额挨家开一遍，哪家限速或故障就切哪家，尤其便宜的多模态赠额（生图、语音）别浪费；</li>
+<li><b>限时活动</b>：截止前集中处理存量任务，活动清单见<a href="/credits/">额度栏目</a>。</li>
+</ol>
+
+<h2>三个通用坑</h2>
+<ul>
+<li><b>聚合口径别当真</b>：「新手算力入口汇总声称 1.3 亿」这类是多家合计，不是单一平台额度；</li>
+<li><b>免费层数据可能被用于训练</b>：客户数据、公司代码、私密文档别走免费通道，判断标准见<a href="/guides/free-tier-vs-paid-when-to-upgrade/">免费层 vs 付费层</a>；</li>
+<li><b>限速决定体验</b>：RPM/RPD 这些缩写的含义与应对，见<a href="/guides/rate-limit-terms-rpm-rpd-tpm/">限速名词科普</a>。</li>
+</ul>
+
+<div class="related">相关：<a href="/credits/">额度栏目全部条目</a> · <a href="/guides/qiniu-conatus-free-tokens/">七牛每天 1 亿 Token 领取步骤</a> · <a href="/guides/aliyun-bailian-free-tokens/">百炼新人赠额全流程</a> · <a href="/data/">数据栏目</a></div></main>
+<footer><div>最后更新：2026-12-20 · <a href="/">返回首页</a> · <a href="/en/">English</a></div></footer>
+</body>
+</html>

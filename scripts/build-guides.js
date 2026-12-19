@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ORIGIN = "https://token.879879.xyz";
-const UPDATED = "2026-11-22";
+const UPDATED = "2026-12-20";
 
 const css = `
   *{box-sizing:border-box;margin:0;padding:0}
@@ -340,12 +340,185 @@ const gpuCompare = shell(
 );
 write("free-gpu-quota-comparison", gpuCompare);
 
+// ---------- 国内可直连免费 API ----------
+const chinaDirect = shell(
+  "国内可直连的免费大模型 API 汇总（2026-12）",
+  "不需要科学上网就能用的免费大模型额度：长期免费层、每日重置型与新人赠额三类盘点，含领取条件与坑点。",
+  `<h1>国内可直连的免费大模型 API 汇总（2026-12）</h1>
+<div class="meta">2026-12-20 · 基于看板当日核实数据 · 额度以官方控制台为准</div>
+<div class="lead">结论先说：想要<strong>长期白嫖</strong>，智谱 GLM-4.7-Flash（免费不限量、限并发）与魔搭 ModelScope（每天 2000 次推理）是底座；想要<strong>大额度跑批量</strong>，盯住每日重置型（七牛 Conatus 每天 1 亿）；<strong>新人赠额</strong>适合一次性把各家都开一遍，凑出一个多模型备用池。</div>
+
+<h2>一、长期免费层（不限时，随时可用）</h2>
+<table>
+<tr><th>平台</th><th>免费内容</th><th>条件</th><th>注意</th></tr>
+<tr><td>智谱 BigModel</td><td>GLM-4.7-Flash 免费、不限量</td><td>注册即可</td><td>限并发 1，个人够用，并发任务会排队</td></tr>
+<tr><td>魔搭 ModelScope</td><td>每天 2000 次 API 推理</td><td>社区账号</td><td>6 万+ 开源模型可调，次数跨模型共享，每日 0 点重置</td></tr>
+<tr><td>MiniMax 开放平台</td><td>免费档 20 RPM / 100 万 TPM</td><td>无需充值</td><td>限速制而非次数制，适合低频调用</td></tr>
+<tr><td>腾讯云 EdgeOne Makers</td><td>每月 50 万 Token</td><td>开通即得</td><td>每月 1 日重置，内置多家中外模型</td></tr>
+<tr><td>长亭 MonkeyCode</td><td>基础版永久免费 + 注册送 5000 积分</td><td>注册即可</td><td>编码向；基础用户每日 Token 赠送已取消</td></tr>
+<tr><td>哔哩哔哩 Index-Translate</td><td>图文翻译接口免费公开</td><td>无需注册</td><td>专用接口，只做翻译这一件事</td></tr>
+</table>
+
+<h2>二、每日重置型（量大，适合跑批量）</h2>
+<table>
+<tr><th>平台</th><th>每日额度</th><th>条件</th><th>截至</th></tr>
+<tr><td>七牛云 Conatus</td><td>每天 1 亿 Token（充值 100 元后 10 亿）</td><td>实名</td><td>2026-12-31（已延期过一次）</td></tr>
+<tr><td>美团 LongCat</td><td>实名送 1000 万 + 新模型每天 500 万</td><td>实名</td><td>注册礼 30 天；每日额度长期</td></tr>
+<tr><td>华为云码道 CodeArts</td><td>签到 50 积分 / 天 + 新户 300</td><td>注册</td><td>2026-12-31</td></tr>
+<tr><td>AMD Token Factory</td><td>约 $10 额度 / 天</td><td>无需自备 GPU</td><td>第三方口径，官方未标数值</td></tr>
+</table>
+
+<h2>三、新人赠额（一次性，开满就是个备用池）</h2>
+<table>
+<tr><th>平台</th><th>赠额</th><th>有效期</th></tr>
+<tr><td>阿里云百炼</td><td>每个模型 100 万 Token（在售模型几乎人人有份）</td><td>开通后 90 天</td></tr>
+<tr><td>百度千帆</td><td>每款模型各 100 万 Token，自动到账</td><td>以控制台为准</td></tr>
+<tr><td>火山方舟（豆包）</td><td>每模型 50 万 Token，可多模型叠加</td><td>用完即止</td></tr>
+<tr><td>腾讯混元</td><td>首次开通 100 万 Token</td><td>1 年</td></tr>
+<tr><td>讯飞星火 Spark-X2.6</td><td>10 亿 Token 体验额度</td><td>领取后 31 天</td></tr>
+<tr><td>智谱 AutoClaw</td><td>新用户 2 亿 Tokens（客户端内）</td><td>以官方为准</td></tr>
+<tr><td>国家超算互联网 SCNet</td><td>MaaS 新客 1000 万 + 客户端入口再领 1 亿</td><td>30 天，至 12-31</td></tr>
+<tr><td>微信小程序 · 腾讯云开发</td><td>10 亿 Token + 10 万张生图</td><td>实名 + 小程序账号，至 12-31</td></tr>
+</table>
+
+<h2>怎么组合使用</h2>
+<ol>
+<li><b>底座</b>：日常验证、小脚本用 GLM-4.7-Flash 这类不限量免费层，不用心疼额度；</li>
+<li><b>批量</b>：万条级的摘要、翻译、抽取放到每日重置型上，夜间跑；</li>
+<li><b>备用池</b>：新人赠额挨家开一遍，哪家限速或故障就切哪家，尤其便宜的多模态赠额（生图、语音）别浪费；</li>
+<li><b>限时活动</b>：截止前集中处理存量任务，活动清单见<a href="/credits/">额度栏目</a>。</li>
+</ol>
+
+<h2>三个通用坑</h2>
+<ul>
+<li><b>聚合口径别当真</b>：「新手算力入口汇总声称 1.3 亿」这类是多家合计，不是单一平台额度；</li>
+<li><b>免费层数据可能被用于训练</b>：客户数据、公司代码、私密文档别走免费通道，判断标准见<a href="/guides/free-tier-vs-paid-when-to-upgrade/">免费层 vs 付费层</a>；</li>
+<li><b>限速决定体验</b>：RPM/RPD 这些缩写的含义与应对，见<a href="/guides/rate-limit-terms-rpm-rpd-tpm/">限速名词科普</a>。</li>
+</ul>
+
+<div class="related">相关：<a href="/credits/">额度栏目全部条目</a> · <a href="/guides/qiniu-conatus-free-tokens/">七牛每天 1 亿 Token 领取步骤</a> · <a href="/guides/aliyun-bailian-free-tokens/">百炼新人赠额全流程</a> · <a href="/data/">数据栏目</a></div>`,
+  "china-direct-free-llm-apis"
+);
+write("china-direct-free-llm-apis", chinaDirect);
+
+// ---------- 限速名词科普 ----------
+const rateLimits = shell(
+  "免费额度限速名词科普：RPM、RPD、TPM、TPD 是什么意思",
+  "看懂免费层的 RPM/RPD/TPM 限速参数：定义、真实平台的例子、如何估算自己的任务会不会顶到限制，以及 429 报错的应对。",
+  `<h1>免费额度限速名词科普：RPM、RPD、TPM、TPD</h1>
+<div class="meta">2026-12-20 · 每周更新</div>
+<div class="lead">结论先说：免费层的「免费」几乎都配着三道闸——<strong>每分钟请求数（RPM）、每天请求数（RPD）、每分钟 Token 数（TPM）</strong>。日额度大不等于能快速跑完，限速才是决定批量任务耗时的那道墙。</div>
+
+<h2>四个缩写一张表</h2>
+<table>
+<tr><th>缩写</th><th>全称</th><th>限制什么</th><th>典型值</th></tr>
+<tr><td>RPM</td><td>Requests Per Minute</td><td>每分钟 API 请求次数</td><td>免费层常见 5–60</td></tr>
+<tr><td>RPD</td><td>Requests Per Day</td><td>每天请求次数</td><td>几十到上万，按模型差异大</td></tr>
+<tr><td>TPM</td><td>Tokens Per Minute</td><td>每分钟输入+输出 Token 总量</td><td>几十万到百万级</td></tr>
+<tr><td>TPD</td><td>Tokens Per Day</td><td>每天 Token 总量</td><td>部分平台用，与 RPD 并存时取更严的那个</td></tr>
+</table>
+<p>另有两个高频出现的近义概念：<b>并发（Concurrency）</b>指同时进行的请求数，RPM 之外很多平台单独卡并发；<b>额度（Quota）</b>指 Token 总量配额，和限速是两回事——额度决定总量，限速决定速度。</p>
+
+<h2>真实平台的免费层例子（看板已核实）</h2>
+<ul>
+<li><b>MiniMax 开放平台</b>：免费用户 20 RPM / 100 万 TPM，无需充值——典型的「限速制免费层」，没有总量额度，只要不顶速度就一直能用；</li>
+<li><b>Cerebras</b>：免费层 40 RPM 起（按模型有所不同），主打推理速度；</li>
+<li><b>Groq</b>：免费层按模型给出 RPD 区间（约 1,000–14,400 次/天），单次请求很快但每天有总次数上限；</li>
+<li><b>魔搭 ModelScope</b>：每天 2,000 次推理调用（跨模型共享）——本质是 RPD 型限制的另一种说法。</li>
+</ul>
+
+<h2>一道例题：你的批量任务要跑多久</h2>
+<p>假设免费层是 <code>20 RPM / 100 万 TPM</code>，要给 2,000 条文档做摘要，每条约 1,500 输入 Token、500 输出 Token：</p>
+<ol>
+<li><b>按请求次数算</b>：2,000 条 ÷ 20 条/分钟 = 100 分钟起步，一晚上能跑完；</li>
+<li><b>按 Token 算</b>：每分钟最多 100 万 Token，单条消耗 2,000 Token，理论上限 500 条/分钟——不是瓶颈；</li>
+<li><b>结论</b>：这个任务卡在 RPM。反过来，如果单条是 8 万 Token 的长文，1 分钟只能处理 12 条，瓶颈就变成 TPM。</li>
+</ol>
+<p>所以选平台前先算两个数：<b>预计总条数 ÷ 目标完成时间</b> 得出所需 RPM，<b>单条 Token × 目标速率</b> 得出所需 TPM，两个都要低于免费层限制。</p>
+
+<h2>429 报错怎么处理</h2>
+<ol>
+<li><b>指数退避重试</b>：收到 429（Too Many Requests）后等 2 秒、4 秒、8 秒再试，几乎所有平台都吃这一套；</li>
+<li><b>读响应头</b>：很多平台在响应头里直接告诉你剩余配额与重置时间，比文档更实时；</li>
+<li><b>削峰</b>：批量任务加随机抖动（每次请求间隔 ±20%），避免整点并发把 RPM 顶爆；</li>
+<li><b>换层</b>：长期顶到限制就说明该升级了，判断标准见<a href="/guides/free-tier-vs-paid-when-to-upgrade/">免费层 vs 付费层</a>。</li>
+</ol>
+
+<h2>FAQ</h2>
+<h3>限速会一直变吗？</h3>
+<p>会。免费层的限速参数平台可以随时调整（很多文档明确写了「可能调整」），跑批量前当天再核一遍官方 rate limits 页。</p>
+<h3>并发和 RPM 有什么区别？</h3>
+<p>RPM 管一分钟内总共发多少次，并发管同一瞬间挂着多少个未完成的请求。长输出任务（比如一次生成 3,000 字）容易先顶并发，短请求多的情况先顶 RPM。</p>
+<h3>哪里看各平台的免费层参数？</h3>
+<p>每家开放平台的 docs 都有 rate limits 页；看板条目里已核实的限速参数直接标在卡片上，见<a href="/credits/">额度栏目</a>。</p>
+
+<div class="related">相关：<a href="/guides/china-direct-free-llm-apis/">国内可直连免费 API 汇总</a> · <a href="/guides/free-tier-vs-paid-when-to-upgrade/">免费层 vs 付费层</a> · <a href="/credits/">额度栏目</a></div>`,
+  "rate-limit-terms-rpm-rpd-tpm"
+);
+write("rate-limit-terms-rpm-rpd-tpm", rateLimits);
+
+// ---------- 免费层 vs 付费层 ----------
+const tierChoice = shell(
+  "免费层 vs 付费层：什么时候值得升级",
+  "四个问题判断该不该从免费层切到付费层：量、稳、私、合规。附省钱中间态：低谷价、批量接口、小模型路由。",
+  `<h1>免费层 vs 付费层：什么时候值得升级</h1>
+<div class="meta">2026-12-20 · 每周更新</div>
+<div class="lead">结论先说：免费层适合<strong>验证、学习、个人低频使用</strong>；只要触发「频繁 429、数据敏感、对外服务、要发票」中的任何一条，就该切付费层——多数平台的付费起步价，低于你折腾免费额度的隐性时间成本。</div>
+
+<h2>先想清楚免费层的真实成本</h2>
+<p>免费层不是零成本，它用三种方式收费：一是<strong>限速</strong>，任务跑得慢（见<a href="/guides/rate-limit-terms-rpm-rpd-tpm/">限速名词科普</a>）；二是<strong>不稳定</strong>，高峰排队、随时调整参数、活动说停就停；三是<strong>数据</strong>——不少平台的免费条款写明输入数据可能被用于服务改进（即模型训练）。前两条花的是时间，第三条可能花掉的是你的隐私或公司的合规底线。</p>
+
+<h2>四个问题自测该不该升级</h2>
+<table>
+<tr><th>问题</th><th>留在免费层的信号</th><th>该升级的信号</th></tr>
+<tr><td>量</td><td>每天几十次调用，额度用不到一半</td><td>频繁触发 429，或日额度稳定见底</td></tr>
+<tr><td>稳</td><td>自己用，慢一点、偶尔排队无所谓</td><td>要给别人用，出一次故障就是口碑事故</td></tr>
+<tr><td>私</td><td>测试数据、公开资料、脱敏样本</td><td>客户对话、公司代码、内部文档</td></tr>
+<tr><td>合规</td><td>个人项目，不需要结算凭证</td><td>公司报销要发票，或合同对数据处理有约定</td></tr>
+</table>
+
+<h2>免费层的适用清单（放心用的场景）</h2>
+<ul>
+<li>学习与试验：跑通 API、验证提示词、对比模型；</li>
+<li>个人工具：自己的翻译、摘要、笔记问答，频率低、数据不敏感；</li>
+<li>原型验证：用免费额度把流程调通，上量前再谈价格；</li>
+<li>限时活动的存量任务：截止前集中处理一批积压文档，见<a href="/credits/">看板限时区</a>。</li>
+</ul>
+
+<h2>介于免费与全价之间的三个省钱中间态</h2>
+<ol>
+<li><b>低谷价</b>：DeepSeek 等平台对非高峰时段挂出 5 折或低谷单价，把可延迟的批量任务挪到谷时段，账单直接减半；</li>
+<li><b>批量与缓存</b>：能用批量接口（Batch API，通常半价）就不用实时接口；提示词前缀加缓存（缓存命中的输入按 1/10 价格计）重复任务的成本骤降；</li>
+<li><b>小模型路由</b>：分类、抽取、格式转换这类轻任务交给免费或低价小模型，只有关键步骤走大模型——多数管线里 80% 的调用量其实不需要旗舰模型。</li>
+</ol>
+
+<h2>升级的正确姿势</h2>
+<ol>
+<li>先充最小金额测一周，看真实用量分布（输入/输出比例、高峰时段）；</li>
+<li>设预算告警，防止自动扣费失控——各家控制台都有用量告警入口；</li>
+<li>保留免费层作灾备：付费层偶尔也会限流，免费层是天然的备用通道；</li>
+<li>对成本敏感的长期任务，按月复盘一次模型选择，新模型与降价滚动出现，老配置常有多余支出。</li>
+</ol>
+
+<h2>FAQ</h2>
+<h3>免费层的输出质量比付费差吗？</h3>
+<p>同模型同参数下质量一致，差异在限速、优先级与数据条款。质量差异来自模型档位（免费档常见的是小模型或 Flash 级），不是「免费」本身。</p>
+<h3>为赠额充值返赠的活动值得参加吗？</h3>
+<p>只看「你本来就会花多少」。为凑返赠档位而多充的部分大概率亏——返赠额度只能消费、不可提现。</p>
+<h3>有没有「免费但数据不用于训练」的平台？</h3>
+<p>有，逐家读条款。凡是写着「数据可能用于改进服务」的默认当它会被用；企业无痕选项通常只在付费层开放。</p>
+
+<div class="related">相关：<a href="/guides/rate-limit-terms-rpm-rpd-tpm/">限速名词科普</a> · <a href="/guides/china-direct-free-llm-apis/">国内可直连免费 API 汇总</a> · <a href="/credits/">额度栏目</a></div>`,
+  "free-tier-vs-paid-when-to-upgrade"
+);
+write("free-tier-vs-paid-when-to-upgrade", tierChoice);
+
 // ---------- 指南索引 ----------
 const index = shell(
   "免费 AI 额度指南",
   "免费大模型 API 额度的领取步骤、限速规则与避坑指南。",
 `<h1>免费 AI 额度指南</h1>
-<div class="meta">2026-11-22 · 每周更新</div>
+<div class="meta">2026-12-20 · 每周更新</div>
 <p>这里是把清单里的条目拆开写清楚的深度指南：怎么领、额度怎么算、哪些地方会踩坑。</p>
 <ul>
 <li><a href="/guides/free-gpu-quota-comparison/">免费 GPU 额度怎么选：Colab、Kaggle、AI Studio 对比（2026）</a></li>
@@ -353,6 +526,9 @@ const index = shell(
 <li><a href="/guides/aliyun-bailian-free-tokens/">阿里云百炼 100 万 Token 领取全流程（2026）</a></li>
 <li><a href="/guides/openrouter-free-models/">OpenRouter 免费模型怎么用：限速、充值与避坑（2026）</a></li>
 <li><a href="/guides/black-friday-ai-credits-calendar/">2026 黑五 AI 额度截止日历：11 个活动按北京时间排的最后期限</a></li>
+<li><a href="/guides/china-direct-free-llm-apis/">国内可直连的免费大模型 API 汇总（2026-12）</a></li>
+<li><a href="/guides/rate-limit-terms-rpm-rpd-tpm/">免费额度限速名词科普：RPM、RPD、TPM 是什么意思</a></li>
+<li><a href="/guides/free-tier-vs-paid-when-to-upgrade/">免费层 vs 付费层：什么时候值得升级</a></li>
 </ul>
 <p>更多指南每周补充。遇到活动失效或额度变化，欢迎通过 <a href="/contact/">联系页</a> 告诉我们。</p>`,
   ""

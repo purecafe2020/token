@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>免费额度限速名词科普：RPM、RPD、TPM、TPD 是什么意思 - Token 日报</title>
+<meta name="description" content="看懂免费层的 RPM/RPD/TPM 限速参数：定义、真实平台的例子、如何估算自己的任务会不会顶到限制，以及 429 报错的应对。">
+<link rel="canonical" href="https://token.879879.xyz/guides/rate-limit-terms-rpm-rpd-tpm/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f4f5f7;color:#1f2329;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.8;font-size:15px}
+  header{background:linear-gradient(120deg,#ff5a00,#ffb300);color:#fff;padding:16px 0}
+  .wrap{max-width:780px;margin:0 auto;padding:0 20px}
+  header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header a{color:#fff;text-decoration:none;font-weight:800;font-size:15px}
+  header nav a{font-weight:400;font-size:13px;margin-right:12px;opacity:.95}
+  main{background:#fff;margin:20px auto;max-width:780px;padding:30px 26px;border-radius:10px;border:1px solid #ebedf0}
+  h1{font-size:24px;line-height:1.45;margin-bottom:10px}
+  .meta{color:#8a8f99;font-size:12px;margin-bottom:18px}
+  h2{font-size:17px;margin:24px 0 8px;padding-left:10px;border-left:4px solid #ff5a00}
+  h3{font-size:15px;margin:16px 0 6px}
+  p{margin-bottom:12px;color:#3c4149}
+  ul,ol{padding-left:22px;margin-bottom:12px}
+  li{margin-bottom:6px;color:#3c4149}
+  .lead{background:#fff7f0;border-left:4px solid #ffb300;padding:12px 14px;border-radius:0 6px 6px 0;margin-bottom:16px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  th,td{border:1px solid #e6e8eb;padding:7px 9px;text-align:left}
+  th{background:#fafbfc}
+  code{background:#f2f3f5;padding:1px 5px;border-radius:3px;font-size:13px}
+  a{color:#2b6de5}
+  .related{margin-top:24px;padding-top:16px;border-top:1px solid #ebedf0;font-size:13.5px}
+  footer{text-align:center;color:#8a8f99;font-size:12px;padding:18px 0 40px}
+  footer a{color:#8a8f99;margin:0 6px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/">Token 日报</a><nav><a href="/guides/">指南</a><a href="/about/">关于</a><a href="/privacy/">隐私</a><a href="/contact/">联系</a></nav></div></header>
+<main><h1>免费额度限速名词科普：RPM、RPD、TPM、TPD</h1>
+<div class="meta">2026-12-20 · 每周更新</div>
+<div class="lead">结论先说：免费层的「免费」几乎都配着三道闸——<strong>每分钟请求数（RPM）、每天请求数（RPD）、每分钟 Token 数（TPM）</strong>。日额度大不等于能快速跑完，限速才是决定批量任务耗时的那道墙。</div>
+
+<h2>四个缩写一张表</h2>
+<table>
+<tr><th>缩写</th><th>全称</th><th>限制什么</th><th>典型值</th></tr>
+<tr><td>RPM</td><td>Requests Per Minute</td><td>每分钟 API 请求次数</td><td>免费层常见 5–60</td></tr>
+<tr><td>RPD</td><td>Requests Per Day</td><td>每天请求次数</td><td>几十到上万，按模型差异大</td></tr>
+<tr><td>TPM</td><td>Tokens Per Minute</td><td>每分钟输入+输出 Token 总量</td><td>几十万到百万级</td></tr>
+<tr><td>TPD</td><td>Tokens Per Day</td><td>每天 Token 总量</td><td>部分平台用，与 RPD 并存时取更严的那个</td></tr>
+</table>
+<p>另有两个高频出现的近义概念：<b>并发（Concurrency）</b>指同时进行的请求数，RPM 之外很多平台单独卡并发；<b>额度（Quota）</b>指 Token 总量配额，和限速是两回事——额度决定总量，限速决定速度。</p>
+
+<h2>真实平台的免费层例子（看板已核实）</h2>
+<ul>
+<li><b>MiniMax 开放平台</b>：免费用户 20 RPM / 100 万 TPM，无需充值——典型的「限速制免费层」，没有总量额度，只要不顶速度就一直能用；</li>
+<li><b>Cerebras</b>：免费层 40 RPM 起（按模型有所不同），主打推理速度；</li>
+<li><b>Groq</b>：免费层按模型给出 RPD 区间（约 1,000–14,400 次/天），单次请求很快但每天有总次数上限；</li>
+<li><b>魔搭 ModelScope</b>：每天 2,000 次推理调用（跨模型共享）——本质是 RPD 型限制的另一种说法。</li>
+</ul>
+
+<h2>一道例题：你的批量任务要跑多久</h2>
+<p>假设免费层是 <code>20 RPM / 100 万 TPM</code>，要给 2,000 条文档做摘要，每条约 1,500 输入 Token、500 输出 Token：</p>
+<ol>
+<li><b>按请求次数算</b>：2,000 条 ÷ 20 条/分钟 = 100 分钟起步，一晚上能跑完；</li>
+<li><b>按 Token 算</b>：每分钟最多 100 万 Token，单条消耗 2,000 Token，理论上限 500 条/分钟——不是瓶颈；</li>
+<li><b>结论</b>：这个任务卡在 RPM。反过来，如果单条是 8 万 Token 的长文，1 分钟只能处理 12 条，瓶颈就变成 TPM。</li>
+</ol>
+<p>所以选平台前先算两个数：<b>预计总条数 ÷ 目标完成时间</b> 得出所需 RPM，<b>单条 Token × 目标速率</b> 得出所需 TPM，两个都要低于免费层限制。</p>
+
+<h2>429 报错怎么处理</h2>
+<ol>
+<li><b>指数退避重试</b>：收到 429（Too Many Requests）后等 2 秒、4 秒、8 秒再试，几乎所有平台都吃这一套；</li>
+<li><b>读响应头</b>：很多平台在响应头里直接告诉你剩余配额与重置时间，比文档更实时；</li>
+<li><b>削峰</b>：批量任务加随机抖动（每次请求间隔 ±20%），避免整点并发把 RPM 顶爆；</li>
+<li><b>换层</b>：长期顶到限制就说明该升级了，判断标准见<a href="/guides/free-tier-vs-paid-when-to-upgrade/">免费层 vs 付费层</a>。</li>
+</ol>
+
+<h2>FAQ</h2>
+<h3>限速会一直变吗？</h3>
+<p>会。免费层的限速参数平台可以随时调整（很多文档明确写了「可能调整」），跑批量前当天再核一遍官方 rate limits 页。</p>
+<h3>并发和 RPM 有什么区别？</h3>
+<p>RPM 管一分钟内总共发多少次，并发管同一瞬间挂着多少个未完成的请求。长输出任务（比如一次生成 3,000 字）容易先顶并发，短请求多的情况先顶 RPM。</p>
+<h3>哪里看各平台的免费层参数？</h3>
+<p>每家开放平台的 docs 都有 rate limits 页；看板条目里已核实的限速参数直接标在卡片上，见<a href="/credits/">额度栏目</a>。</p>
+
+<div class="related">相关：<a href="/guides/china-direct-free-llm-apis/">国内可直连免费 API 汇总</a> · <a href="/guides/free-tier-vs-paid-when-to-upgrade/">免费层 vs 付费层</a> · <a href="/credits/">额度栏目</a></div></main>
+<footer><div>最后更新：2026-12-20 · <a href="/">返回首页</a> · <a href="/en/">English</a></div></footer>
+</body>
+</html>
