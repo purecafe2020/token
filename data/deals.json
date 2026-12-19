@@ -1978,10 +1978,10 @@
     "region": "global",
     "hot": 4,
     "platform": "packet.ai Token Factory",
-    "title": "12-16 前 <span class='hl'>DeepSeek / MiniMax Flash 全免费</span>",
-    "desc": "Token Factory 调用全部免费，覆盖 DeepSeek V4.1 Flash、MiniMax M3.1 Flash 与 Qwen2.5 1.5B；手机号验证即可创建 API Key，不需要信用卡。",
+    "title": "packet.ai 免费调用活动 <span class='hl'>已结束</span>（12-20 复查官网已无入口）",
+    "desc": "Token Factory 调用曾全部免费，覆盖 DeepSeek V4.1 Flash、MiniMax M3.1 Flash 与 Qwen2.5 1.5B；手机号验证即可创建 API Key，不需要信用卡。12-20 复查：packet.ai 官网首页已只剩 GPU 租赁业务，免费活动入口不可见。",
     "value": "0 元调用",
-    "valueNote": "截止 12-16",
+    "valueNote": "已结束，留档",
     "deadline": "2026-12-16",
     "deadlineNote": "限时免费",
     "link": "https://packet.ai/",
@@ -1990,15 +1990,15 @@
     "tags": [
       "需手机号",
       "无需绑卡",
-      "限时"
+      "已结束"
     ],
     "tip": "第三方聚合平台，<b>稳定性与数据策略需自行评估</b>；敏感数据不要走免费通道。",
     "en": {
       "p": "packet.ai Token Factory",
-      "t": "<span class='hl'>DeepSeek and MiniMax Flash free</span> until Dec 16",
-      "d": "All Token Factory calls are free through Dec 16, covering DeepSeek V4.1 Flash, MiniMax M3.1 Flash and Qwen2.5 1.5B; verify a phone number to create a key, no card needed.",
+      "t": "packet.ai free-call campaign <span class='hl'>has ended</span> (site rechecked Dec 20)",
+      "d": "All Token Factory calls were free through Dec 16, covering DeepSeek V4.1 Flash, MiniMax M3.1 Flash and Qwen2.5 1.5B; verify a phone number to create a key, no card needed. Rechecked Dec 20: the packet.ai homepage now only lists GPU rental and the free-call entry is gone.",
       "v": "Free calls",
-      "n": "Until Dec 16"
+      "n": "Ended Dec 16"
     },
     "expired": true
   },
@@ -2413,12 +2413,12 @@
     "region": "cn",
     "hot": 4,
     "platform": "智谱 ZCode",
-    "title": "ZCode 周末再送 <span class='hl'>1 亿 GLM-5.4 Token</span>，今晚 22:00 第一批",
-    "desc": "赛博鸡蛋 12-18 转官方公告（X 原帖未直读）：12-19（周六）晚 22:00 开放第一批领取，ZCode 最新版应用内弹窗领取，每账号每设备限一次，领取后切 Start Plan 供应商使用；参考上轮（12-13 批次）额度可用至下周一上午 9 点，过期作废。",
+    "title": "ZCode 周末两批再送 <span class='hl'>1 亿 GLM-5.4 Token</span>，周一 09:00 清零",
+    "desc": "赛博鸡蛋 12-18 转官方公告（X 原帖未直读）：周末两批应用内弹窗领取（12-19 晚与 12-20 零点前后各一批，具体以应用内为准），每账号每设备每批限一次，领取后切 Start Plan 供应商使用；额度 12-21（周一）09:00 清零，过期作废。",
     "value": "1 亿 Token",
     "valueNote": "限一次，窗口短",
     "deadline": "2026-12-21",
-    "deadlineNote": "参考上轮：可用至周一 09:00，以应用内为准",
+    "deadlineNote": "周一 09:00 清零（社区多源一致），以应用内为准",
     "link": "https://x.com/zcode_ai",
     "linkText": "ZCode 官方 X",
     "verify": "partial",
@@ -2427,13 +2427,13 @@
       "限一次",
       "仅客户端"
     ],
-    "tip": "<b>今晚 22:00 开领、过期作废</b>，别囤；领完记得把供应商切到 Start Plan 才生效；每账号每设备各限一次。",
+    "tip": "<b>周一 09:00 全部清零</b>，别囤；领完记得把供应商切到 Start Plan 才生效；每账号每设备各限一次。",
     "en": {
       "p": "Zhipu ZCode",
-      "t": "ZCode weekend: <span class='hl'>100M GLM-5.4 tokens</span>, first batch tonight 22:00",
-      "d": "Per Cyber Egg relaying the official notice (X post not read directly): the first batch opens 22:00 on Dec 19 inside the latest ZCode app, one per account per device, use via the Start Plan provider; based on the previous round, tokens expire Monday 09:00.",
+      "t": "ZCode weekend: <span class='hl'>100M GLM-5.4 tokens</span> per batch, wiped Monday 09:00",
+      "d": "Per Cyber Egg relaying the official notice (X post not read directly): two weekend drops via the in-app popup (one around Dec 19 night, one around Dec 20 midnight; follow the in-app schedule), one claim per account per device per batch, use via the Start Plan provider; tokens are wiped at 09:00 Monday, Dec 21.",
       "v": "100M tokens",
-      "n": "One claim, short window"
+      "n": "Wiped Monday 09:00"
     },
     "expired": false
   }
