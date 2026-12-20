@@ -376,31 +376,31 @@
     "id": "groq",
     "en": {
       "p": "Groq",
-      "t": "Free tier up to <span class='hl'>14,400 requests/day</span>, very low latency",
-      "d": "llama-3.1-8b-instant runs about 30 RPM / 14,400 RPD; larger models (gpt-oss-120b, Kimi K2, Qwen3) sit at 1,000 RPD; Whisper adds 2,000 audio requests/day.",
-      "v": "1,000-14,400 RPD",
-      "n": "Varies by model"
+      "t": "Base limits now <span class='hl'>10 RPM / 100 RPD</span> per model; old high-volume free-tier numbers removed",
+      "d": "Groq's rate-limit page (checked Dec 20) no longer mentions a free tier: the table is labeled Developer plan base limits — gpt-oss-120b/20b and Qwen 3.8 27B at 10 RPM / 100 RPD (8K TPM, 200K TPD), Whisper at 100 RPD with 7.2K audio-seconds/day; llama-3.1-8b-instant and the old 14,400 RPD numbers no longer appear — a major tightening versus previously published limits.",
+      "v": "10 RPM · 100 RPD",
+      "n": "was up to 14,400 RPD"
     },
     "use": "general",
     "type": "free",
     "region": "global",
     "hot": 4,
     "platform": "Groq",
-    "title": "免费层 <span class='hl'>最高 14400 次/天</span>，推理速度极快",
-    "desc": "llama-3.1-8b-instant 约 30 RPM / 14400 RPD；gpt-oss-120b、Kimi K2、Qwen3 等大模型为 1000 RPD 档，另含 Whisper 语音转写 2000 次/天。",
-    "value": "1000–14400 RPD",
-    "valueNote": "按模型分档",
+    "title": "基础限额收紧至 <span class='hl'>10 RPM / 100 RPD</span>，旧免费层高额度口径已移除",
+    "desc": "官方限速页 12-20 现状：全文不再出现「免费层」字样，表格标注为 Developer plan 基础限额——gpt-oss-120b/20b、Qwen 3.8 27B 均为 10 RPM / 100 RPD（TPM 8K、TPD 200K），Whisper 为 100 RPD、7.2K 音频秒/天；llama-3.1-8b-instant 与旧的 14,400 RPD 档已从文档消失，较此前公开额度大幅收紧。",
+    "value": "10 RPM · 100 RPD",
+    "valueNote": "旧口径最高 14,400 RPD",
     "deadline": null,
-    "deadlineNote": "长期免费层",
+    "deadlineNote": "基础限额，随官方调整",
     "link": "https://console.groq.com/docs/rate-limits",
     "linkText": "官方限速文档",
-    "verify": "partial",
+    "verify": "official",
     "tags": [
       "无需绑卡",
       "超低延迟",
-      "含语音转写"
+      "限额缩水"
     ],
-    "tip": "真正的瓶颈是 <b>TPM/TPD</b>（如 gpt-oss-120b 仅 8K TPM），长 prompt 一发就撞限；具体数字随模型变动，以控制台 Rate Limits 页为准。",
+    "tip": "页面已不再区分免费层口径，注册后按上述基础限额调用；此量级跑大批量任务基本不可行，实际以控制台 Limits 页为准。",
     "expired": false
   },
   {
@@ -2249,6 +2249,37 @@
       "v": "Free during promo",
       "n": "3 concurrent × 60 min"
     },
+    "expired": false
+  },
+  {
+    "id": "moss-mova-free",
+    "en": {
+      "p": "MOSS (Fudan)",
+      "t": "MOSS-MOVA-1.1 audio-video generation launches <span class='hl'>Dec 22 15:00, free at launch</span>",
+      "d": "Official homepage announcement (fetched Dec 20): MOSS-MOVA-1.1 goes live on Dec 22, 2026 at 15:00 with text-to audio-video generation including first/last-frame conditioning, limited-time free at launch; the free-period end date and post-promo pricing are not yet published.",
+      "v": "Free during promo",
+      "n": "End date not announced"
+    },
+    "use": "multimodal",
+    "type": "limit",
+    "region": "cn",
+    "hot": 3,
+    "platform": "模思 MOSS",
+    "title": "MOSS-MOVA-1.1 音视频同步生成 <span class='hl'>12-22 15:00 上线即限免</span>",
+    "desc": "官方平台首页公告（12-20 抓取）：MOSS-MOVA-1.1 将于 2026-12-22 15:00 上线，支持文生与首尾帧音视频同步生成，上线即限时免费；限免截止时间与免费期后的价格官方均未公布，规则以上线后官方页为准。",
+    "value": "上线即限免",
+    "valueNote": "截止与规则未公布",
+    "deadline": null,
+    "deadlineNote": "限免截止未公布（12-22 15:00 上线）",
+    "link": "https://platform.moss.cn/",
+    "linkText": "官方平台首页公告",
+    "verify": "official",
+    "tags": [
+      "需注册",
+      "多模态",
+      "限免"
+    ],
+    "tip": "公告只有一句话，免费期是否扣积分、限速多少均未知；此前 MOSS-Live/VL 限免为 0 积分、12-21 15:00 截止，MOVA 规则以官方后续说明为准。",
     "expired": false
   },
   {

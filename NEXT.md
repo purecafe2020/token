@@ -32,6 +32,7 @@
 - [x] 数据 / 场景两个栏目各拆 10 个详情页（`sections.json` 20 条补齐 slug/detail/body，详情页正文用 body 字段，栏目页仍显示短 note）
 - [x] 指南 5 → 8 篇：新增《国内可直连的免费大模型 API 汇总》《免费额度限速名词科普 RPM/RPD/TPM》《免费层 vs 付费层：什么时候值得升级》，全部内链互挂，sitemap 同步（29 → 52 页）
 - [x] 修复预览面板漏 CSS：index.html/en/index.html 去掉 UTF-8 BOM（根因见备注）
+- [x] 08:2x 例行复核（cron）：Groq 官方限速页改 Developer plan 口径、主力模型降至 10 RPM / 100 RPD（旧 14,400 RPD 已移除）→ 条目改写为限额缩水；新增 MOSS-MOVA-1.1（官方首页公告：12-22 15:00 上线即限免，截止未公布）；MOSS-Live/VL 官方确认 12-21 15:00 截止、无延期；Cloudflare 免费层 1 万 Neurons/天不变（新增一批付费专属大模型，与 tip 说法一致）
 
 ## 2026-11-23 剩余
 
