@@ -34,6 +34,10 @@
 - [x] 修复预览面板漏 CSS：index.html/en/index.html 去掉 UTF-8 BOM（根因见备注）
 - [x] 08:2x 例行复核（cron）：Groq 官方限速页改 Developer plan 口径、主力模型降至 10 RPM / 100 RPD（旧 14,400 RPD 已移除）→ 条目改写为限额缩水；新增 MOSS-MOVA-1.1（官方首页公告：12-22 15:00 上线即限免，截止未公布）；MOSS-Live/VL 官方确认 12-21 15:00 截止、无延期；Cloudflare 免费层 1 万 Neurons/天不变（新增一批付费专属大模型，与 tip 说法一致）
 
+## 2026-12-21 已完成
+
+- [x] 08:1x 例行复核（手动触发）：SubQ Savant 官方延期至 12-20 23:59 PST（北京 12-21 15:59），其后 5 折 → 条目改写（verify→official）；TokenHub 补官方细则（每模型 100 万 Tokens / 1 年 / 本期活动截至 12-31，verify→official）；MOSS Live/VL 官方确认 12-21 15:00 截止、无延期，MOVA 规则仍未公布；OpenRouter 免费名单健在（top 16 全 $0）；AutoClaw 12 月无新周福利帖（周福利止于 11-29）；OpenCSG 注册送券仅聚合线索、官网无出处不入库；Groq/Cloudflare 昨日已核
+
 ## 2026-11-23 剩余
 
 - [x] 数据 / 场景两个栏目各拆 10 个详情页（需补 `detail` 文案）——2026-12-20 完成

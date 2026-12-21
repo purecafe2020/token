@@ -190,31 +190,32 @@
     "id": "tencent-tokenhub",
     "en": {
       "p": "Tencent TokenHub",
-      "t": "TokenHub starter pack: <span class='hl'>separate quotas for text, vision and multimodal</span>",
-      "d": "Tencent Cloud's newer LLM platform issues separate starter quotas by model family, claimable from the model marketplace or the activation page.",
-      "v": "Multi-category pack",
-      "n": "Check console for amounts"
+      "t": "TokenHub starter pack: <span class='hl'>1M tokens per model, valid 1 year</span>",
+      "d": "Official docs (updated Dec 7): every language model and multimodal understanding model comes with 1M free tokens valid for 1 year from claiming; video/3D models get credit packs instead (Hy3D 3.6 etc. 500 credits); this round ends Dec 31, 2026 — one claim per model per account, auto-claimed on first call for eligible models.",
+      "v": "1M tokens / model",
+      "n": "Round ends Dec 31, 2026"
     },
     "use": "multimodal",
     "type": "credit",
     "region": "cn",
     "hot": 3,
     "platform": "腾讯云 TokenHub",
-    "title": "TokenHub 新人免费体验包，<span class='hl'>语言 / 视觉 / 多模态分别领</span>",
-    "desc": "腾讯云新上线的大模型服务平台，新人包按语言模型、视觉模型、多模态理解模型分开发放，领取入口有模型广场、开通管理、自动领取三种。",
-    "value": "多品类体验包",
-    "valueNote": "具体额度以控制台为准",
-    "deadline": null,
-    "deadlineNote": "新人包，领完即止",
+    "title": "TokenHub 新人包：<span class='hl'>每模型 100 万 Tokens，活动截至 12-31</span>",
+    "desc": "官方文档（12-07 更新）：所有语言模型、多模态理解模型各提供 100 万 Tokens 免费体验额度，有效期 1 年（从领取时起算）；视频生成 / 3D 生成按积分发放（Hy3D 3.6 等为 500 积分）；本期活动截至 2026-12-31，后续或延续或调整；每主账号一次、每模型限领一次，支持首次调用自动领取。",
+    "value": "每模型 100 万 Tokens",
+    "valueNote": "有效期 1 年，限领一次",
+    "deadline": "2026-12-31",
+    "expiresAt": "2026-12-31T23:59:59+08:00",
+    "deadlineNote": "本期活动截至 12-31（官方文档），后续或延续",
     "link": "https://cloud.tencent.com/document/product/1823/130053",
     "linkText": "官方领取文档",
-    "verify": "partial",
+    "verify": "official",
     "tags": [
       "需实名",
-      "新平台",
-      "分品类领取"
+      "分品类领取",
+      "限领一次"
     ],
-    "tip": "官方文档只说明领取路径与有效期规则，<b>各模型的具体 token 数会调整</b>，领之前先在「财务 → 资源包」看实际到账数字。",
+    "tip": "免费额度从领取时起算 1 年，过期未用自动失效——<b>先领近期要用的模型</b>；用完且未开后付费会自动停服；实际到账数字在「财务 → 资源包」核对。",
     "expired": false
   },
   {
@@ -1601,29 +1602,30 @@
     "region": "global",
     "hot": 3,
     "platform": "SubQ",
-    "title": "SubQ Savant 1.4：<span class='hl'>4M 上下文免费至 12-13</span>",
-    "desc": "官网首页与定价区标注：SubQ Savant 1.4 免费至 2026-12-13，400 万 token 超长上下文，OpenAI 兼容 API（https://api.subq.ai/v1）；免费期后输入 $0.10 / 输出 $0.50 每百万 token，缓存读 $0.01。",
-    "value": "免费至 12-13",
+    "title": "SubQ Savant 1.4：<span class='hl'>4M 上下文免费延期至 12-21（北京）</span>",
+    "desc": "官网标注「Free until Dec 20, 11:59 PM PST, then 50% off」——较此前 12-13 截止官方延期一次，北京时间 12-21 15:59 截止；400 万 token 超长上下文，OpenAI 兼容 API（https://api.subq.ai/v1）；免费期后定价区列示输入 $0.10 / 输出 $0.50 每百万 token、缓存读 $0.01（页面另标 then 50% off，是否已含折扣未写明）。",
+    "value": "免费延期至 12-21",
     "valueNote": "注册创建 API Key 即可用",
-    "deadline": "2026-12-13",
-    "deadlineNote": "12-13 截止（时区未标）",
+    "deadline": "2026-12-21",
+    "expiresAt": "2026-12-21T15:59:00+08:00",
+    "deadlineNote": "12-20 23:59 PST（北京 12-21 15:59），其后 5 折",
     "link": "https://subq.ai/",
     "linkText": "SubQ 官网",
-    "verify": "partial",
+    "verify": "official",
     "tags": [
       "需注册",
       "4M 上下文",
       "免费期短"
     ],
-    "tip": "<b>400 万 token 上下文</b>是目前少见的超长窗口，适合整库代码分析这类任务；免费期只有几天，跑完评测就撤，别押注生产。",
+    "tip": "<b>400 万 token 上下文</b>是目前少见的超长窗口，适合整库代码分析这类任务；免费期已延到 12-21 15:59（北京），之后转 5 折收费，跑完评测就撤，别押注生产。",
     "en": {
       "p": "SubQ",
-      "t": "SubQ Savant 1.4: <span class='hl'>4M context free until Dec 13</span>",
-      "d": "The official homepage and pricing list SubQ Savant 1.4 as free through Dec 13, 2026 — a 4M-token context window with an OpenAI-compatible API; afterwards $0.10 input / $0.50 output per million tokens.",
-      "v": "Free until Dec 13",
-      "n": "Short free window"
+      "t": "SubQ Savant 1.4: <span class='hl'>4M context free extended to Dec 21 (Beijing)</span>",
+      "d": "The official homepage now reads 'Free until Dec 20, 11:59 PM PST, then 50% off' — one official extension past the earlier Dec 13 cutoff (Beijing time: Dec 21 15:59). Savant 1.4 is a 4M-token context model with an OpenAI-compatible API; pricing listed afterwards: $0.10 input / $0.50 output per 1M tokens, $0.01 cached (whether the 50% off applies on top is not stated).",
+      "v": "Free until Dec 20 PST",
+      "n": "Then 50% off"
     },
-    "expired": true
+    "expired": false
   },
   {
     "id": "bilibili-translate",
