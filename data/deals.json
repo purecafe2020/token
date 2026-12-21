@@ -1625,7 +1625,7 @@
       "v": "Free until Dec 20 PST",
       "n": "Then 50% off"
     },
-    "expired": false
+    "expired": true
   },
   {
     "id": "bilibili-translate",
