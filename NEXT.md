@@ -43,7 +43,7 @@
 - [x] 例行复核：**零 DEALS 数据变更**（AutoClaw 博客 12 月无新周福利；MOSS 官方页为截止前快照——MOVA 12-22 15:00 上线、规则仍未公布，条目待明日复核上线后状态；七牛官方模型页确认活动至 12 月底，与条目一致；OpenRouter/Groq/Cloudflare 近两日已核）
 - [x] SEO：指南 8 页加 Article JSON-LD（datePublished 按创建批次写死、dateModified 随构建日期）；en 页页脚「主站/English」改英文（build-en.js 替换对 +1，en 页真浏览器可见中文清零）
 - [ ] 线索留存（无官方出处，未入库）：Gitee AI 免费层（聚合说法矛盾：100 次/天 vs $5 一次性，官方页已改「企业级 Token 工厂」售卖、JS 墙）；智谱 BigModel 新人资源包（聚合数字矛盾 1000 万 vs 2000 万 Tokens，官方页 JS 墙拿不到）
-- [ ] SEO 大件待用户点头：79 条 DEALS 逐条详情页 /deals/{id}/（sitemap 51 → ~130）
+- [x] SEO 大件（2026-12-22 用户批准，当日完成）：79 条 DEALS 逐条详情页 `/deals/{id}/` + 汇总索引 `/deals/`（`scripts/build-deals.js` 新脚本，已注册进 publish.ps1 构建序列），sitemap 51 → 131；首页卡片加「详情」链（EN 词典补「详情」）、中/英导航加条目/Deals 入口；check-links.js 增加跳过 JS 模板占位 href（`/deals/${d.id}/`）；全站 132 页 0 失效内链。**注意：build-deals.js 从 index.html DEALS 实时生成，DEALS 变更后无需手动重跑（publish 序列已含）**
 
 ## 2026-11-23 剩余
 

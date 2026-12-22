@@ -104,6 +104,7 @@ try {
 
     # 重建栏目页 / 详情页 / 指南 / 情报（失败不阻断日报发布）
     $genScripts = @(
+        @{ Name = '条目详情页'; Path = 'scripts\build-deals.js' },
         @{ Name = '栏目与详情页'; Path = 'scripts\build-sections.js' },
         @{ Name = '指南'; Path = 'scripts\build-guides.js' },
         @{ Name = '情报'; Path = 'scripts\build-feed.js' }

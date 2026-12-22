@@ -76,7 +76,7 @@ h = h.split('<link rel="canonical" href="https://token.879879.xyz/">')
 h = h.split('content="https://token.879879.xyz/"')
      .join('content="https://token.879879.xyz/en/"');
 h = h.replace(/(<nav class="site-nav">)[\s\S]*?(<\/nav>)/, (m, a, b) => `${a}
-      <a href="/credits/">Credits</a><a href="/compute/">Compute</a><a href="/data/">Data</a><a href="/use-cases/">Use cases</a>
+      <a href="/credits/">Credits</a><a href="/compute/">Compute</a><a href="/data/">Data</a><a href="/use-cases/">Use cases</a><a href="/deals/">Deals</a>
     ${b}`);
 h = h.replace(/<!--FEED:START-->[\s\S]*?<!--FEED:END-->/, () => `<!--FEED:START--><div class="feed-bar"><a href="/feed/">Today's feed →</a><span>GitHub trending / Hugging Face models / linux.do picks, with editor notes</span></div><!--FEED:END-->`);
 h = h.replace(/<!--GUIDES:START-->[\s\S]*?<!--GUIDES:END-->/, () => `<!--GUIDES:START-->`);
@@ -221,7 +221,8 @@ const LINK_EN = {
   "Zen 官方文档":"Zen official docs", "七牛云控制台":"Qiniu console",
   "爱说核验页（12-18）":"AiShuo check (Dec 18)", "Qoder CN 官方文档":"Qoder CN official docs",
   "CodeRouter 官网":"CodeRouter official site", "面壁开放平台":"ModelBest open platform",
-  "LongCat 开放平台":"LongCat open platform", "ZCode 官方 X":"ZCode on X"
+  "LongCat 开放平台":"LongCat open platform", "ZCode 官方 X":"ZCode on X",
+  "详情":"Details"
 };
 h = h.split('const DEALS = [').join(
   'const TAG_EN = ' + JSON.stringify(TAG_EN) + ';\n' +

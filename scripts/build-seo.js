@@ -114,6 +114,18 @@ try {
   console.log("跳过详情页 sitemap：" + e.message);
 }
 
+// DEALS 逐条详情页（/deals/{id}/，由 build-deals.js 生成）自动进 sitemap
+let dealsUrls = "";
+for (const d of DEALS) {
+  dealsUrls += `  <url>
+    <loc>${ORIGIN}/deals/${d.id}/</loc>
+    <lastmod>${updated}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+`;
+}
+
 // sitemap 的 lastmod 跟随页面最后核实日期
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -130,12 +142,18 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>${ORIGIN}/deals/</loc>
+    <lastmod>${updated}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>${ORIGIN}/compute/</loc>
     <lastmod>${updated}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
-${detailUrls}
+${detailUrls}${dealsUrls}
   <url>
     <loc>${ORIGIN}/data/</loc>
     <lastmod>${updated}</lastmod>

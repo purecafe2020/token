@@ -21,6 +21,7 @@ for (const f of files) {
   const s = fs.readFileSync(f, "utf8");
   for (const m of s.matchAll(RE)) {
     const h = m[1];
+    if (h.includes("${")) continue; // JS 模板占位（如 /deals/${d.id}/），运行时才展开为真实页面
     if (SKIP.has(h)) continue;
     const rel = h.replace(/^\//, "").replace(/\/$/, "");
     if (/\.[a-z0-9]{2,5}$/i.test(rel)) {
