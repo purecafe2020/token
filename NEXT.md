@@ -8,7 +8,7 @@
    - 它只是**线索源**：每条都要回查官方页（docs / 定价页 / 活动页）才收录；找不到官方出处的，当线索留存、不入清单。
    - 沙箱访问不了 GitHub，用搜索抓页面；需要完整原文时，把详情页存到本地 `sources/` 再读。
 0b. **社媒渠道（2026-12-08 加入）**：X（福利榜 `xbangdan.com/intel/`、官方账号如 @AutoClawAIer）、抖音、小红书、微博——社媒内容**一律当线索**：帖子/视频里说的数字不作数，必须落到官方页面；「亲测白嫖 Google Pro」、公开共享账号、代充代领这类直接跳过（ToS 风险或诈骗）。
-   - 已纳入日常参考的聚合：AI Gazz、赛博鸡蛋（jidan.si）、火花工坊、AI 优惠雷达（aipromonow）、xbangdan 福利榜。
+   - 已纳入日常参考的聚合：AI Gazz、赛博鸡蛋（jidan.si）、火花工坊、AI 优惠雷达（aipromonow）、xbangdan 福利榜、AIHOT（aihot.news/free-tokens，每日更新、按官方价折算）。
 1. **AutoClaw 周福利**：查官方博客首页前三条（`autoclaw.zhipuai.cn/blog/news/`），看是否出 M11W5 / M12W1；顺带看小红书分享活动（1000 万 Token）是否仍在。
    - 计划任务每次发布也会跑 `scripts/check-autoclaw.ps1`，结果写入 `logs/autoclaw-check.log`；无外网时只记 FAIL，不影响发布。
 2. **灰区复核**：取 1~2 条「已失效」回查官方页，确认有没有被悄悄续期（七牛 11-28 就续到了 12-31）。
@@ -45,6 +45,13 @@
 - [x] SEO：指南 8 页加 Article JSON-LD（datePublished 按创建批次写死、dateModified 随构建日期）；en 页页脚「主站/English」改英文（build-en.js 替换对 +1，en 页真浏览器可见中文清零）
 - [ ] 线索留存（无官方出处，未入库）：Gitee AI 免费层（聚合说法矛盾：100 次/天 vs $5 一次性，官方页已改「企业级 Token 工厂」售卖、JS 墙）；智谱 BigModel 新人资源包（聚合数字矛盾 1000 万 vs 2000 万 Tokens，官方页 JS 墙拿不到）
 - [x] SEO 大件（2026-12-22 用户批准，当日完成）：79 条 DEALS 逐条详情页 `/deals/{id}/` + 汇总索引 `/deals/`（`scripts/build-deals.js` 新脚本，已注册进 publish.ps1 构建序列），sitemap 51 → 131；首页卡片加「详情」链（EN 词典补「详情」）、中/英导航加条目/Deals 入口；check-links.js 增加跳过 JS 模板占位 href（`/deals/${d.id}/`）；全站 132 页 0 失效内链。**注意：build-deals.js 从 index.html DEALS 实时生成，DEALS 变更后无需手动重跑（publish 序列已含）**
+
+## 2026-12-23 已完成
+
+- [x] 新增 meoo-daily-credits（阿里秒悟 Meoo：官方计费文档核实免费档每日登录送 500 积分、新人首月 5,000，10 个语言模型 + 图/视/音/乐生成；聚合站流传「每日 2000」是 Max 付费档，已弃用）
+- [x] 复核无变更：MOVA 昨日 15:00 上线后官方公告仍未公布限免细则（条目原样）；AutoClaw 12 月下旬仍无周福利帖；七牛官方新闻页反向确认条目全部数字（10-24~12-31、实名 1 亿/日、充 100 后 10 亿/日）
+- [ ] 线索留存（无官方核实，未入库）：移动云 MobileClaw（AIHOT 卡册见 100 万/1000 万 Token 券）；豆包电脑版签到（每日 200 额度周一翻倍，仅聚合源）
+- [x] AIHOT（aihot.news/free-tokens，每日更新的聚合清单）加入日常参考聚合
 
 ## 2026-11-23 剩余
 
