@@ -61,6 +61,8 @@ const P = [
    '<div style="margin-top:4px"><a href="/guides/" style="color:#2b6de5">Guides</a> · <a href="/en/about/" style="color:#2b6de5">About</a> · <a href="/en/privacy/" style="color:#2b6de5">Privacy</a> · <a href="/en/contact/" style="color:#2b6de5">Contact</a></div>'],
   ['<div>额度、价格与活动规则可能随时调整，领取前请以官方控制台为准</div>',
    '<div>Quotas, prices and rules change; always confirm in the provider console before claiming.</div>'],
+  ['<div style="margin-top:6px">主站：<a href="https://token.879879.xyz" target="_blank" rel="noopener" style="color:#2b6de5">token.879879.xyz</a> · <a href="/en/" style="color:#2b6de5">English</a></div>',
+   '<div style="margin-top:6px">Main site: <a href="https://token.879879.xyz" target="_blank" rel="noopener" style="color:#2b6de5">token.879879.xyz</a> · <a href="/" style="color:#2b6de5">中文</a></div>'],
 ];
 
 let miss = [];

@@ -38,6 +38,13 @@
 
 - [x] 08:1x 例行复核（手动触发）：SubQ Savant 官方延期至 12-20 23:59 PST（北京 12-21 15:59），其后 5 折 → 条目改写（verify→official）；TokenHub 补官方细则（每模型 100 万 Tokens / 1 年 / 本期活动截至 12-31，verify→official）；MOSS Live/VL 官方确认 12-21 15:00 截止、无延期，MOVA 规则仍未公布；OpenRouter 免费名单健在（top 16 全 $0）；AutoClaw 12 月无新周福利帖（周福利止于 11-29）；OpenCSG 注册送券仅聚合线索、官网无出处不入库；Groq/Cloudflare 昨日已核
 
+## 2026-12-22 已完成
+
+- [x] 例行复核：**零 DEALS 数据变更**（AutoClaw 博客 12 月无新周福利；MOSS 官方页为截止前快照——MOVA 12-22 15:00 上线、规则仍未公布，条目待明日复核上线后状态；七牛官方模型页确认活动至 12 月底，与条目一致；OpenRouter/Groq/Cloudflare 近两日已核）
+- [x] SEO：指南 8 页加 Article JSON-LD（datePublished 按创建批次写死、dateModified 随构建日期）；en 页页脚「主站/English」改英文（build-en.js 替换对 +1，en 页真浏览器可见中文清零）
+- [ ] 线索留存（无官方出处，未入库）：Gitee AI 免费层（聚合说法矛盾：100 次/天 vs $5 一次性，官方页已改「企业级 Token 工厂」售卖、JS 墙）；智谱 BigModel 新人资源包（聚合数字矛盾 1000 万 vs 2000 万 Tokens，官方页 JS 墙拿不到）
+- [ ] SEO 大件待用户点头：79 条 DEALS 逐条详情页 /deals/{id}/（sitemap 51 → ~130）
+
 ## 2026-11-23 剩余
 
 - [x] 数据 / 场景两个栏目各拆 10 个详情页（需补 `detail` 文案）——2026-12-20 完成
@@ -67,3 +74,4 @@
 - **栏目详情页数据结构**：`data/sections.json` 条目字段 = title/value/note（栏目页显示）+ slug/detail/body（详情页：一句话判断 + 长正文）。新增栏目条目时三个都要给，否则不生成详情页。
 - 检索受第三方搜索额度限制时，宁可不更新也不编造条目；`UPDATED` 只在真正核对过之后才改。
 - 触发方式：会话里说「更新今日看板」。
+- **无 ICP 备案（2026-12-22 用户拍板）**：百度站长平台等需要备案/国内主体资质的渠道永久跳过，勿再建议；Google/Bing 侧 SEO 正常推进。

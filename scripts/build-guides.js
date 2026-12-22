@@ -32,7 +32,31 @@ const css = `
   footer a{color:#8a8f99;margin:0 6px}
 `;
 
+const PUBLISHED = {
+  "qiniu-conatus-free-tokens": "2026-11-23",
+  "aliyun-bailian-free-tokens": "2026-11-23",
+  "openrouter-free-models": "2026-11-23",
+  "black-friday-ai-credits-calendar": "2026-11-23",
+  "free-gpu-quota-comparison": "2026-11-23",
+  "china-direct-free-llm-apis": "2026-12-20",
+  "rate-limit-terms-rpm-rpd-tpm": "2026-12-20",
+  "free-tier-vs-paid-when-to-upgrade": "2026-12-20",
+};
+
 function shell(title, desc, body, slug) {
+  const ld = slug ? {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description: desc,
+    url: `${ORIGIN}/guides/${slug}/`,
+    mainEntityOfPage: `${ORIGIN}/guides/${slug}/`,
+    datePublished: PUBLISHED[slug] || UPDATED,
+    dateModified: new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10),
+    inLanguage: "zh-CN",
+    author: { "@type": "Organization", name: "Token 日报" },
+    publisher: { "@type": "Organization", name: "Token 日报" }
+  } : null;
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -41,6 +65,7 @@ function shell(title, desc, body, slug) {
 <title>${title} - Token 日报</title>
 <meta name="description" content="${desc}">
 <link rel="canonical" href="${ORIGIN}/guides/${slug ? slug + "/" : ""}">
+${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ""}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>${css}</style>
 </head>
