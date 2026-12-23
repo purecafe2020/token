@@ -2257,31 +2257,31 @@
     "id": "moss-mova-free",
     "en": {
       "p": "MOSS (Fudan)",
-      "t": "MOSS-MOVA-1.1 audio-video generation launches <span class='hl'>Dec 22 15:00, free at launch</span>",
-      "d": "Official homepage announcement (fetched Dec 20): MOSS-MOVA-1.1 goes live on Dec 22, 2026 at 15:00 with text-to audio-video generation including first/last-frame conditioning, limited-time free at launch; the free-period end date and post-promo pricing are not yet published.",
-      "v": "Free during promo",
-      "n": "End date not announced"
+      "t": "MOSS-MOVA-1.1 audio-video generation: <span class='hl'>0 credits while the promo lasts</span>",
+      "d": "Official model docs (checked Dec 24): MOVA-1.1 generates MP4 video with synchronized dialogue, SFX and BGM from text plus optional first/last-frame images — 4-15 seconds (default 12), 480p/768p, five aspect ratios. During the promotion every call costs 0 credits and nothing is frozen; end date and post-promo pricing are to be announced. Limits: 1 running task per user, up to 3 in-flight including queue (429 beyond).",
+      "v": "0 credits during promo",
+      "n": "1 running / 3 in-flight tasks"
     },
     "use": "multimodal",
     "type": "limit",
     "region": "cn",
     "hot": 3,
     "platform": "模思 MOSS",
-    "title": "MOSS-MOVA-1.1 音视频同步生成 <span class='hl'>12-22 15:00 上线即限免</span>",
-    "desc": "官方平台首页公告（12-20 抓取）：MOSS-MOVA-1.1 将于 2026-12-22 15:00 上线，支持文生与首尾帧音视频同步生成，上线即限时免费；限免截止时间与免费期后的价格官方均未公布，规则以上线后官方页为准。",
-    "value": "上线即限免",
-    "valueNote": "截止与规则未公布",
+    "title": "MOSS-MOVA-1.1 音视频同步生成 <span class='hl'>限免 0 积分</span>（截止未公布）",
+    "desc": "官方模型文档（12-24 核实）：文生视频 T2AV 与首帧/尾帧/首尾帧三种图生模式，单次输出带对白、音效与背景音乐的 MP4（24fps H.264 + AAC），时长 4–15 秒（默认 12 秒），480p/768p，五种画幅；限免期每次调用扣 0 积分、不冻结额度，「收费安排另行公告」，截止时间未公布。限流：每用户同时处理 1 个任务、含排队最多 3 个在途，超出返回 429；任务与视频保留 90 天，下载链接 24 小时有效。",
+    "value": "限免 0 积分",
+    "valueNote": "并发 1，含排队 3 个",
     "deadline": null,
-    "deadlineNote": "限免截止未公布（12-22 15:00 上线）",
-    "link": "https://platform.moss.cn/",
-    "linkText": "官方平台首页公告",
+    "deadlineNote": "限免截止未公布（官方称收费安排另行公告）",
+    "link": "https://platform.moss.cn/docs/models/moss-mova-1.1",
+    "linkText": "官方模型文档",
     "verify": "official",
     "tags": [
       "需注册",
       "多模态",
       "限免"
     ],
-    "tip": "公告只有一句话，免费期是否扣积分、限速多少均未知；此前 MOSS-Live/VL 限免为 0 积分、12-21 15:00 截止，MOVA 规则以官方后续说明为准。",
+    "tip": "输出默认带「AI生成」水印（watermark: false 可关）；仅视频生成两个接口支持，Chat/图像/语音接口不适用；限免随时可能结束，收费方案官方尚未公布。",
     "expired": false
   },
   {
@@ -2499,6 +2499,38 @@
       "多平台"
     ],
     "tip": "积分<b>限 Meoo 平台内使用</b>（网页/PPT 生成与模型调用），不是 API Token；聚合站流传的「每日 2000 积分」是 Max 付费档数字，免费档是 500；登录积分的有效期官方页未写，领了尽快用。",
+    "expired": false
+  },
+  {
+    "id": "xingchen-aistore-freepool",
+    "en": {
+      "p": "Telecom AI STORE",
+      "t": "Xingchen experience month: <span class='hl'>1T+ token shared pool</span>, first come first served",
+      "d": "Official AI STORE page: three -Free models (Xing4.0-29B-A4B-Free 100B, TeleChat3-438B-A24B-Free 100B, Xing4.1-Preview-Free 1T tokens) share independent pools totalling over 1 trillion tokens until Dec 31, 2026 24:00 — open to all AI STORE registered users holding a valid inference Key (trial or commercial), no new-user restriction and no per-user quota; pure shared pool with no throughput or SLA guarantee. No valid Key? Buy a ¥1 commercial pack.",
+      "v": "Shared 1T+ tokens",
+      "n": "Ends Dec 31 or when drained"
+    },
+    "use": "general",
+    "type": "limit",
+    "region": "cn",
+    "hot": 3,
+    "platform": "电信星辰 AI STORE",
+    "title": "星辰体验月：<span class='hl'>超 1 万亿 Token 共享池</span>，先到先得（至 12-31）",
+    "desc": "官方活动页：Xing4.0-29B-A4B-Free（1000 亿）、TeleChat3-438B-A24B-Free（1000 亿）、Xing4.1-Preview-Free（1 万亿）三款模型各设独立共享池，总额超 1 万亿 Token，活动至 2026-12-31 24:00（共享池提前耗尽即终止）。AI STORE 注册用户持有效推理 Key（体验 Key 或商用 Key）即可调用，不限新用户、不限单用户调用量；无 Key 可花 1 元购商用额度包。纯共享池模式，不承诺 TPM 吞吐与可用性 SLA，调用即视为参与。",
+    "value": "共享池 1 万亿+",
+    "valueNote": "先到先得，无个人固定额度",
+    "deadline": "2026-12-31",
+    "expiresAt": "2026-12-31T23:59:59+08:00",
+    "deadlineNote": "活动至 12-31 24:00，或共享池提前耗尽",
+    "link": "https://aistore.sh.189.cn/doc/guide/model-service/%E6%98%9F%E8%BE%B0%E5%A4%A7%E6%A8%A1%E5%9E%8B%E4%BD%93%E9%AA%8C%E6%B4%BB%E5%8A%A8.html",
+    "linkText": "官方活动页",
+    "verify": "official",
+    "tags": [
+      "需注册",
+      "含 MaaS 模型",
+      "限期活动"
+    ],
+    "tip": "<b>共享池没有个人额度</b>：先到先得、用完即止，高峰期吞吐无保障，别押生产；与已结束的星辰 MaaS 领券活动是两个活动。上海电信用户另有美好家领 3 亿 Token 通道。",
     "expired": false
   }
 ]
