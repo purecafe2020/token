@@ -2446,29 +2446,30 @@
     "region": "cn",
     "hot": 4,
     "platform": "智谱 ZCode",
-    "title": "ZCode 周末两批再送 <span class='hl'>1 亿 GLM-5.4 Token</span>，周一 09:00 清零",
-    "desc": "赛博鸡蛋 12-18 转官方公告（X 原帖未直读）：周末两批应用内弹窗领取（12-19 晚与 12-20 零点前后各一批，具体以应用内为准），每账号每设备每批限一次，领取后切 Start Plan 供应商使用；额度 12-21（周一）09:00 清零，过期作废。",
+    "title": "ZCode 圣诞礼包 <span class='hl'>1 亿 GLM-5.4 Token</span>，12-28 周一 09:00 失效",
+    "desc": "官方 12-25 宣布圣诞 Token 礼包（IT之家/凤凰科技/搜狐科技多源一致，X 原帖未直读）：每账号 1 亿 GLM-5.4 Token，分两轮在最新版官方应用内通过自动弹窗领取——首轮 12-25 21:00 起、次轮 12-27 00:00 起，每批限量先到先得；每账号每设备各限一次。Token 仅限 12-25 23:00 至 12-28（周一）09:00 在 Start Plan（免费体验套餐）中使用，逾期失效。",
     "value": "1 亿 Token",
-    "valueNote": "限一次，窗口短",
-    "deadline": "2026-12-21",
-    "deadlineNote": "周一 09:00 清零（社区多源一致），以应用内为准",
-    "link": "https://x.com/zcode_ai",
-    "linkText": "ZCode 官方 X",
+    "valueNote": "两轮弹窗，限一次",
+    "deadline": "2026-12-28",
+    "expiresAt": "2026-12-28T09:00:00+08:00",
+    "deadlineNote": "额度 12-28 周一 09:00 失效；次轮 12-27 00:00 开抢",
+    "link": "https://www.ithome.com/1/047/736.htm",
+    "linkText": "IT之家报道",
     "verify": "partial",
     "tags": [
       "窗口短",
       "限一次",
       "仅客户端"
     ],
-    "tip": "<b>周一 09:00 全部清零</b>，别囤；领完记得把供应商切到 Start Plan 才生效；每账号每设备各限一次。",
+    "tip": "<b>12-28 周一 09:00 全部失效</b>，别囤；弹窗没出现就升级最新版并重启客户端；领取后须在模型设置里把供应商切到 Start Plan 才生效；每批限量先到先得，次轮 12-27 零点开抢。",
     "en": {
       "p": "Zhipu ZCode",
-      "t": "ZCode weekend: <span class='hl'>100M GLM-5.4 tokens</span> per batch, wiped Monday 09:00",
-      "d": "Per Cyber Egg relaying the official notice (X post not read directly): two weekend drops via the in-app popup (one around Dec 19 night, one around Dec 20 midnight; follow the in-app schedule), one claim per account per device per batch, use via the Start Plan provider; tokens are wiped at 09:00 Monday, Dec 21.",
+      "t": "ZCode Christmas pack: <span class='hl'>100M GLM-5.4 tokens</span>, expire Mon Dec 28 09:00",
+      "d": "Announced Dec 25 (consistent across IT Home/Phoenix/Sohu; X post not read directly): 100M GLM-5.4 tokens per account, claimed in two rounds via the in-app popup in the latest official client — round 1 from Dec 25 21:00, round 2 from Dec 27 00:00 Beijing time, each batch first come first served, one claim per account per device. Tokens work only in the Start Plan from Dec 25 23:00 until Mon Dec 28 09:00, then expire.",
       "v": "100M tokens",
-      "n": "Wiped Monday 09:00"
+      "n": "Expires Mon Dec 28 09:00"
     },
-    "expired": true
+    "expired": false
   },
   {
     "id": "meoo-daily-credits",

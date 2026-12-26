@@ -221,7 +221,7 @@ const LINK_EN = {
   "Zen 官方文档":"Zen official docs", "七牛云控制台":"Qiniu console",
   "爱说核验页（12-18）":"AiShuo check (Dec 18)", "Qoder CN 官方文档":"Qoder CN official docs",
   "CodeRouter 官网":"CodeRouter official site", "面壁开放平台":"ModelBest open platform",
-  "LongCat 开放平台":"LongCat open platform", "ZCode 官方 X":"ZCode on X",
+  "LongCat 开放平台":"LongCat open platform", "ZCode 官方 X":"ZCode on X", "IT之家报道":"IT Home report",
   "详情":"Details"
 };
 h = h.split('const DEALS = [').join(
