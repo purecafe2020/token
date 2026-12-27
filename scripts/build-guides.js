@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ORIGIN = "https://token.879879.xyz";
-const UPDATED = "2026-12-20";
+const UPDATED = "2026-12-27";
 
 const css = `
   *{box-sizing:border-box;margin:0;padding:0}
@@ -41,6 +41,7 @@ const PUBLISHED = {
   "china-direct-free-llm-apis": "2026-12-20",
   "rate-limit-terms-rpm-rpd-tpm": "2026-12-20",
   "free-tier-vs-paid-when-to-upgrade": "2026-12-20",
+  "daily-reset-free-tiers": "2026-12-27",
 };
 
 function shell(title, desc, body, slug) {
@@ -431,7 +432,7 @@ const rateLimits = shell(
   "免费额度限速名词科普：RPM、RPD、TPM、TPD 是什么意思",
   "看懂免费层的 RPM/RPD/TPM 限速参数：定义、真实平台的例子、如何估算自己的任务会不会顶到限制，以及 429 报错的应对。",
   `<h1>免费额度限速名词科普：RPM、RPD、TPM、TPD</h1>
-<div class="meta">2026-12-20 · 每周更新</div>
+<div class="meta">2026-12-27 · 每周更新</div>
 <div class="lead">结论先说：免费层的「免费」几乎都配着三道闸——<strong>每分钟请求数（RPM）、每天请求数（RPD）、每分钟 Token 数（TPM）</strong>。日额度大不等于能快速跑完，限速才是决定批量任务耗时的那道墙。</div>
 
 <h2>四个缩写一张表</h2>
@@ -487,7 +488,7 @@ const tierChoice = shell(
   "免费层 vs 付费层：什么时候值得升级",
   "四个问题判断该不该从免费层切到付费层：量、稳、私、合规。附省钱中间态：低谷价、批量接口、小模型路由。",
   `<h1>免费层 vs 付费层：什么时候值得升级</h1>
-<div class="meta">2026-12-20 · 每周更新</div>
+<div class="meta">2026-12-27 · 每周更新</div>
 <div class="lead">结论先说：免费层适合<strong>验证、学习、个人低频使用</strong>；只要触发「频繁 429、数据敏感、对外服务、要发票」中的任何一条，就该切付费层——多数平台的付费起步价，低于你折腾免费额度的隐性时间成本。</div>
 
 <h2>先想清楚免费层的真实成本</h2>
@@ -538,12 +539,22 @@ const tierChoice = shell(
 );
 write("free-tier-vs-paid-when-to-upgrade", tierChoice);
 
+// ---------- 9. 每日重置免费额度 ----------
+const guideBody0 = "<h1>每日重置的免费大模型额度：每天都能「续杯」的 API 盘点</h1>\n<div class=\"meta\">2026-12-27 · 每周更新</div>\n<p>限时活动的额度是一次性的：领完、用完、过期，三件事里总会发生一件。真正适合长期挂在工具里跑的，是<strong>每天自动重置</strong>的免费额度——今天用完，明天零点又满上。这篇把看板里的「每日续杯」条目按结构拆开：哪几家是真 API 每天给 Token，哪几家是签到领积分，哪几家没有额度池、靠限速兜底，以及各自的坑。</p>\n\n<h2>三种「每天都能用」的结构</h2>\n<ol>\n<li><b>每日额度型</b>：平台每天给你一笔固定 Token，直接调 API，零点重置、不结转。真金白银的推理额度，适合接进自己的脚本和工具链；</li>\n<li><b>每日积分型</b>：签到或登录送平台积分，只能在平台产品内消费（网页对话、客户端编程、图像视频生成），多数<strong>不能换算成 API Token</strong>。适合「用它家产品」而不是「调它家 API」；</li>\n<li><b>限速型长期免费层</b>：没有总量池，模型标 0 元，靠 RPM/RPD 限速控制成本。只要不超速，理论上天天都能调，是三种里最稳的。</li>\n</ol>\n\n<h2>每日额度型对照表（可直连 API）</h2>\n<table>\n<tr><th>平台</th><th>每日量</th><th>门槛</th><th>限速/注意</th></tr>\n<tr><td><a href=\"/deals/qiniu-conatus/\">七牛云 Conatus</a></td><td>1 亿 Token，充值 100 元后 10 亿</td><td>实名；限期活动</td><td>每日 0 点重置、不结转；活动有截止日，动手前看条目页确认</td></tr>\n<tr><td><a href=\"/deals/fortytwo-deepseek/\">Fortytwo</a></td><td>300 万输入 + 100 万输出</td><td>邮箱注册，零余额可用</td><td>10 RPM / 250 RPH；<b>输入输出用于改进服务</b>，机密别发</td></tr>\n<tr><td><a href=\"/deals/vikasit-daily/\">Vikasit</a></td><td>200 万 Token</td><td>登录即得，免绑卡</td><td>仅 Nova 推理 API；官方注明免费日额度可能调整</td></tr>\n<tr><td><a href=\"/deals/experiential-daily/\">Experiential Labs</a></td><td>100 万 Token</td><td>绑 $1 可退验卡</td><td>UTC 0 点重置；10 RPM 或 25 万 Token/分钟；可选 GPT-6 Luna、DeepSeek V4.1 Flash 等</td></tr>\n<tr><td><a href=\"/deals/amd-token-factory/\">AMD Token Factory</a></td><td>约 $10 额度（第三方实测口径）</td><td>登录开发者站，免绑卡</td><td>国内可直连；官方未标数值，以实际账户为准</td></tr>\n<tr><td><a href=\"/deals/meituan-longcat/\">美团 LongCat</a></td><td>实名送 1000 万资源包 + 新模型每日 500 万</td><td>实名</td><td>资源包 30 天有效；OpenAI 兼容</td></tr>\n</table>\n<p>量级差得很大：七牛是「1 亿/天」量级，够小团队跑批；Fortytwo/Vikasit/Experiential 是「百万级/天」，个人自动化脚本绰绰有余。<a href=\"/guides/rate-limit-terms-rpm-rpd-tpm/\">限速数字</a>往往比总量更早卡住你——写循环前先算 RPM。</p>\n\n<h2>每日积分型对照表（平台内消费）</h2>\n<table>\n<tr><th>平台</th><th>每日积分</th><th>能花在哪</th></tr>\n<tr><td><a href=\"/deals/meoo-daily-credits/\">阿里 Meoo 秒悟</a></td><td>登录送 500（免费档），新人首月加 5000</td><td>平台内 10 个语言模型 + 图/视频/语音/音乐生成</td></tr>\n<tr><td><a href=\"/deals/monkeycode-free/\">长亭 MonkeyCode</a></td><td>签到 100 + 新户 5000</td><td>客户端编程；每天 10 点另有 500 亿 Token 共享免费池（选带「免费」标的模型）</td></tr>\n<tr><td><a href=\"/deals/huawei-codearts/\">华为云码道</a></td><td>签到 50 + 新户 300</td><td>客户端内调 Kimi-K3.1-Pro、GLM-5.3-Flash 等；积分当日有效</td></tr>\n<tr><td><a href=\"/deals/qoder-cn-free/\">Qoder CN</a></td><td>每天主动领 100 Credits</td><td>IDE 内；Qwen3.8-Flash 本身 0.0× 系数，不扣 Credits</td></tr>\n</table>\n<p>积分型最大的误会：以为「积分」等于「Token」。多数平台积分与 Token 是两套账，充值价格、兑换口径、有效期都不同，而且<strong>几乎都不能导出成 API Key</strong>。要 API 就看上一张表。</p>\n\n<h2>限速型长期免费层：没有池子，天天可调</h2>\n<ul>\n<li><a href=\"/deals/openrouter-free/\">OpenRouter :free 模型</a>：20 RPM / 50 RPD，累计充值 $10 后升到 1000 RPD——一次性充 $10 买断高日频，是免费层里性价比最高的固定投资；</li>\n<li><a href=\"/deals/zhipu-glm47-flash/\">智谱 GLM-4.7-Flash</a>：官方长期免费的轻量模型，适合做分类、抽取、格式转换这类高频轻任务；</li>\n<li><a href=\"/deals/coderouter-tokenwatt/\">CodeRouter TokenWatt</a>：Qwen 编程模型每天 100 次，262K 上下文，官方已多次延长（当前至 2027-01-05）。</li>\n</ul>\n<p>限速型的账务逻辑和额度型不同：你不会「用完」，只会「被 429」。所以适合常驻在工具链里当默认模型，把高峰流量分流到别的免费层。</p>\n\n<h2>重置时点：错过一小时就是少一天</h2>\n<p>三种时点常见混搭：多数国内平台按<strong>北京时间 0 点</strong>重置；Experiential Labs 按 <strong>UTC 0 点</strong>（北京早上 8 点）；签到类则按「你当天有没有手动点」。两类坑：</p>\n<ul>\n<li><b>自动重置型</b>不用领，零点后直接调——但当天不用就是浪费，没有结转；</li>\n<li><b>手动签到型</b>必须每天点一次，断签没有补救；积分「当日有效」的（如华为码道）连签到当天的没用完都作废。</li>\n</ul>\n\n<h2>组合思路：按用途分桶</h2>\n<ol>\n<li><b>重活桶</b>：批量跑文档、压测、大规模抽取——给每天 1 亿量级的七牛（限期活动，注意截止）；</li>\n<li><b>常驻桶</b>：个人自动化脚本、翻译摘要——Fortytwo 300 万或 Vikasit 200 万足够，全免绑卡；</li>\n<li><b>编程桶</b>：MonkeyCode 共享池 + Qoder 的 0.0× Flash + CodeRouter 每天 100 次，按场景切；</li>\n<li><b>兜底桶</b>：GLM-4.7-Flash 与 OpenRouter free 这类限速型，永远在线，前面的桶全干涸时接住流量。</li>\n</ol>\n<p>四个桶各配一个 Key，写在同一个路由配置里，故障时切换——比把宝押在任何一个限时活动上稳得多。</p>\n\n<h2>三个避坑点</h2>\n<ol>\n<li><b>当日有效不结转</b>是每日型的默认条款——额度是「流量」不是「库存」，别囤，按天规划；</li>\n<li><b>积分 ≠ Token</b>，且积分型普遍限定产品内消费；对外的 API 调用要看清能不能拿到独立 Key；</li>\n<li><b>数据条款</b>：每日额度便宜是有原因的——Fortytwo 明写输入输出用于改进服务；免费层几乎都保留「调整或下架」的权利，重要工作流永远留一条付费或备用通道。</li>\n</ol>\n\n<h2>FAQ</h2>\n<h3>每日额度能攒到周末一起用吗？</h3>\n<p>不能。所有每日重置条目都是零点清零、不结转，攒额度只有「充值提高上限」一种方式（如七牛充 100 元把 1 亿提到 10 亿）。</p>\n<h3>哪家每日额度最大？</h3>\n<p>公开可查的是七牛 Conatus：实名 1 亿/天、充值后 10 亿/天。但它属于限期活动；长期最稳的是限速型免费层——不承诺总量，也从不「用完」。</p>\n<h3>免费日额度会突然取消吗？</h3>\n<p>会，而且不需要提前多久通知——MonkeyCode 就取消过基础用户每日 Token 赠送（改为积分签到）。看板的条目页会跟踪这类变化，动手前扫一眼状态。</p>\n<h3>怎么第一时间知道新的每日额度？</h3>\n<p>盯<a href=\"/\">看板首页</a>的每日更新区即可，每日重置条目都带「每日重置」标签，点<a href=\"/credits/\">额度栏目</a>可按标签筛。</p>\n\n<div class=\"related\">相关：<a href=\"/guides/china-direct-free-llm-apis/\">国内可直连免费 API 汇总</a> · <a href=\"/guides/rate-limit-terms-rpm-rpd-tpm/\">限速名词科普</a> · <a href=\"/guides/free-tier-vs-paid-when-to-upgrade/\">免费层 vs 付费层</a> · <a href=\"/credits/\">额度栏目</a></div>";
+const dailyReset = shell(
+  "每日重置的免费大模型额度：每天都能「续杯」的 API 盘点",
+  "盘点每天自动重置的免费大模型 API 额度：每日 Token 续杯、签到积分、限速型长期免费层三类结构的差异、重置时点与避坑清单。",
+  guideBody0,
+  "daily-reset-free-tiers"
+);
+write("daily-reset-free-tiers", dailyReset);
+
 // ---------- 指南索引 ----------
 const index = shell(
   "免费 AI 额度指南",
   "免费大模型 API 额度的领取步骤、限速规则与避坑指南。",
 `<h1>免费 AI 额度指南</h1>
-<div class="meta">2026-12-20 · 每周更新</div>
+<div class="meta">2026-12-27 · 每周更新</div>
 <p>这里是把清单里的条目拆开写清楚的深度指南：怎么领、额度怎么算、哪些地方会踩坑。</p>
 <ul>
 <li><a href="/guides/free-gpu-quota-comparison/">免费 GPU 额度怎么选：Colab、Kaggle、AI Studio 对比（2026）</a></li>
@@ -554,6 +565,7 @@ const index = shell(
 <li><a href="/guides/china-direct-free-llm-apis/">国内可直连的免费大模型 API 汇总（2026-12）</a></li>
 <li><a href="/guides/rate-limit-terms-rpm-rpd-tpm/">免费额度限速名词科普：RPM、RPD、TPM 是什么意思</a></li>
 <li><a href="/guides/free-tier-vs-paid-when-to-upgrade/">免费层 vs 付费层：什么时候值得升级</a></li>
+<li><a href="/guides/daily-reset-free-tiers/">每日重置的免费额度盘点：每天都能「续杯」的 API</a></li>
 </ul>
 <p>更多指南每周补充。遇到活动失效或额度变化，欢迎通过 <a href="/contact/">联系页</a> 告诉我们。</p>`,
   ""

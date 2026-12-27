@@ -53,6 +53,12 @@
 - [ ] 线索留存（无官方核实，未入库）：移动云 MobileClaw（AIHOT 卡册见 100 万/1000 万 Token 券）；豆包电脑版签到（每日 200 额度周一翻倍，仅聚合源）
 - [x] AIHOT（aihot.news/free-tokens，每日更新的聚合清单）加入日常参考聚合
 
+## 2026-12-27 已完成
+
+- [x] 指南第 9 篇上线：/guides/daily-reset-free-tiers/《每日重置的免费大模型额度盘点》——三类结构（每日额度型/每日积分型/限速型长期免费层）对照表 + 重置时点 + 分桶组合思路，数据全部引自看板已核实条目并链对应详情页；build-guides.js 改动=PUBLISHED map+UPDATED 常量+正文注入+索引列表+索引 meta（meta 行是 3 处共用文案，已全刷 12-27），build-seo.js sitemap 加 1 条，135 页 0 失效
+- [x] 复核零变更：ZCode 次轮口径与条目一致（每账号每设备共限一次，未领的 12-27 零点后可领，额度明 09:00 失效）；MOSS-MOVA 仍 0 积分无截止；AIHOT 无 12 月新卡
+- [ ] 线索未入库：ModelScope 帖子称 Fortytwo 免费档「标注到 2027-01-31」，爱说/OpenRouter 页均无此标注、属孤证——fortytwo-deepseek 条目保持「下架时间未公布」，1 月中旬再核
+
 ## 2026-12-26 已完成
 
 - [x] zcode-weekend 改写为圣诞礼包批次（12-25 官宣：每账号 1 亿 GLM-5.4，两轮弹窗 12-25 21:00 / 12-27 00:00，每账号每设备一次，额度 12-25 23:00～12-28 09:00 仅限 Start Plan、逾期失效；IT之家/凤凰/搜狐多源一致，verify 保持 partial；链接换 IT之家并补 LINK_EN「IT之家报道」对）

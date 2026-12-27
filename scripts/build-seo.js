@@ -227,6 +227,12 @@ ${detailUrls}${dealsUrls}
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>${ORIGIN}/guides/daily-reset-free-tiers/</loc>
+    <lastmod>${updated}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>${ORIGIN}/about/</loc>
     <lastmod>${updated}</lastmod>
     <changefreq>monthly</changefreq>
