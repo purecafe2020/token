@@ -53,6 +53,13 @@
 - [ ] 线索留存（无官方核实，未入库）：移动云 MobileClaw（AIHOT 卡册见 100 万/1000 万 Token 券）；豆包电脑版签到（每日 200 额度周一翻倍，仅聚合源）
 - [x] AIHOT（aihot.news/free-tokens，每日更新的聚合清单）加入日常参考聚合
 
+## 2026-12-28 已完成
+
+- [x] 新增 iflytek-free-models（讯飞星火官方 SparkAPI 列表直读：Spark-X2.6-4B 标「限时免费」、X2.5-1.7B 标「免费」，均 1M 上下文；16K 档是「限时免费精调」=精调免费；列表页无截止/限速细则，tip 已提示先进详情页确认，verify=official）
+- [x] 双截止日处理：inception-mercury（12-28 08:00）与 zcode-weekend（圣诞额度 12-28 09:00）无延期消息，按 UI 逻辑自动转「已结束」区，无需手动搬
+- [x] 复核无变更：MOSS-MOVA 仍 0 积分无截止；AutoClaw 无新文（最新仍 12-09）；AIHOT 无 12 月新卡
+- [ ] 新聚合源留档观察：modelwool.com（ModelWool，AI 免费额度动态站，已收录 ZCode 圣诞礼包等，质量待后续抽查后再决定是否加入 NEXT.md 0b 例行清单）
+
 ## 2026-12-27 已完成
 
 - [x] 指南第 9 篇上线：/guides/daily-reset-free-tiers/《每日重置的免费大模型额度盘点》——三类结构（每日额度型/每日积分型/限速型长期免费层）对照表 + 重置时点 + 分桶组合思路，数据全部引自看板已核实条目并链对应详情页；build-guides.js 改动=PUBLISHED map+UPDATED 常量+正文注入+索引列表+索引 meta（meta 行是 3 处共用文案，已全刷 12-27），build-seo.js sitemap 加 1 条，135 页 0 失效

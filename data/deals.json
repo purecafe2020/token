@@ -2533,5 +2533,36 @@
     ],
     "tip": "<b>共享池没有个人额度</b>：先到先得、用完即止，高峰期吞吐无保障，别押生产；与已结束的星辰 MaaS 领券活动是两个活动。上海电信用户另有美好家领 3 亿 Token 通道。",
     "expired": false
+  },
+  {
+    "id": "iflytek-free-models",
+    "en": {
+      "p": "iFlytek Spark",
+      "t": "Spark small models free: <span class='hl'>X2.6-4B limited-time free</span>, X2.5-1.7B free (1M context)",
+      "d": "Official SparkAPI model list (fetched Dec 28): Spark-X2.6-4B (1M context) is marked limited-time free, Spark-X2.5-1.7B (1M context) is marked free; their 16K rows carry a free-fine-tuning badge instead. The list page gives no free-period end date or rate limits; the flagship Spark-X2.6 is 30% off (0.9 yuan in / 3.6 yuan out per million).",
+      "v": "Free small models",
+      "n": "End date not announced"
+    },
+    "use": "general",
+    "type": "free",
+    "region": "cn",
+    "hot": 2,
+    "platform": "讯飞星火",
+    "title": "星火小模型免费用：<span class='hl'>X2.6-4B 限时免费</span>、X2.5-1.7B 免费（1M 上下文）",
+    "desc": "官方 SparkAPI 模型列表（12-28 抓取）：Spark-X2.6-4B（1M 上下文）标「限时免费」，Spark-X2.5-1.7B（1M 上下文）标「免费」；两款的 16K 档另标「限时免费精调」（指精调免费）。列表页未给出限免截止与限速细则；同页 Spark-X2.6 主档限时 6 折（输入 0.9 元 / 输出 3.6 元每百万）。",
+    "value": "0 元调用小模型",
+    "valueNote": "截止与限速未公布",
+    "deadline": null,
+    "deadlineNote": "官方标「限时免费」，截止未公布",
+    "link": "https://xinghuo.xfyun.cn/sparkapi",
+    "linkText": "星火 SparkAPI 官网",
+    "verify": "official",
+    "tags": [
+      "需注册",
+      "限免",
+      "1M 上下文"
+    ],
+    "tip": "官方列表只给角标没给细则——「限时免费」是否等于推理 0 元、限速多少，动手先进模型详情页确认；16K 档的「限时免费精调」指的是精调不要钱，别和推理免费混为一谈。",
+    "expired": false
   }
 ]
