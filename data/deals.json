@@ -1909,7 +1909,7 @@
       "v": "100M tokens",
       "n": "API closes Dec 28"
     },
-    "expired": false
+    "expired": true
   },
   {
     "id": "cerebras-inkling",
