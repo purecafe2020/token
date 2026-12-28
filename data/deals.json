@@ -2469,7 +2469,7 @@
       "v": "100M tokens",
       "n": "Expires Mon Dec 28 09:00"
     },
-    "expired": false
+    "expired": true
   },
   {
     "id": "meoo-daily-credits",
