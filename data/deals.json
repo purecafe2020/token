@@ -2564,5 +2564,36 @@
     ],
     "tip": "官方列表只给角标没给细则——「限时免费」是否等于推理 0 元、限速多少，动手先进模型详情页确认；16K 档的「限时免费精调」指的是精调不要钱，别和推理免费混为一谈。",
     "expired": false
+  },
+  {
+    "id": "tencent-workbuddy",
+    "en": {
+      "p": "Tencent WorkBuddy",
+      "t": "Hunyuan <span class='hl'>Hy4.1 flash free</span> in WorkBuddy until Jan 31 2027, plus monthly credits",
+      "d": "Announced on Tencent WorkBuddy's official channel (IT Home report): the new Hunyuan Hy4.1 flash model ships first in WorkBuddy (CN/INTL clients) with free usage until Jan 31, 2027. The free tier also includes 500 credits per month plus 100 daily check-in credits. Understanding tasks ride the free period, while image/video generation switches to other multimodal models billed normally; API pay-as-you-go and client credits are two separate systems.",
+      "v": "Free Hy4.1 flash till Jan 31",
+      "n": "Client credits, not API tokens"
+    },
+    "use": "general",
+    "type": "free",
+    "region": "cn",
+    "hot": 3,
+    "platform": "腾讯 WorkBuddy",
+    "title": "腾讯 WorkBuddy 首发混元 <span class='hl'>Hy4.1 flash</span>：限免至 2027-01-31，另有月度积分",
+    "desc": "官方公众号宣布（IT之家报道）：腾讯混元新一代 flash 模型 Hy4.1 flash 在 WorkBuddy（国内版/国际版客户端）首发接入并限时免费至 2027-01-31；免费档另有每月 500 积分 + 每日签到 100 积分（第三方日报 12-22 官网复核口径）。理解类任务走限免，生成图片/视频会切到其他多模态模型按正常规则计费；接口按量费用与客户端积分是两套体系，不可互折。",
+    "value": "限免 0 积分（至 1-31）",
+    "valueNote": "另有每月 500 + 签到 100 积分",
+    "deadline": "2027-01-31",
+    "deadlineNote": "Hy4.1 flash 限免截止；积分月包不受此限",
+    "link": "https://www.ithome.com/1/046/823.htm",
+    "linkText": "IT之家报道",
+    "verify": "partial",
+    "tags": [
+      "需注册",
+      "限免",
+      "积分非Token"
+    ],
+    "tip": "<b>限免 ≠ 全免</b>：Hy4.1 flash 的理解类任务 0 积分，但出图/出视频会切到计费的多模态模型；客户端积分与 API 按量费用互不折算，别拿积分单价推算 API 成本。",
+    "expired": false
   }
 ]
