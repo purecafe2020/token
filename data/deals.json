@@ -91,7 +91,7 @@
       "需外卡"
     ],
     "tip": "免费档的<b>每日请求数近期反复调整</b>（社区实测 3.8 Flash 曾低至 20 RPD），具体以 AI Studio 控制台显示为准，别照抄博客里的 1500 RPD。",
-    "expired": false
+    "expired": true
   },
   {
     "id": "aliyun-bailian",
@@ -216,7 +216,7 @@
       "限领一次"
     ],
     "tip": "免费额度从领取时起算 1 年，过期未用自动失效——<b>先领近期要用的模型</b>；用完且未开后付费会自动停服；实际到账数字在「财务 → 资源包」核对。",
-    "expired": false
+    "expired": true
   },
   {
     "id": "baidu-qianfan",
@@ -278,7 +278,7 @@
       "可后付费"
     ],
     "tip": "按月给量、<b>不结转到下月</b>；活动结束后自动转纯按量计费，记得设预算告警。",
-    "expired": false
+    "expired": true
   },
   {
     "id": "modelscope",
@@ -930,7 +930,7 @@
       "v": "100M tokens / day",
       "n": "1B/day after a CNY 100 top-up"
     },
-    "expired": false
+    "expired": true
   },
   {
     "id": "qwen4-max-free",
@@ -1153,7 +1153,7 @@
       "v": "50 credits / day + 300",
       "n": "Credits, not tokens; expires Dec 31"
     },
-    "expired": false
+    "expired": true
   },
   {
     "id": "monkeycode-free",
@@ -1561,7 +1561,7 @@
       "v": "1B tokens + 100k images",
       "n": "KYC + Mini Program account required"
     },
-    "expired": false
+    "expired": true
   },
   {
     "id": "meta-muse-ember",
@@ -1720,7 +1720,7 @@
       "v": "5 specialized models free",
       "n": "50M starter tokens"
     },
-    "expired": false
+    "expired": true
   },
   {
     "id": "scnet-maas",
@@ -1752,7 +1752,7 @@
       "v": "10M tokens",
       "n": "30-day validity; auto-switch to paid"
     },
-    "expired": false
+    "expired": true
   },
   {
     "id": "jdcloud-joymaas",
@@ -2532,7 +2532,7 @@
       "限期活动"
     ],
     "tip": "<b>共享池没有个人额度</b>：先到先得、用完即止，高峰期吞吐无保障，别押生产；与已结束的星辰 MaaS 领券活动是两个活动。上海电信用户另有美好家领 3 亿 Token 通道。",
-    "expired": false
+    "expired": true
   },
   {
     "id": "iflytek-free-models",

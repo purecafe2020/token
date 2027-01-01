@@ -53,6 +53,14 @@
 - [ ] 线索留存（无官方核实，未入库）：移动云 MobileClaw（AIHOT 卡册见 100 万/1000 万 Token 券）；豆包电脑版签到（每日 200 额度周一翻倍，仅聚合源）
 - [x] AIHOT（aihot.news/free-tokens，每日更新的聚合清单）加入日常参考聚合
 
+## 2027-01-01 已完成（补 12-30/12-31 缺口）
+
+- [x] **cron 缺口补记**：12-30、12-31 两天例行未产出（git log/NEXT.md 均无记录，疑电脑未开机 cron 跳过）——本次一并补检两天的核查项，无遗漏事项
+- [x] 12-31 批次到期核对（零延期）：七牛 Conatus 官方模型页仍写「进行中」但活动期止于 12-31 23:59（页面文案滞后，条目按 deadline 自动归档，符合官方「不会延长」预告）；SCNet 活动中心「智能体客户端每日登录 3000 万 Tokens」窗口至 12-31 未延（与已收录 scnet-maas 注册包不同源、现已过期，不补条目）；TokenHub/华为码道/小程序混元/gemini-lock/baidu-benefit 均无延期消息；Gemini 3.8 Flash 新价 $1.50/$7.50 已于 1-01 生效（gemini-lock 条目按预期归档）
+- [x] 排除项：星辰 AI STORE 搜索快照「即日起至 2027-01-31」角标官网复现失败（「智能体探索」区仅 OpenClaw/Claude Code/OpenCode 接入引导、无奖励文字）——不入库，xingchen-aistore-freepool 按 12-31 归档，观察是否出 2027 新档；元旦跨年检索无新官方活动；AutoClaw 无新文（仍 12-09）
+- [ ] 长期层轮换提醒：今日未抽 GLM-4.7-Flash/Groq/Cloudflare（12-29 已核 OpenRouter 正常），下次例行轮到
+- [ ] 临期提醒：coderouter-tokenwatt 1-05 到期（看下有无再延）；docker-sandbox / tencent-workbuddy 1-31
+
 ## 2026-12-29 已完成
 
 - [x] 新增 tencent-workbuddy（腾讯混元 Hy4.1 flash 在 WorkBuddy 国内/国际版客户端首发限免至 2027-01-31；公众号官宣 IT之家报道+腾讯云社区多源一致=partial；免费档每月 500 积分+签到 100；tip 提示理解/生成分开计费、客户端积分与 API 按量两套体系不可互折；早期 Hy4 flash 曾 11-16~11-30 两周限免→延至 12-31→被 Hy4.1 接棒）
