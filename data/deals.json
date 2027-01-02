@@ -907,13 +907,13 @@
     "region": "cn",
     "hot": 5,
     "platform": "七牛云 Conatus",
-    "title": "限时免费 <span class='hl'>每天 1 亿 Token</span>（充值后 10 亿），<span class='hl'>已延期至 12-31</span>",
-    "desc": "官方活动页写明活动期为 2026-10-24 00:00 至 12-31 23:59（北京时间）；实名用户每天 1 亿 tokens，单笔充值满 100 元后提升到每天 10 亿，额度每日 0 点重置、不结转。",
+    "title": "限时免费 <span class='hl'>每天 1 亿 Token</span>（充值后 10 亿），<span class='hl'>已延期至 1-31</span>",
+    "desc": "官方活动页写明活动期为 2026-10-24 00:00 至 2027-01-31 23:59（北京时间）；实名用户每天 1 亿 tokens，单笔充值满 100 元后提升到每天 10 亿，额度每日 0 点重置、不结转。",
     "value": "1 亿 Token / 天",
     "valueNote": "充值 100 元后 10 亿/天",
-    "deadline": "2026-12-31",
-    "expiresAt": "2026-12-31T23:59:59+08:00",
-    "deadlineNote": "活动期至 12-31 23:59（北京时间）",
+    "deadline": "2027-01-31",
+    "expiresAt": "2027-01-31T23:59:59+08:00",
+    "deadlineNote": "活动期至 2027-01-31 23:59（北京时间）",
     "link": "https://www.qiniu.com/ai/free-models/conatus-2026",
     "linkText": "官方活动页",
     "verify": "official",
@@ -922,15 +922,15 @@
       "每日重置",
       "国内直连"
     ],
-    "tip": "额度<b>不结转</b>，每天 0 点清零；「充值后 10 亿」要求<b>单次</b>充值满 100 元，多笔不累计。活动原定 11-30，官方已延期到 12-31；模型详情页还挂着旧日期，以<b>活动页 + FAQ 原文</b>为准。",
+    "tip": "额度<b>不结转</b>，每天 0 点清零；「充值后 10 亿」要求<b>单次</b>充值满 100 元，多笔不累计。活动两度延期（原定 11-30 → 12-31 → 现至 <b>2027-01-31</b>，官方活动页与 FAQ 已同步新日期）；模型详情页横幅仍挂 12-31 旧日期，以<b>活动页原文</b>为准。",
     "en": {
       "p": "Qiniu Cloud Conatus",
-      "t": "Qiniu Conatus: <span class='hl'>100M free tokens per day</span>, now extended to Dec 31",
-      "d": "The official campaign page lists Oct 24 to Dec 31, 2026 (Beijing time); verified users get 100M tokens a day, and a single CNY 100 top-up raises it to 1B. Quota resets at 00:00 Beijing time and does not roll over.",
+      "t": "Qiniu Conatus: <span class='hl'>100M free tokens per day</span>, now extended to Jan 31",
+      "d": "The official campaign page lists Oct 24, 2026 to Jan 31, 2027 (Beijing time); verified users get 100M tokens a day, and a single CNY 100 top-up raises it to 1B. Quota resets at 00:00 Beijing time and does not roll over.",
       "v": "100M tokens / day",
       "n": "1B/day after a CNY 100 top-up"
     },
-    "expired": true
+    "expired": false
   },
   {
     "id": "qwen4-max-free",

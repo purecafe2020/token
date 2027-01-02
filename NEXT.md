@@ -53,6 +53,13 @@
 - [ ] 线索留存（无官方核实，未入库）：移动云 MobileClaw（AIHOT 卡册见 100 万/1000 万 Token 券）；豆包电脑版签到（每日 200 额度周一翻倍，仅聚合源）
 - [x] AIHOT（aihot.news/free-tokens，每日更新的聚合清单）加入日常参考聚合
 
+## 2027-01-02 已完成
+
+- [x] **qiniu-conatus 复活改期**（今日唯一数据变更）：官方活动页（ai/free-models/conatus-2026）与 FAQ 已写明活动期至 **2027-01-31 23:59**（两度延期 11-30 → 12-31 → 1-31），模型广场列表页同步「10.24 至 2027 年 1 月底」新口径；模型详情页横幅仍挂 12-31 旧文（滞后，勿信）。DEALS 六处替换：title/desc/deadline/expiresAt/deadlineNote/tip + en.t/en.d（extended to Jan 31），verify=official 不变；昨日 1-01 判「零变更」时该延期尚未生效，属当日无法预知的官方改期，非复核失误
+- [x] 长期层轮换（三项）：**Cloudflare ✓**（10,000 Neurons/天不变，定价页 12-23 更新，新增 10 个付费专属模型 kimi-k2.6/glm-5.2/deepseek-v4-pro 等，不影响免费层）；**Groq ✓**（限速页仍是 12-20 收紧后口径：Developer plan 基础限额 10 RPM/100 RPD、全文无免费层字样，条目无需动）；**GLM-4.7-Flash ✓（佐证级）**——docs.bigmodel.cn 是纯客户端渲染 SPA，WebFetch/curl 均拿不到正文（拿到 404 是因为正确 URL 用点号 glm-4.7-flash 不是连字符），今日按「URL 归属 free 分类 + 智谱官宣『开源、免费』」判定仍在免费档，下次轮换换 OpenRouter 平台列表等旁证复核
+- [x] **AIHOT 连续第四次停滞**（12-27/28/29 + 1-02 全部停在 11 月）→ 从每日 0b 必查**降级为每周一抽查**；modelwool.com 质量抽样仍待做
+- [x] 元旦跨年检索无其他新官方活动（SCNet「智能体客户端每日 3000 万」窗口 12-31 已停、无延期消息；星辰 1-31 角标仍无法复现，维持不入库）；coderouter-tokenwatt 1-05 到期，下轮盯延期
+
 ## 2027-01-01 已完成（补 12-30/12-31 缺口）
 
 - [x] **cron 缺口补记**：12-30、12-31 两天例行未产出（git log/NEXT.md 均无记录，疑电脑未开机 cron 跳过）——本次一并补检两天的核查项，无遗漏事项
